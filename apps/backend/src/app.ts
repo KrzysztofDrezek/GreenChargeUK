@@ -9,6 +9,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 
 import { env } from './config/env.js';
+import energyRouter from './routes/energy.routes.js';
 
 const app = express();
 
@@ -49,6 +50,9 @@ app.get('/api/health', (_req: Request, res: Response) => {
     },
   });
 });
+
+// Application routes
+app.use('/api/energy', energyRouter);
 
 // Not found handler
 app.use((_req: Request, res: Response) => {
