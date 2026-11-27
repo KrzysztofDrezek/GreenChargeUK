@@ -1,0 +1,23 @@
+
+{
+  "name": "greencharge-uk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EV charging planner powered by real UK energy mix and charging station data. Codibly IT Academy 2026 recruitment project.",
+  "workspaces": [
+    "apps/frontend",
+    "apps/backend"
+  ],
+  "scripts": {
+    "dev:frontend": "npm run dev --workspace=apps/frontend",
+    "dev:backend": "npm run dev --workspace=apps/backend",
+    "build": "npm run build --workspaces",
+    "test": "npm run test --workspaces",
+    "typecheck": "npm run typecheck --workspaces",
+    "lint": "npm run lint --workspaces"
+  },
+  "engines": {
+    "node": ">=22.12.0",
+    "npm": ">=10.0.0"
+  }
+}
