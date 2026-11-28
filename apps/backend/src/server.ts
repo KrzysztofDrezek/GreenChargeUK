@@ -1,53 +1,178 @@
 
 import app from './app.js';
+
 import { env } from './config/env.js';
 
-const server = app.listen(env.PORT, '0.0.0.0', () => {
-  console.log('----------------------------------------');
-  console.log('GreenCharge UK API');
-  console.log(`Environment: ${env.NODE_ENV}`);
-  console.log(`Port: ${env.PORT}`);
-  console.log(`Timezone: ${env.APP_TIMEZONE}`);
-  console.log(`API: http://localhost:${env.PORT}/api`);
-  console.log(`Health: http://localhost:${env.PORT}/api/health`);
-  console.log('----------------------------------------');
-});
+import {
+  closeDatabasePool,
+  testDatabaseConnection,
+} from './database/pool.js';
 
-server.on('error', (error: Error) => {
-  console.error('Server startup error:', error.message);
-  process.exit(1);
-});
+// ============================================
+// SERVER CONFIGURATION
+// ============================================
+
+const HOST = '0.0.0.0';
+
+const SHUTDOWN_TIMEOUT_MS = 10000;
 
 let isShuttingDown = false;
 
-const shutdown = (signal: string): void => {
+// ============================================
+// START SERVER
+// ============================================
+
+const server = app.listen(
+  env.PORT,
+
+  HOST,
+
+  () => {
+    console.log(
+      `[GreenChargeUK] API running on ${HOST}:${env.PORT}`,
+    );
+
+    console.log(
+      `[GreenChargeUK] Environment: ${env.NODE_ENV}`,
+    );
+  },
+);
+
+// ============================================
+// DATABASE CONNECTION CHECK
+// ============================================
+
+async function checkDatabase():
+  Promise<void> {
+  try {
+    await testDatabaseConnection();
+
+    console.log(
+      '[GreenChargeUK] PostgreSQL connection established.',
+    );
+  } catch {
+    console.error(
+      '[GreenChargeUK] PostgreSQL connection unavailable.',
+    );
+  }
+}
+
+void checkDatabase();
+
+// ============================================
+// GRACEFUL SHUTDOWN
+// ============================================
+
+async function shutdown(
+  signal: string,
+
+  exitCode = 0,
+): Promise<void> {
   if (isShuttingDown) {
     return;
   }
 
   isShuttingDown = true;
 
-  console.log(`Received ${signal}. Shutting down server...`);
+  console.log(
+    `[GreenChargeUK] Shutdown initiated: ${signal}`,
+  );
 
-  const forceShutdown = setTimeout(() => {
-    console.error('Graceful shutdown timed out.');
-    process.exit(1);
-  }, 10000);
+  const forceShutdown = setTimeout(
+    () => {
+      console.error(
+        '[GreenChargeUK] Shutdown timeout exceeded.',
+      );
+
+      process.exit(1);
+    },
+
+    SHUTDOWN_TIMEOUT_MS,
+  );
 
   forceShutdown.unref();
 
-  server.close((error) => {
+  try {
+    await new Promise<void>(
+      (resolve, reject) => {
+        server.close((error) => {
+          if (error) {
+            reject(error);
+
+            return;
+          }
+
+          resolve();
+        });
+
+        server.closeIdleConnections();
+      },
+    );
+
+    console.log(
+      '[GreenChargeUK] HTTP server closed.',
+    );
+
+    await closeDatabasePool();
+
+    console.log(
+      '[GreenChargeUK] PostgreSQL pool closed.',
+    );
+
+    process.exitCode = exitCode;
+
+    console.log(
+      '[GreenChargeUK] Shutdown completed.',
+    );
+  } catch {
+    console.error(
+      '[GreenChargeUK] Graceful shutdown failed.',
+    );
+
+    process.exitCode = 1;
+  } finally {
     clearTimeout(forceShutdown);
+  }
+}
 
-    if (error) {
-      console.error('Server shutdown error:', error.message);
-      process.exit(1);
-    }
+// ============================================
+// PROCESS SIGNALS
+// ============================================
 
-    console.log('Server closed successfully.');
-    process.exit(0);
-  });
-};
+process.once(
+  'SIGINT',
 
-process.on('SIGINT', () => shutdown('SIGINT'));
-process.on('SIGTERM', () => shutdown('SIGTERM'));
+  () => {
+    void shutdown('SIGINT');
+  },
+);
+
+process.once(
+  'SIGTERM',
+
+  () => {
+    void shutdown('SIGTERM');
+  },
+);
+
+// ============================================
+// SERVER ERROR HANDLING
+// ============================================
+
+server.on(
+  'error',
+
+  (error: Error) => {
+    console.error(
+      '[GreenChargeUK] HTTP server error:',
+
+      error.name,
+    );
+
+    void shutdown(
+      'SERVER_ERROR',
+
+      1,
+    );
+  },
+);
