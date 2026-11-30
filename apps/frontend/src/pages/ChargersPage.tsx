@@ -1,0 +1,979 @@
+
+import {
+  Suspense,
+  useMemo,
+  useState,
+} from 'react';
+
+import { useSearchParams } from 'react-router-dom';
+
+import {
+  Map,
+  List,
+  Search,
+  SlidersHorizontal,
+  RefreshCw,
+  AlertCircle,
+  ChevronLeft,
+  ChevronRight,
+  X,
+  LoaderCircle,
+  Expand,
+} from 'lucide-react';
+
+import { useSettings } from '../hooks/useSettings';
+
+import ChargerMap from '../components/chargers/ProtectedChargerMap';
+
+import {
+  useChargers,
+  useChargerFilters,
+  useFullChargerCatalogue,
+} from '../hooks/useChargers';
+
+import ChargerList from '../components/chargers/ChargerList';
+import ChargerFilters from '../components/chargers/ChargerFilters';
+import ChargerDetails from '../components/chargers/ChargerDetails';
+import ChargerMapDialog from '../components/chargers/ChargerMapDialog';
+
+import type {
+  MapViewport,
+} from '../components/chargers/ChargerMap';
+
+import {
+  createDefaultChargerFilters,
+  countActiveChargerFilters,
+} from '../utils/chargerFilters.utils';
+
+import type {
+  ChargerFilterValues,
+} from '../utils/chargerFilters.utils';
+
+import {
+  CHARGER_PAGINATION,
+} from '../types/charger.types';
+
+import type {
+  ChargerSearchQuery,
+  ChargerSearchItem,
+} from '../types/charger.types';
+
+import { formatNumber } from '../utils/formatters';
+
+import '../styles/chargers.css';
+
+// ============================================
+// CONFIGURATION
+// ============================================
+
+const PAGE_SIZE = CHARGER_PAGINATION.defaultPageSize;
+
+const EMPTY_CHARGERS: ChargerSearchItem[] = [];
+
+interface SavedViewport {
+  queryKey: string;
+  viewport: MapViewport;
+}
+
+// ============================================
+// SPATIAL FILTERING
+// ============================================
+
+function isChargerInsideViewport(
+  charger: ChargerSearchItem,
+  viewport: MapViewport,
+): boolean {
+  const latitude = charger.latitude;
+  const longitude = charger.longitude;
+
+  if (
+    !Number.isFinite(latitude) ||
+    !Number.isFinite(longitude)
+  ) {
+    return false;
+  }
+
+  if (
+    latitude < viewport.south ||
+    latitude > viewport.north
+  ) {
+    return false;
+  }
+
+  // Support wrapped Leaflet longitudes.
+
+  const centre =
+    (viewport.west + viewport.east) / 2;
+
+  const adjustedLongitude =
+    longitude +
+    Math.round((centre - longitude) / 360) * 360;
+
+  return (
+    adjustedLongitude >= viewport.west &&
+    adjustedLongitude <= viewport.east
+  );
+}
+
+// ============================================
+// CHARGERS PAGE
+// ============================================
+
+export default function ChargersPage() {
+  const {
+    settings,
+    reducedMotion,
+    updateChargerPreferences,
+  } = useSettings();
+
+  const language = settings.language;
+
+  const [searchParams, setSearchParams] =
+    useSearchParams();
+
+  const search = searchParams.get('search') ?? '';
+
+  const [searchDraft, setSearchDraft] = useState({
+    source: search,
+    value: search,
+  });
+
+  const searchInput =
+    searchDraft.source === search
+      ? searchDraft.value
+      : search;
+
+  const [filterValues, setFilterValues] =
+    useState(createDefaultChargerFilters);
+
+  const [filtersOpen, setFiltersOpen] =
+    useState(false);
+
+  const [mapDialogOpen, setMapDialogOpen] =
+    useState(false);
+
+  const [searchVisibleArea, setSearchVisibleArea] =
+    useState(true);
+
+  const [savedViewport, setSavedViewport] =
+    useState<SavedViewport | null>(null);
+
+  const [selectedChargerId, setSelectedChargerId] =
+    useState<string | null>(null);
+
+  const [pagination, setPagination] = useState({
+    key: '',
+    page: 0,
+  });
+
+  // ==========================================
+  // ACCESSIBLE MAP DISPLAY
+  // ==========================================
+
+  const preferSeparateMap =
+    settings.accessibility.simplifiedInterface ||
+    settings.accessibility.fontScale >= 150;
+
+  const mapViewSelected =
+    settings.chargers.defaultView === 'map';
+
+  const showInlineMap =
+    mapViewSelected &&
+    !preferSeparateMap &&
+    !mapDialogOpen;
+
+  const mapContextActive =
+    mapViewSelected || mapDialogOpen;
+
+  // ==========================================
+  // BASE SEARCH QUERY
+  // ==========================================
+
+  const baseQuery: ChargerSearchQuery = {
+    countryCode: settings.country,
+    search: search || undefined,
+
+    operators:
+      filterValues.operators.length > 0
+        ? filterValues.operators
+        : undefined,
+
+    accessCategories:
+      filterValues.accessCategories.length > 0
+        ? filterValues.accessCategories
+        : undefined,
+
+    connectorType:
+      filterValues.connectorType || undefined,
+
+    minPowerKw:
+      filterValues.minPowerKw ?? undefined,
+
+    sortBy: filterValues.sortBy,
+    sortDirection: filterValues.sortDirection,
+  };
+
+  const queryKey = JSON.stringify(baseQuery);
+
+  const viewport =
+    savedViewport?.queryKey === queryKey
+      ? savedViewport.viewport
+      : null;
+
+  const useSpatialFiltering =
+    mapContextActive && searchVisibleArea;
+
+  // ==========================================
+  // DATA HOOKS
+  // ==========================================
+
+  const filters =
+    useChargerFilters(settings.country);
+
+  const mapCatalogue =
+    useFullChargerCatalogue(
+      baseQuery,
+      mapContextActive,
+    );
+
+  const mapChargers =
+    mapCatalogue.data ?? EMPTY_CHARGERS;
+
+  // ==========================================
+  // VISIBLE CHARGERS
+  // ==========================================
+
+  const visibleChargers = useMemo(() => {
+    if (!viewport || !useSpatialFiltering) {
+      return mapChargers;
+    }
+
+    return mapChargers.filter((charger) =>
+      isChargerInsideViewport(charger, viewport),
+    );
+  }, [
+    mapChargers,
+    viewport,
+    useSpatialFiltering,
+  ]);
+
+  const localResultsAvailable =
+    useSpatialFiltering &&
+    mapCatalogue.data !== null;
+
+  const paginationKey = JSON.stringify({
+    queryKey,
+    mode: useSpatialFiltering ? 'viewport' : 'catalogue',
+    bounds: useSpatialFiltering ? viewport : null,
+  });
+
+  const requestedPage =
+    pagination.key === paginationKey
+      ? pagination.page
+      : 0;
+
+  const catalogue = useChargers(
+    {
+      ...baseQuery,
+      limit: PAGE_SIZE,
+      offset: requestedPage * PAGE_SIZE,
+    },
+    !localResultsAvailable,
+  );
+
+  const total =
+    localResultsAvailable
+      ? visibleChargers.length
+      : catalogue.data?.total ?? 0;
+
+  const pageCount =
+    Math.max(1, Math.ceil(total / PAGE_SIZE));
+
+  const page = Math.min(
+    requestedPage,
+    pageCount - 1,
+  );
+
+  const chargers =
+    localResultsAvailable
+      ? visibleChargers.slice(
+          page * PAGE_SIZE,
+          (page + 1) * PAGE_SIZE,
+        )
+      : catalogue.data?.chargers ?? EMPTY_CHARGERS;
+
+  const listLoading =
+    localResultsAvailable
+      ? false
+      : catalogue.isLoading;
+
+  const activeFilterCount =
+    countActiveChargerFilters(filterValues);
+
+  const isFetching =
+    catalogue.isLoading ||
+    catalogue.isRefreshing ||
+    filters.isLoading ||
+    filters.isRefreshing ||
+    mapCatalogue.isLoading ||
+    mapCatalogue.isRefreshing;
+
+  // ==========================================
+  // PAGE ACTIONS
+  // ==========================================
+
+  function resetPagination(): void {
+    setPagination({ key: '', page: 0 });
+  }
+
+  function applySearch(): void {
+    const nextParams =
+      new URLSearchParams(searchParams);
+
+    const value = searchInput.trim();
+
+    if (value) {
+      nextParams.set('search', value);
+    } else {
+      nextParams.delete('search');
+    }
+
+    setSearchDraft({
+      source: value,
+      value,
+    });
+
+    resetPagination();
+    setSearchParams(nextParams);
+  }
+
+  function clearSearch(): void {
+    const nextParams =
+      new URLSearchParams(searchParams);
+
+    nextParams.delete('search');
+
+    setSearchDraft({
+      source: '',
+      value: '',
+    });
+
+    resetPagination();
+    setSearchParams(nextParams);
+  }
+
+  function updateFilters(
+    values: ChargerFilterValues,
+  ): void {
+    setFilterValues(values);
+    resetPagination();
+  }
+
+  function refreshCatalogue(): void {
+    filters.refresh();
+    catalogue.refresh();
+
+    if (mapContextActive) {
+      mapCatalogue.refresh();
+    }
+  }
+
+  function changePage(nextPage: number): void {
+    setPagination({
+      key: paginationKey,
+      page: Math.max(
+        0,
+        Math.min(nextPage, pageCount - 1),
+      ),
+    });
+  }
+
+  function handleViewportChange(
+    nextViewport: MapViewport,
+  ): void {
+    setSavedViewport({
+      queryKey,
+      viewport: nextViewport,
+    });
+  }
+
+  function selectCharger(
+    charger: ChargerSearchItem,
+  ): void {
+    setMapDialogOpen(false);
+    setSelectedChargerId(charger.id);
+  }
+
+  function openMap(): void {
+    updateChargerPreferences({
+      defaultView: 'map',
+    });
+
+    setMapDialogOpen(true);
+  }
+
+  function selectMapView(): void {
+    updateChargerPreferences({
+      defaultView: 'map',
+    });
+
+    if (preferSeparateMap) {
+      setMapDialogOpen(true);
+    }
+  }
+
+  function selectListView(): void {
+    setMapDialogOpen(false);
+
+    updateChargerPreferences({
+      defaultView: 'list',
+    });
+
+    resetPagination();
+  }
+
+  // ==========================================
+  // SHARED MAP PROPERTIES
+  // ==========================================
+
+  const mapProps = {
+    chargers: mapChargers,
+    selectedChargerId,
+    initialViewport: viewport,
+    onSelectCharger: selectCharger,
+    onViewportChange: handleViewportChange,
+    fitKey: queryKey,
+
+    isLoading:
+      mapCatalogue.isLoading ||
+      mapCatalogue.isRefreshing,
+  };
+
+  // ==========================================
+  // PAGE RENDER
+  // ==========================================
+
+  return (
+    <section className="chargers-page flex flex-col gap-6">
+
+      {/* PAGE HEADER */}
+
+      <header className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold">
+            Find Chargers
+          </h1>
+
+          <p className="text-muted mt-2">
+            Discover electric vehicle charging
+            stations across the United Kingdom.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          className="app-button"
+          onClick={refreshCatalogue}
+          disabled={isFetching}
+        >
+          <RefreshCw
+            size={18}
+            aria-hidden="true"
+            className={
+              isFetching && !reducedMotion
+                ? 'animate-spin'
+                : undefined
+            }
+          />
+
+          {isFetching ? 'Updating...' : 'Refresh data'}
+        </button>
+      </header>
+
+      {/* SEARCH */}
+
+      <div className="app-card p-5 flex flex-col gap-4">
+        <form
+          className="flex flex-wrap items-center gap-3"
+          onSubmit={(event) => {
+            event.preventDefault();
+            applySearch();
+          }}
+        >
+          <div className="flex-1 min-w-0">
+            <label
+              htmlFor="charger-search"
+              className="sr-only"
+            >
+              Search charging stations
+            </label>
+
+            <input
+              id="charger-search"
+              type="search"
+              className="app-input w-full"
+              placeholder="Search by name, city or postcode..."
+              value={searchInput}
+              onChange={(event) =>
+                setSearchDraft({
+                  source: search,
+                  value: event.target.value,
+                })
+              }
+            />
+          </div>
+
+          <button
+            type="submit"
+            className="app-button app-button-primary"
+          >
+            <Search size={18} aria-hidden="true" />
+            Search
+          </button>
+
+          {search && (
+            <button
+              type="button"
+              className="app-button"
+              onClick={clearSearch}
+            >
+              <X size={18} aria-hidden="true" />
+              Clear
+            </button>
+          )}
+        </form>
+
+        {/* VIEW CONTROLS */}
+
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="button"
+            className="app-button"
+            aria-expanded={filtersOpen}
+            aria-controls="charger-filters-panel"
+            onClick={() =>
+              setFiltersOpen((current) => !current)
+            }
+          >
+            <SlidersHorizontal
+              size={18}
+              aria-hidden="true"
+            />
+
+            Filters
+
+            {activeFilterCount > 0 && (
+              <span className="text-brand font-bold">
+                ({activeFilterCount})
+              </span>
+            )}
+          </button>
+
+          <div
+            className="flex flex-wrap gap-2"
+            role="group"
+            aria-label="Charging station display"
+          >
+            <button
+              type="button"
+              className={
+                mapViewSelected
+                  ? 'app-button app-button-primary'
+                  : 'app-button'
+              }
+              aria-pressed={mapViewSelected}
+              onClick={selectMapView}
+            >
+              <Map size={18} aria-hidden="true" />
+              Map
+            </button>
+
+            <button
+              type="button"
+              className={
+                !mapViewSelected
+                  ? 'app-button app-button-primary'
+                  : 'app-button'
+              }
+              aria-pressed={!mapViewSelected}
+              onClick={selectListView}
+            >
+              <List size={18} aria-hidden="true" />
+              List
+            </button>
+
+            <button
+              type="button"
+              className="app-button"
+              onClick={openMap}
+            >
+              <Expand size={18} aria-hidden="true" />
+              Open map
+            </button>
+          </div>
+        </div>
+
+        {/* SPATIAL FILTER CONTROL */}
+
+        {mapContextActive && (
+          <label className="flex flex-wrap items-center gap-3 cursor-pointer rounded-lg border border-line p-3">
+            <input
+              type="checkbox"
+              className="size-5 accent-primary shrink-0"
+              checked={searchVisibleArea}
+              onChange={(event) => {
+                setSearchVisibleArea(
+                  event.target.checked,
+                );
+
+                resetPagination();
+              }}
+            />
+
+            <span className="font-medium">
+              Search within visible map area
+            </span>
+          </label>
+        )}
+      </div>
+
+      {/* FILTERS */}
+
+      <div
+        id="charger-filters-panel"
+        hidden={!filtersOpen}
+      >
+        {filtersOpen && (
+          <ChargerFilters
+            values={filterValues}
+            options={filters.data}
+            onChange={updateFilters}
+            isLoading={filters.isLoading}
+          />
+        )}
+      </div>
+
+      {/* API ERRORS */}
+
+      {(catalogue.isError ||
+        filters.isError ||
+        mapCatalogue.isError) && (
+        <div
+          className="status-message status-warning"
+          role="alert"
+        >
+          <AlertCircle
+            size={21}
+            className="shrink-0"
+            aria-hidden="true"
+          />
+
+          <div className="min-w-0">
+            <p className="font-semibold">
+              Some charging station data
+              could not be loaded.
+            </p>
+
+            {[
+              catalogue.error,
+              filters.error,
+              mapCatalogue.error,
+            ].filter(Boolean).map((error, index) => (
+              <p key={index} className="mt-1">
+                {error?.message}
+              </p>
+            ))}
+
+            <button
+              type="button"
+              className="app-button mt-3"
+              onClick={refreshCatalogue}
+              disabled={isFetching}
+            >
+              Try again
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* RESULTS SUMMARY */}
+
+      <div
+        className="flex flex-wrap items-center justify-between gap-3"
+        role="status"
+        aria-live="polite"
+      >
+        <div>
+          <p className="font-semibold">
+            {listLoading
+              ? 'Loading charging stations...'
+              : localResultsAvailable || catalogue.data
+                ? `${formatNumber(total, language)} charging stations found`
+                : 'Charging station results unavailable'}
+          </p>
+
+          {localResultsAvailable && viewport && (
+            <p className="text-muted text-sm mt-1">
+              Showing stations within the visible map area.
+            </p>
+          )}
+
+          {useSpatialFiltering &&
+            !localResultsAvailable &&
+            !mapCatalogue.isError && (
+              <p className="text-muted text-sm mt-1">
+                Map area filtering will be available
+                when the catalogue has loaded.
+              </p>
+            )}
+
+          {useSpatialFiltering &&
+            !localResultsAvailable &&
+            mapCatalogue.isError && (
+              <p className="text-muted text-sm mt-1">
+                Map area filtering unavailable.
+                Showing catalogue results.
+              </p>
+            )}
+        </div>
+
+        {filters.data && (
+          <p className="text-muted">
+            UK catalogue:
+            {' '}
+            {formatNumber(
+              filters.data.stationCount,
+              language,
+            )}
+            {' stations'}
+          </p>
+        )}
+      </div>
+
+      {/* MAP DOWNLOAD PROGRESS */}
+
+      {mapContextActive &&
+        (mapCatalogue.isLoading ||
+          mapCatalogue.isRefreshing) && (
+          <div className="charger-catalogue-progress">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-medium">
+                Loading map catalogue
+              </span>
+
+              {mapCatalogue.progress.total > 0 && (
+                <span className="font-semibold tabular-nums">
+                  {mapCatalogue.progress.percentage}%
+                </span>
+              )}
+            </div>
+
+            <progress
+              max={100}
+              value={
+                mapCatalogue.progress.total > 0
+                  ? mapCatalogue.progress.percentage
+                  : undefined
+              }
+              aria-label="Map catalogue download progress"
+            />
+
+            <p className="text-muted text-sm">
+              {mapCatalogue.progress.total > 0
+                ? `${formatNumber(
+                    mapCatalogue.progress.loaded,
+                    language,
+                  )} of ${formatNumber(
+                    mapCatalogue.progress.total,
+                    language,
+                  )} stations loaded`
+                : 'Retrieving station catalogue...'}
+            </p>
+          </div>
+        )}
+
+      {/* SEPARATE MAP ACCESS */}
+
+      {preferSeparateMap &&
+        mapViewSelected &&
+        !mapDialogOpen && (
+          <div className="app-card p-5 flex flex-col gap-3">
+            <p className="font-semibold">
+              Interactive map
+            </p>
+
+            <p className="text-muted">
+              Open the map in a separate window
+              for a larger and more accessible view.
+            </p>
+
+            <button
+              type="button"
+              className="app-button app-button-primary w-full"
+              onClick={openMap}
+            >
+              <Expand size={20} aria-hidden="true" />
+              Open interactive map
+            </button>
+          </div>
+        )}
+
+      {/* MAP AND LIST */}
+
+      <div
+        className={
+          showInlineMap
+            ? 'chargers-results-layout has-map'
+            : 'chargers-results-layout'
+        }
+      >
+        {showInlineMap && (
+          <div className="chargers-map-column">
+            <Suspense
+              fallback={
+                <div
+                  className="app-card p-8 flex flex-col items-center justify-center gap-3"
+                  role="status"
+                  style={{ minHeight: '400px' }}
+                >
+                  <LoaderCircle
+                    size={32}
+                    className={
+                      reducedMotion
+                        ? 'text-brand'
+                        : 'text-brand animate-spin'
+                    }
+                    aria-hidden="true"
+                  />
+
+                  <p className="text-muted">
+                    Initialising interactive map...
+                  </p>
+                </div>
+              }
+            >
+              <ChargerMap
+                {...mapProps}
+                onExpand={openMap}
+                height="600px"
+              />
+            </Suspense>
+          </div>
+        )}
+
+        {/* DYNAMIC STATION LIST */}
+
+        <div className="chargers-list-column flex flex-col gap-4">
+          <div
+            className={
+              showInlineMap
+                ? 'chargers-list-scroll'
+                : undefined
+            }
+          >
+            {localResultsAvailable ||
+              catalogue.data ||
+              listLoading ? (
+              <ChargerList
+                chargers={chargers}
+                selectedChargerId={selectedChargerId}
+                onSelectCharger={selectCharger}
+                isLoading={listLoading}
+                compact={showInlineMap}
+              />
+            ) : (
+              <div className="app-card p-6">
+                <p className="text-muted">
+                  Charging station results
+                  are currently unavailable.
+                </p>
+              </div>
+            )}
+          </div>
+
+          {/* PAGINATION */}
+
+          {total > 0 && (
+            <nav
+              className="flex flex-wrap items-center justify-center gap-3"
+              aria-label="Charging station results pages"
+            >
+              <button
+                type="button"
+                className="app-button"
+                disabled={page === 0 || listLoading}
+                onClick={() => changePage(page - 1)}
+              >
+                <ChevronLeft
+                  size={18}
+                  aria-hidden="true"
+                />
+                Previous
+              </button>
+
+              <span className="font-medium tabular-nums">
+                Page {page + 1} of {pageCount}
+              </span>
+
+              <button
+                type="button"
+                className="app-button"
+                disabled={
+                  page >= pageCount - 1 ||
+                  listLoading
+                }
+                onClick={() => changePage(page + 1)}
+              >
+                Next
+                <ChevronRight
+                  size={18}
+                  aria-hidden="true"
+                />
+              </button>
+            </nav>
+          )}
+        </div>
+      </div>
+
+      {/* EXPANDED MAP */}
+
+      <ChargerMapDialog
+        {...mapProps}
+        isOpen={mapDialogOpen}
+        onClose={() => setMapDialogOpen(false)}
+      />
+
+      {/* STATION DETAILS */}
+
+      <ChargerDetails
+        chargerId={selectedChargerId}
+        onClose={() => setSelectedChargerId(null)}
+      />
+
+      {/* ATTRIBUTION */}
+
+      <footer className="text-muted text-sm">
+        <p>
+          Charging station data provided by
+          {' '}
+          <a
+            href="https://openchargemap.org/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline"
+          >
+            Open Charge Map
+          </a>
+          .
+        </p>
+
+        <p className="mt-2">
+          Station access categories do not indicate
+          real-time availability. Charging prices
+          and operating conditions should be verified
+          with the charging operator.
+        </p>
+      </footer>
+    </section>
+  );
+}

@@ -1,0 +1,534 @@
+
+/* ============================================
+   GREENCHARGE UK
+   Dashboard Styles
+   ============================================ */
+
+/* ============================================
+   DASHBOARD STRUCTURE
+   ============================================ */
+
+.dashboard-page {
+  width: 100%;
+  min-width: 0;
+}
+
+.dashboard-page > * {
+  min-width: 0;
+}
+
+.dashboard-chart-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 1.25rem;
+}
+
+.dashboard-chart-grid > * {
+  min-width: 0;
+}
+
+.dashboard-bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.dashboard-bottom-grid > * {
+  min-width: 0;
+}
+
+/* ============================================
+   DASHBOARD HERO
+   ============================================ */
+
+.dashboard-hero-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.dashboard-hero-copy {
+  flex: 1 1 22rem;
+  min-width: 0;
+}
+
+.dashboard-hero-illustration {
+  display: flex;
+  flex: 0 1 18rem;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  color: var(--color-primary);
+}
+
+.dashboard-hero-illustration svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ============================================
+   SUMMARY CARDS
+   ============================================ */
+
+.dashboard-summary-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 11rem;
+  height: 100%;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.dashboard-summary-card:hover {
+  border-color: var(--color-primary);
+}
+
+.summary-card-heading {
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.summary-card-heading h2 {
+  min-width: 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.summary-card-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background: var(--color-surface-secondary);
+}
+
+.summary-card-value {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.summary-card-details {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.summary-card-details a:hover {
+  text-decoration: underline;
+}
+
+/* ============================================
+   ENERGY CHART CARDS
+   ============================================ */
+
+.energy-forecast-card,
+.energy-mix-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+}
+
+.energy-forecast-card h2,
+.energy-mix-card h2 {
+  overflow-wrap: anywhere;
+}
+
+.energy-chart-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 12rem;
+  margin-top: 1rem;
+  padding-inline: 1rem;
+  border: 1px dashed var(--color-line);
+  border-radius: 0.75rem;
+  background: var(--color-surface-secondary);
+}
+
+/* ============================================
+   ENERGY MIX DATE SELECTOR
+   ============================================ */
+
+.energy-mix-date-selector {
+  flex-shrink: 0;
+  max-width: 100%;
+}
+
+.energy-mix-date-selector .app-select {
+  width: 100%;
+  min-height: 44px;
+  max-width: 100%;
+}
+
+/* ============================================
+   ENERGY MIX SUMMARY
+   ============================================ */
+
+.energy-mix-summary {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+  background: var(--color-surface-secondary);
+}
+
+.energy-mix-coverage {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-line);
+}
+
+/* ============================================
+   ACCESSIBLE DATA TABLES
+   ============================================ */
+
+.energy-table-container {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.energy-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+  font-variant-numeric: tabular-nums;
+}
+
+.energy-data-table thead {
+  background: var(--color-surface-secondary);
+}
+
+.energy-data-table th,
+.energy-data-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--color-line);
+  text-align: start;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.energy-data-table thead th {
+  font-weight: 700;
+  color: var(--color-content);
+}
+
+.energy-data-table tbody th {
+  font-weight: 600;
+}
+
+.energy-data-table tbody tr:last-child > * {
+  border-bottom: none;
+}
+
+.energy-data-table tbody tr:hover {
+  background: var(--color-surface-secondary);
+}
+
+.energy-mix-table th,
+.energy-mix-table td {
+  padding: 0.55rem 0.75rem;
+}
+
+.energy-mix-table td:nth-child(2),
+.energy-mix-table th:nth-child(2) {
+  text-align: end;
+}
+
+.energy-mix-table td:last-child,
+.energy-mix-table th:last-child {
+  text-align: center;
+}
+
+.energy-source-colour {
+  border: 1px solid var(--color-line);
+}
+
+/* ============================================
+   CHARGING DURATION SELECTOR
+   ============================================ */
+
+.charging-duration-card {
+  min-width: 0;
+}
+
+.charging-duration-selected {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+  background: var(--color-surface-secondary);
+}
+
+.charging-duration-fieldset {
+  min-width: 0;
+  padding: 0;
+  border: none;
+}
+
+.charging-duration-options {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.65rem;
+  width: 100%;
+}
+
+.charging-duration-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  width: 100%;
+  min-width: 0;
+  min-height: 4.75rem;
+  padding: 0.65rem 0.3rem;
+  border-radius: 0.75rem;
+}
+
+.charging-duration-number {
+  font-size: 1.5rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.charging-duration-unit {
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.charging-duration-option[aria-pressed='true'] {
+  font-weight: 800;
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.charging-duration-status {
+  min-height: 1.5rem;
+}
+
+/* ============================================
+   DASHBOARD ATTRIBUTION
+   ============================================ */
+
+.dashboard-attribution {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-top: 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--color-muted);
+  overflow-wrap: anywhere;
+}
+
+.dashboard-attribution a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ============================================
+   RESPONSIVE DASHBOARD
+   ============================================ */
+
+@media (max-width: 1199px) {
+  .dashboard-chart-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .dashboard-bottom-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-chart-grid {
+    gap: 1rem;
+  }
+
+  .dashboard-summary-card {
+    min-height: 10rem;
+  }
+
+  .dashboard-hero-illustration {
+    display: none;
+  }
+
+  .charging-duration-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .energy-data-table th,
+  .energy-data-table td {
+    padding: 0.55rem;
+  }
+}
+
+@media (max-width: 479px) {
+  .summary-card-heading h2 {
+    font-size: 0.9rem;
+  }
+
+  .dashboard-summary-card {
+    min-height: 9rem;
+  }
+
+  .charging-duration-options {
+    gap: 0.5rem;
+  }
+
+  .charging-duration-option {
+    min-height: 4.25rem;
+  }
+
+  .energy-mix-date-selector {
+    width: 100%;
+  }
+}
+
+/* ============================================
+   LARGE TEXT ACCESSIBILITY
+   ============================================ */
+
+:root:is(
+  [data-font-scale='150'],
+  [data-font-scale='200']
+) .dashboard-chart-grid,
+
+:root:is(
+  [data-font-scale='150'],
+  [data-font-scale='200']
+) .dashboard-bottom-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+:root:is(
+  [data-font-scale='150'],
+  [data-font-scale='200']
+) .charging-duration-options {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+:root:is(
+  [data-font-scale='150'],
+  [data-font-scale='200']
+) .dashboard-summary-card {
+  min-height: auto;
+}
+
+:root:is(
+  [data-font-scale='150'],
+  [data-font-scale='200']
+) .energy-data-table th,
+
+:root:is(
+  [data-font-scale='150'],
+  [data-font-scale='200']
+) .energy-data-table td {
+  min-width: 4rem;
+}
+
+@media (max-width: 479px) {
+  :root:is(
+    [data-font-scale='150'],
+    [data-font-scale='200']
+  ) .charging-duration-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ============================================
+   HIGH CONTRAST
+   ============================================ */
+
+:root[data-high-contrast='true']
+:is(
+  .dashboard-summary-card,
+  .energy-table-container,
+  .energy-mix-summary,
+  .charging-duration-selected,
+  .energy-chart-empty
+) {
+  border-color: var(--color-content);
+  box-shadow: none;
+}
+
+:root[data-high-contrast='true']
+.energy-data-table :is(th, td) {
+  border-color: var(--color-content);
+}
+
+/* ============================================
+   SIMPLIFIED INTERFACE
+   ============================================ */
+
+:root[data-simplified='true']
+.dashboard-hero-illustration {
+  display: none;
+}
+
+:root[data-simplified='true']
+.dashboard-summary-card {
+  box-shadow: none;
+  transition: none;
+}
+
+/* ============================================
+   REDUCED MOTION
+   ============================================ */
+
+:root[data-reduced-motion='true']
+.dashboard-summary-card {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-summary-card {
+    transition: none;
+  }
+}
+
+/* ============================================
+   FORCED SYSTEM COLOURS
+   ============================================ */
+
+@media (forced-colors: active) {
+  .energy-table-container,
+  .energy-mix-summary,
+  .charging-duration-selected {
+    border-color: CanvasText;
+  }
+
+  .charging-duration-option[aria-pressed='true'] {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .energy-source-colour {
+    border-color: CanvasText;
+  }
+}
+
+/* ============================================
+   END OF DASHBOARD STYLES
+   ============================================ */

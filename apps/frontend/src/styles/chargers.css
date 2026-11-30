@@ -1,0 +1,631 @@
+
+/* ============================================
+   GREENCHARGE UK
+   Charger Catalogue Styles
+   ============================================ */
+
+/* ============================================
+   PAGE LAYOUT
+   ============================================ */
+
+.chargers-page {
+  width: 100%;
+  min-width: 0;
+}
+
+.chargers-page h1,
+.chargers-page h2,
+.chargers-page h3 {
+  overflow-wrap: anywhere;
+}
+
+.chargers-results-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.chargers-results-layout > * {
+  min-width: 0;
+}
+
+/* ============================================
+   MAP AND LIST COMBINED VIEW
+   ============================================ */
+
+.chargers-results-layout.has-map {
+  grid-template-columns:
+    minmax(0, 1.65fr)
+    minmax(0, 1fr);
+}
+
+.chargers-map-column {
+  min-width: 0;
+}
+
+.chargers-list-column {
+  min-width: 0;
+}
+
+.chargers-list-scroll {
+  max-height: 48rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 3px;
+  scrollbar-gutter: stable;
+}
+
+/* ============================================
+   MAP CONTAINER
+   ============================================ */
+
+.chargers-page .leaflet-container {
+  width: 100%;
+  min-width: 0;
+  font-family: inherit;
+  font-size: 0.875rem;
+  background: var(--color-surface-secondary);
+  isolation: isolate;
+}
+
+.chargers-page .leaflet-container:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: -3px;
+}
+
+/* ============================================
+   LEAFLET CONTROLS
+   ============================================ */
+
+.leaflet-container .leaflet-bar {
+  border: 1px solid var(--color-line);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.leaflet-container .leaflet-bar a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  line-height: normal;
+  background: var(--color-surface);
+  color: var(--color-content);
+  border-color: var(--color-line);
+}
+
+.leaflet-container .leaflet-bar a:hover {
+  background: var(--color-surface-secondary);
+  color: var(--color-primary);
+}
+
+.leaflet-container .leaflet-bar a:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 3px solid var(--color-primary);
+  outline-offset: -3px;
+}
+
+.leaflet-container .leaflet-bar a.leaflet-disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ============================================
+   MAP ATTRIBUTION
+   ============================================ */
+
+.leaflet-container .leaflet-control-attribution {
+  max-width: 100%;
+  padding: 0.25rem 0.5rem;
+  background: var(--color-surface);
+  color: var(--color-content);
+  font-size: 0.7rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.leaflet-container .leaflet-control-attribution a {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+/* ============================================
+   CHARGER POPUPS
+   ============================================ */
+
+.leaflet-container .leaflet-popup-content-wrapper,
+.leaflet-container .leaflet-popup-tip {
+  background: var(--color-surface);
+  color: var(--color-content);
+}
+
+.leaflet-container .leaflet-popup-content-wrapper {
+  border: 1px solid var(--color-line);
+  border-radius: 0.875rem;
+}
+
+.leaflet-container .leaflet-popup-content {
+  font-family: inherit;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  margin: 1.75rem 1.25rem 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.leaflet-container .leaflet-popup-content button {
+  font-family: inherit;
+  font-size: 0.875rem;
+  min-height: 44px;
+}
+
+.leaflet-container .leaflet-popup-content a {
+  color: var(--color-primary);
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--color-content);
+  font-size: 1.5rem;
+}
+
+.leaflet-container a.leaflet-popup-close-button:hover {
+  color: var(--color-primary);
+}
+
+.leaflet-container a.leaflet-popup-close-button:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: -3px;
+}
+
+/* ============================================
+   CHARGER DETAILS DIALOG
+   ============================================ */
+
+.charger-details-dialog {
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 20%);
+}
+
+.charger-details-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+.charger-details-dialog[open] {
+  animation: charger-dialog-enter 160ms ease-out;
+}
+
+.charger-details-dialog > header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--color-surface);
+}
+
+.charger-details-dialog a {
+  overflow-wrap: anywhere;
+}
+
+body:has(.charger-details-dialog[open]) {
+  overflow: hidden;
+}
+
+@keyframes charger-dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   CATALOGUE LOADING PROGRESS
+   ============================================ */
+
+.charger-catalogue-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+  background: var(--color-surface-secondary);
+}
+
+.charger-catalogue-progress progress {
+  display: block;
+  width: 100%;
+  height: 0.75rem;
+  overflow: hidden;
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  accent-color: var(--color-primary);
+}
+
+.charger-catalogue-progress progress::-webkit-progress-bar {
+  background: var(--color-surface);
+  border-radius: 999px;
+}
+
+.charger-catalogue-progress progress::-webkit-progress-value {
+  background: var(--color-primary);
+  border-radius: 999px;
+  transition: width 180ms ease;
+}
+
+.charger-catalogue-progress progress::-moz-progress-bar {
+  background: var(--color-primary);
+  border-radius: 999px;
+}
+
+/* ============================================
+   FILTER INTERACTION
+   ============================================ */
+
+.chargers-page label:has(input[type='checkbox']) {
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+
+.chargers-page label:has(input[type='checkbox']:checked) {
+  background: var(--color-surface-secondary);
+  border-color: var(--color-primary);
+}
+
+.chargers-page label:has(input[type='checkbox']:focus-visible) {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.chargers-page input[type='checkbox'] {
+  accent-color: var(--color-primary);
+}
+
+/* ============================================
+   DARK MODE
+   ============================================ */
+
+:root[data-theme='dark'] .charger-details-dialog {
+  box-shadow: 0 20px 60px rgb(0 0 0 / 50%);
+}
+
+:root[data-theme='dark'] .charger-details-dialog::backdrop {
+  background: rgb(0 0 0 / 70%);
+}
+
+/* ============================================
+   TABLET AND MOBILE
+   ============================================ */
+
+@media (max-width: 1199px) {
+  .chargers-results-layout.has-map {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chargers-list-scroll {
+    max-height: none;
+    overflow: visible;
+    scrollbar-gutter: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .chargers-page {
+    gap: 1rem;
+  }
+
+  .chargers-page .leaflet-container {
+    max-height: 65dvh;
+    min-height: 16rem;
+  }
+
+  .charger-details-dialog {
+    max-height: 92dvh !important;
+  }
+
+  .charger-details-dialog > header {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 479px) {
+  .chargers-page .leaflet-container {
+    max-height: 55dvh;
+  }
+
+  .chargers-page .leaflet-popup-content {
+    max-width: 65vw;
+  }
+}
+
+/* ============================================
+   LARGE TEXT ACCESSIBILITY
+   ============================================ */
+
+:root[data-font-scale='150']
+  .chargers-results-layout.has-map,
+:root[data-font-scale='200']
+  .chargers-results-layout.has-map {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+:root[data-font-scale='150']
+  .chargers-list-scroll,
+:root[data-font-scale='200']
+  .chargers-list-scroll {
+  max-height: none;
+  overflow: visible;
+}
+
+/* ============================================
+   HIGH CONTRAST
+   ============================================ */
+
+:root[data-high-contrast='true']
+  .charger-details-dialog,
+:root[data-high-contrast='true']
+  .leaflet-popup-content-wrapper,
+:root[data-high-contrast='true']
+  .leaflet-container .leaflet-bar {
+  border: 2px solid var(--color-content);
+}
+
+:root[data-high-contrast='true']
+  .charger-catalogue-progress {
+  border: 2px solid var(--color-content);
+}
+
+/* ============================================
+   SIMPLIFIED INTERFACE
+   ============================================ */
+
+:root[data-simplified='true']
+  .charger-details-dialog {
+  box-shadow: none;
+  animation: none;
+}
+
+/* ============================================
+   REDUCED MOTION
+   ============================================ */
+
+:root[data-reduced-motion='true']
+  .charger-details-dialog,
+:root[data-reduced-motion='true']
+  .charger-catalogue-progress progress,
+:root[data-reduced-motion='true']
+  .charger-catalogue-progress progress::-webkit-progress-value,
+:root[data-reduced-motion='true']
+  .chargers-page label {
+  animation: none;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .charger-details-dialog,
+  .charger-catalogue-progress progress,
+  .charger-catalogue-progress progress::-webkit-progress-value,
+  .chargers-page label {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* ============================================
+   SYSTEM FORCED COLOURS
+   ============================================ */
+
+@media (forced-colors: active) {
+  .charger-details-dialog,
+  .charger-catalogue-progress,
+  .leaflet-container .leaflet-bar,
+  .leaflet-popup-content-wrapper {
+    border: 2px solid CanvasText;
+  }
+
+  .charger-details-dialog {
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .charger-catalogue-progress progress {
+    border: 1px solid CanvasText;
+    forced-color-adjust: auto;
+  }
+}
+
+
+/* ============================================
+   EXPANDED CHARGER MAP DIALOG
+   ============================================ */
+
+.charger-map-dialog {
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 30%);
+}
+
+.charger-map-dialog::backdrop {
+  background: rgb(0 0 0 / 60%);
+}
+
+.charger-map-dialog[open] {
+  animation: charger-dialog-enter 160ms ease-out;
+}
+
+.charger-map-dialog-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--color-surface);
+}
+
+.charger-map-dialog-header h2 {
+  overflow-wrap: anywhere;
+}
+
+.charger-map-dialog-content {
+  min-width: 0;
+  width: 100%;
+}
+
+.charger-map-dialog-content > .app-card {
+  border: none;
+  box-shadow: none;
+}
+
+.charger-map-dialog .leaflet-container {
+  width: 100%;
+  min-width: 0;
+  max-height: none;
+  isolation: isolate;
+  font-family: inherit;
+}
+
+.charger-map-dialog .leaflet-container:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: -3px;
+}
+
+body:has(.charger-map-dialog[open]) {
+  overflow: hidden;
+}
+
+/* ============================================
+   DARK MODE
+   ============================================ */
+
+:root[data-theme='dark'] .charger-map-dialog {
+  box-shadow: 0 24px 80px rgb(0 0 0 / 60%);
+}
+
+:root[data-theme='dark'] .charger-map-dialog::backdrop {
+  background: rgb(0 0 0 / 75%);
+}
+
+/* ============================================
+   MOBILE MAP DIALOG
+   ============================================ */
+
+@media (max-width: 767px) {
+  .charger-map-dialog {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    max-height: 100dvh !important;
+    border-radius: 0 !important;
+  }
+
+  .charger-map-dialog-header {
+    padding: 0.75rem 1rem;
+  }
+
+  .charger-map-dialog-content {
+    padding: 0.5rem;
+  }
+
+  .charger-map-dialog .leaflet-container {
+    min-height: 16rem;
+  }
+
+  .charger-map-dialog .leaflet-popup-content {
+    max-width: 65vw;
+  }
+}
+
+/* ============================================
+   LARGE TEXT ACCESSIBILITY
+   ============================================ */
+
+:root[data-font-scale='150']
+  .charger-map-dialog-header,
+:root[data-font-scale='200']
+  .charger-map-dialog-header {
+  align-items: flex-start;
+}
+
+:root[data-font-scale='150']
+  .charger-map-dialog,
+:root[data-font-scale='200']
+  .charger-map-dialog {
+  width: 98vw !important;
+  max-width: 98vw !important;
+}
+
+:root[data-font-scale='150']
+  .charger-map-dialog-content,
+:root[data-font-scale='200']
+  .charger-map-dialog-content {
+  padding: 0.5rem;
+}
+
+/* ============================================
+   HIGH CONTRAST
+   ============================================ */
+
+:root[data-high-contrast='true']
+  .charger-map-dialog {
+  border: 2px solid var(--color-content) !important;
+}
+
+:root[data-high-contrast='true']
+  .charger-map-dialog-header {
+  border-bottom: 2px solid var(--color-content);
+}
+
+/* ============================================
+   SIMPLIFIED INTERFACE
+   ============================================ */
+
+:root[data-simplified='true']
+  .charger-map-dialog {
+  box-shadow: none;
+  animation: none;
+}
+
+/* ============================================
+   REDUCED MOTION
+   ============================================ */
+
+:root[data-reduced-motion='true']
+  .charger-map-dialog {
+  animation: none;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .charger-map-dialog {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* ============================================
+   SYSTEM FORCED COLOURS
+   ============================================ */
+
+@media (forced-colors: active) {
+  .charger-map-dialog {
+    border: 2px solid CanvasText !important;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .charger-map-dialog-header {
+    border-bottom: 2px solid CanvasText;
+  }
+}

@@ -1,0 +1,604 @@
+
+/* ============================================
+   GREENCHARGE UK
+   Accessibility Panel
+   ============================================ */
+
+/* ============================================
+   NATIVE DIALOG
+   ============================================ */
+
+.accessibility-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(38rem, calc(100% - 2rem));
+  max-width: calc(100% - 2rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  color: var(--color-content);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 25%);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.accessibility-dialog::backdrop {
+  background: rgb(0 0 0 / 60%);
+  backdrop-filter: blur(4px);
+}
+
+.accessibility-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+  padding: 1.5rem;
+}
+
+/* ============================================
+   PANEL HEADER
+   ============================================ */
+
+.accessibility-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.accessibility-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.accessibility-heading svg {
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+
+.accessibility-heading h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 750;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.accessibility-header > button {
+  flex-shrink: 0;
+}
+
+#accessibility-description {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+/* ============================================
+   PANEL CONTENT
+   ============================================ */
+
+.accessibility-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.accessibility-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.85rem;
+  background: var(--color-surface-secondary);
+}
+
+.accessibility-section legend {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 100%;
+  padding-inline: 0.4rem;
+  color: var(--color-content);
+  font-size: 0.95rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.accessibility-section legend svg {
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+
+.accessibility-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-content);
+}
+
+.accessibility-section .app-select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  background: var(--color-surface);
+}
+
+.accessibility-help {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+/* ============================================
+   COLOUR VISION PREVIEW
+   ============================================ */
+
+.accessibility-colour-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 0.65rem;
+}
+
+.colour-preview-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.colour-preview-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 1px solid currentColor;
+  font-size: 0.65rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #000000;
+}
+
+/* Public: circle */
+
+.colour-preview-public {
+  border-radius: 50%;
+  background: var(--access-public);
+}
+
+/* Membership: square */
+
+.colour-preview-membership {
+  border-radius: 0.2rem;
+  background: var(--access-membership);
+}
+
+/* Prior notice: diamond */
+
+.colour-preview-prior-notice {
+  border-radius: 0.15rem;
+  background: var(--access-prior-notice);
+  transform: rotate(45deg) scale(0.8);
+}
+
+/* Restricted: crossed square */
+
+.colour-preview-restricted {
+  border-radius: 0.15rem;
+  background: var(--access-restricted);
+}
+
+.colour-preview-restricted::after {
+  content: '×';
+}
+
+/* Unknown: question mark */
+
+.colour-preview-unknown {
+  border-radius: 50%;
+  background: var(--access-unknown);
+}
+
+.colour-preview-unknown::after {
+  content: '?';
+}
+
+/* ============================================
+   FONT SIZE OPTIONS
+   ============================================ */
+
+.accessibility-font-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.accessibility-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.65rem 0.25rem;
+  color: var(--color-content);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.accessibility-option:hover {
+  border-color: var(--color-primary);
+}
+
+.accessibility-option[aria-pressed='true'] {
+  border-color: var(--color-primary);
+  box-shadow: inset 0 0 0 1px var(--color-primary);
+  color: var(--color-primary);
+  font-weight: 800;
+}
+
+/* ============================================
+   ACCESSIBILITY TOGGLES
+   ============================================ */
+
+.accessibility-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 60px;
+  padding: 0.75rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 0.65rem;
+  cursor: pointer;
+}
+
+.accessibility-toggle > span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.accessibility-toggle strong {
+  font-size: 0.85rem;
+  font-weight: 650;
+  color: var(--color-content);
+}
+
+.accessibility-toggle small {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+/* ============================================
+   CHECKBOX SWITCH
+   ============================================ */
+
+.accessibility-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  width: 3rem;
+  height: 1.75rem;
+  margin: 0;
+  border: 2px solid var(--color-muted);
+  border-radius: 999px;
+  background: var(--color-surface-secondary);
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.accessibility-checkbox::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  inset-inline-start: 0.2rem;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 50%;
+  background: var(--color-muted);
+  transform: translateY(-50%);
+  transition: inset-inline-start 150ms ease;
+}
+
+.accessibility-checkbox:checked {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.accessibility-checkbox:checked::before {
+  inset-inline-start: 1.4rem;
+  background: #ffffff;
+}
+
+:root[data-theme='dark']
+.accessibility-checkbox:checked::before {
+  background: #04130a;
+}
+
+.accessibility-checkbox:focus-visible {
+  outline-offset: 4px;
+}
+
+/* ============================================
+   PANEL FOOTER
+   ============================================ */
+
+.accessibility-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.accessibility-footer .app-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+}
+
+.accessibility-footer .app-button-primary {
+  min-width: 6rem;
+}
+
+/* ============================================
+   ENHANCED TEXT SPACING
+   ============================================ */
+
+:root[data-enhanced-text-spacing='true'] {
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  word-spacing: 0.16em;
+}
+
+:root[data-enhanced-text-spacing='true']
+:is(p, li, label, small, span, button, a, h1, h2, h3, h4) {
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  word-spacing: 0.16em;
+  overflow-wrap: anywhere;
+}
+
+:root[data-enhanced-text-spacing='true'] p {
+  margin-block-end: 2em;
+}
+
+:root[data-enhanced-text-spacing='true']
+:is(input, select, textarea) {
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  word-spacing: 0.16em;
+}
+
+/* ============================================
+   ADDITIONAL TEXT LABELS
+   ============================================ */
+
+/*
+   Only supplementary and redundant labels
+   may use this class.
+
+   Essential navigation and control labels
+   must never be hidden by this setting.
+*/
+
+:root[data-show-text-labels='false']
+.supplementary-text-label {
+  display: none;
+}
+
+/* ============================================
+   HIGH CONTRAST SUPPORT
+   ============================================ */
+
+:root[data-high-contrast='true']
+.accessibility-dialog {
+  border-width: 2px;
+  border-color: var(--color-content);
+  box-shadow: none;
+}
+
+:root[data-high-contrast='true']
+:is(
+  .accessibility-section,
+  .accessibility-toggle,
+  .accessibility-option,
+  .accessibility-colour-preview
+) {
+  border-color: var(--color-content);
+}
+
+:root[data-high-contrast='true']
+.accessibility-option[aria-pressed='true'] {
+  outline: 2px solid var(--color-content);
+  outline-offset: -4px;
+}
+
+:root[data-high-contrast='true']
+.accessibility-checkbox {
+  border-color: var(--color-content);
+}
+
+/* ============================================
+   REDUCED MOTION
+   ============================================ */
+
+:root[data-reduced-motion='true']
+.accessibility-checkbox,
+
+:root[data-reduced-motion='true']
+.accessibility-checkbox::before {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accessibility-checkbox,
+  .accessibility-checkbox::before {
+    transition: none;
+  }
+}
+
+/* ============================================
+   SIMPLIFIED INTERFACE
+   ============================================ */
+
+:root[data-simplified='true']
+.accessibility-dialog {
+  box-shadow: none;
+}
+
+:root[data-simplified='true']
+.accessibility-dialog::backdrop {
+  backdrop-filter: none;
+}
+
+/* ============================================
+   FORCED SYSTEM COLOURS
+   ============================================ */
+
+@media (forced-colors: active) {
+  .accessibility-dialog {
+    border: 2px solid CanvasText;
+  }
+
+  .accessibility-option[aria-pressed='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: -4px;
+  }
+
+  .accessibility-checkbox {
+    appearance: auto;
+    -webkit-appearance: auto;
+    width: 44px;
+    height: 44px;
+  }
+
+  .accessibility-checkbox::before {
+    display: none;
+  }
+
+  .colour-preview-dot {
+    border: 2px solid CanvasText;
+  }
+}
+
+/* ============================================
+   LARGE FONT SETTINGS
+   ============================================ */
+
+:root:is(
+  [data-font-scale='150'],
+  [data-font-scale='200']
+) .accessibility-font-options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+:root:is(
+  [data-font-scale='150'],
+  [data-font-scale='200']
+) .accessibility-toggle {
+  flex-wrap: wrap;
+}
+
+:root:is(
+  [data-font-scale='150'],
+  [data-font-scale='200']
+) .accessibility-footer {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+:root:is(
+  [data-font-scale='150'],
+  [data-font-scale='200']
+) .accessibility-heading h2 {
+  font-size: 1.1rem;
+}
+
+/* ============================================
+   MOBILE RESPONSIVENESS
+   ============================================ */
+
+@media (max-width: 767px) {
+  .accessibility-dialog {
+    width: calc(100% - 1rem);
+    max-width: calc(100% - 1rem);
+    max-height: calc(
+      100dvh
+      - 1rem
+      - env(safe-area-inset-top, 0px)
+      - env(safe-area-inset-bottom, 0px)
+    );
+    border-radius: 1rem;
+  }
+
+  .accessibility-panel {
+    padding: 1rem;
+  }
+
+  .accessibility-section {
+    padding: 0.75rem;
+  }
+}
+
+@media (max-width: 479px) {
+  .accessibility-heading {
+    gap: 0.5rem;
+  }
+
+  .accessibility-heading h2 {
+    font-size: 1.15rem;
+  }
+
+  .accessibility-font-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .accessibility-toggle {
+    gap: 0.75rem;
+    padding: 0.65rem;
+  }
+
+  .accessibility-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* ============================================
+   END OF ACCESSIBILITY STYLES
+   ============================================ */
