@@ -19,6 +19,8 @@ import chargerRouter from './routes/charger.routes.js';
 
 import reservationRouter from './routes/reservation.routes.js';
 
+import geocodingRoutes from './routes/geocoding.routes.js';
+
 const app = express();
 
 // ============================================
@@ -126,6 +128,10 @@ app.use(
   '/api/reservations',
   reservationRouter,
 );
+
+app.use(
+  '/api/geocoding',
+   geocodingRoutes);
 
 // ============================================
 // ROUTE NOT FOUND
