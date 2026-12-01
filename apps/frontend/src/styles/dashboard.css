@@ -529,6 +529,45 @@
   }
 }
 
+/* Responsive summary cards based on available dashboard width */
+.dashboard-page {
+  container-name: dashboard;
+  container-type: inline-size;
+}
+
+.dashboard-page .dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+@container dashboard (min-width: 36rem) {
+  .dashboard-page .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dashboard-page .dashboard-grid > .dashboard-summary-card:last-child:nth-child(5) {
+    grid-column: 1 / -1;
+  }
+}
+
+@container dashboard (min-width: 76rem) {
+  .dashboard-page .dashboard-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .dashboard-page .dashboard-grid > .dashboard-summary-card:last-child:nth-child(5) {
+    grid-column: auto;
+  }
+}
+
+:root:is([data-simplified='true'], [data-font-scale='150'], [data-font-scale='200']) .dashboard-page .dashboard-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+:root:is([data-simplified='true'], [data-font-scale='150'], [data-font-scale='200']) .dashboard-page .dashboard-grid > .dashboard-summary-card {
+  grid-column: auto;
+}
+
 /* ============================================
    END OF DASHBOARD STYLES
    ============================================ */

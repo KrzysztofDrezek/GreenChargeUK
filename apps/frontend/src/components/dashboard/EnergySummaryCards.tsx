@@ -6,6 +6,7 @@ import {
   CalendarDays,
   Zap,
   MapPin,
+  Cloud,
 } from 'lucide-react';
 
 import type { LucideIcon } from 'lucide-react';
@@ -20,6 +21,10 @@ import {
   formatNumber,
 } from '../../utils/formatters';
 
+import {
+  calculateDailyEmissions,
+} from '../../utils/emissions.utils';
+
 import type {
   EnergyMixResponse,
   BestChargingWindowResponse,
@@ -29,21 +34,11 @@ import type {
   EnergyQueryResult,
 } from '../../hooks/useEnergy';
 
-// ============================================
-// GREENCHARGE UK
-// Energy Summary Cards
-// ============================================
-
 interface EnergySummaryCardsProps {
   mix: EnergyQueryResult<EnergyMixResponse>;
-
-  bestWindow:
-    EnergyQueryResult<BestChargingWindowResponse>;
-
+  bestWindow: EnergyQueryResult<BestChargingWindowResponse>;
   stationCount?: number | null;
-
   stationsLoading?: boolean;
-
   stationsError?: boolean;
 }
 
@@ -57,10 +52,6 @@ interface SummaryCardProps {
   children?: ReactNode;
 }
 
-// ============================================
-// REUSABLE SUMMARY CARD
-// ============================================
-
 function SummaryCard({
   title,
   icon: Icon,
@@ -72,11 +63,11 @@ function SummaryCard({
 }: SummaryCardProps) {
   return (
     <article
-      className="app-card dashboard-summary-card p-5"
+      className="app-card dashboard-summary-card min-w-0 p-5"
       aria-busy={loading}
     >
       <div className="summary-card-heading flex items-center gap-2">
-        <span className="summary-card-icon">
+        <span className="summary-card-icon shrink-0">
           <Icon
             size={23}
             strokeWidth={1.9}
@@ -85,14 +76,14 @@ function SummaryCard({
           />
         </span>
 
-        <h2 className="font-semibold">
+        <h2 className="wrap-break-word font-semibold">
           {title}
         </h2>
       </div>
 
       <p
         className={
-          `summary-card-value text-3xl font-bold mt-4 ${
+          `summary-card-value mt-4 wrap-break-word text-3xl font-bold ${
             highlighted ? 'text-brand' : ''
           }`
         }
@@ -100,7 +91,7 @@ function SummaryCard({
         {value}
       </p>
 
-      <p className="text-muted text-sm mt-2">
+      <p className="text-muted text-sm mt-2 leading-relaxed">
         {description}
       </p>
 
@@ -112,10 +103,6 @@ function SummaryCard({
     </article>
   );
 }
-
-// ============================================
-// ENERGY SUMMARY COMPONENT
-// ============================================
 
 export function EnergySummaryCards({
   mix,
@@ -144,9 +131,16 @@ export function EnergySummaryCards({
     bestWindow.data?.durationHours ??
     settings.energy.defaultChargingDuration;
 
-  // ==========================================
-  // DISPLAY STATUS
-  // ==========================================
+  const emissionsEstimate = today
+    ? calculateDailyEmissions(today, 1)
+    : null;
+
+  const carbonIntensity =
+    emissionsEstimate?.carbonIntensityGramsPerKwh ??
+    null;
+
+  const energyLoading =
+    mix.isLoading || mix.isRefreshing;
 
   const todayDescription =
     mix.isLoading
@@ -183,17 +177,20 @@ export function EnergySummaryCards({
           ? 'Station catalogue not connected yet'
           : 'Charging stations in the catalogue';
 
-  // ==========================================
-  // SUMMARY CARDS
-  // ==========================================
+  const carbonIntensityDescription =
+    mix.isLoading
+      ? 'Loading electricity generation data...'
+      : mix.isError && !today
+        ? 'Unable to load electricity generation data'
+        : carbonIntensity === null
+          ? 'Carbon intensity estimate unavailable'
+          : 'Estimated daily CO₂ intensity';
 
   return (
     <div
       className="dashboard-grid"
       aria-label="Energy and charging overview"
     >
-      {/* CLEAN ENERGY TODAY */}
-
       <SummaryCard
         title="Clean Energy Today"
         icon={Leaf}
@@ -202,9 +199,7 @@ export function EnergySummaryCards({
           language,
         )}
         description={todayDescription}
-        loading={
-          mix.isLoading || mix.isRefreshing
-        }
+        loading={energyLoading}
       >
         {today?.status === 'partial' && (
           <p className="text-sm">
@@ -226,8 +221,6 @@ export function EnergySummaryCards({
         )}
       </SummaryCard>
 
-      {/* CLEANEST DAY */}
-
       <SummaryCard
         title="Cleanest Day"
         icon={CalendarDays}
@@ -236,9 +229,7 @@ export function EnergySummaryCards({
           language,
         )}
         description={cleanestDayDescription}
-        loading={
-          mix.isLoading || mix.isRefreshing
-        }
+        loading={energyLoading}
       >
         {mix.data?.status === 'partial' && (
           <p className="text-sm">
@@ -252,8 +243,6 @@ export function EnergySummaryCards({
           </p>
         )}
       </SummaryCard>
-
-      {/* BEST CHARGING WINDOW */}
 
       <SummaryCard
         title="Best Charging Window"
@@ -301,8 +290,6 @@ export function EnergySummaryCards({
         )}
       </SummaryCard>
 
-      {/* UK CHARGING STATIONS */}
-
       <SummaryCard
         title="UK Charging Stations"
         icon={MapPin}
@@ -320,6 +307,90 @@ export function EnergySummaryCards({
         >
           Explore stations
         </Link>
+      </SummaryCard>
+
+      <SummaryCard
+        title="Estimated Carbon Intensity"
+        icon={Cloud}
+        value={
+          carbonIntensity === null
+            ? 'Unavailable'
+            : formatNumber(
+                carbonIntensity,
+                language,
+                2,
+              )
+        }
+        description={carbonIntensityDescription}
+        loading={energyLoading}
+        highlighted={carbonIntensity !== null}
+      >
+        <div className="flex min-w-0 flex-col gap-2">
+          {carbonIntensity !== null && (
+            <>
+              <p className="font-semibold">
+                gCO₂/kWh
+              </p>
+
+              <p className="text-muted text-xs leading-relaxed">
+                Calculated using the daily electricity
+                generation mix and fixed emission factors.
+              </p>
+
+              {today && (
+                <p className="text-muted text-xs">
+                  {formatDate(today.from, language)}
+                </p>
+              )}
+            </>
+          )}
+
+          {emissionsEstimate?.status === 'partial' && (
+            <p className="text-warning text-sm">
+              Partial forecast
+              {emissionsEstimate.coveragePercentage !== null && (
+                <>
+                  {' — '}
+                  {formatPercentage(
+                    emissionsEstimate.coveragePercentage,
+                    language,
+                    0,
+                  )}
+                  {' coverage'}
+                </>
+              )}
+            </p>
+          )}
+
+          {mix.isError && carbonIntensity !== null && (
+            <p className="text-muted text-sm">
+              Previously loaded forecast
+            </p>
+          )}
+
+          {mix.isRefreshing &&
+            !mix.isError &&
+            carbonIntensity !== null && (
+              <p className="text-muted text-xs">
+                Updating forecast...
+              </p>
+            )}
+
+          {emissionsEstimate?.status === 'unavailable' &&
+            !energyLoading && (
+              <p className="text-muted text-xs leading-relaxed">
+                A usable electricity generation mix
+                is required to estimate emissions.
+              </p>
+            )}
+
+          <Link
+            to="/energy"
+            className="text-brand font-semibold inline-flex min-h-11 items-center self-start"
+          >
+            Explore energy and emissions
+          </Link>
+        </div>
       </SummaryCard>
     </div>
   );

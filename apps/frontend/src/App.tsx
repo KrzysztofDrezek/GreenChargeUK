@@ -39,6 +39,14 @@ const ReservationsPage = lazy(
   () => import('./pages/ReservationsPage'),
 );
 
+const EnergyPage = lazy(
+  () => import('./pages/EnergyPage'),
+);
+
+const SmartChargingPage = lazy(
+  () => import('./pages/SmartChargingPage'),
+);
+
 // ============================================
 // PAGE LOADING FALLBACK
 // ============================================
@@ -181,13 +189,10 @@ export default function App() {
         {/* SMART CHARGING */}
 
         <Route
-          path="smart-charging"
+          path="/smart-charging"
           element={
             <ProtectedPage sectionName="Smart Charging">
-              <PagePlaceholder
-                title="Smart Charging"
-                description="Find the best time to charge your vehicle using electricity generation forecasts."
-              />
+              <SmartChargingPage />
             </ProtectedPage>
           }
         />
@@ -206,13 +211,10 @@ export default function App() {
         {/* ENERGY AND EMISSIONS */}
 
         <Route
-          path="energy"
+          path="/energy"
           element={
             <ProtectedPage sectionName="Energy & Emissions">
-              <PagePlaceholder
-                title="Energy & Emissions"
-                description="Explore electricity generation and clean energy forecasts."
-              />
+              <EnergyPage />
             </ProtectedPage>
           }
         />
