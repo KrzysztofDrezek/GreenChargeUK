@@ -4,6 +4,7 @@ import { NavLink } from 'react-router-dom';
 import {
   LayoutDashboard,
   MapPin,
+  Route,
   Zap,
   CalendarDays,
   ChartNoAxesCombined,
@@ -45,6 +46,11 @@ const navigationItems: readonly NavigationItem[] = [
     path: '/chargers',
     label: 'Find Chargers',
     icon: MapPin,
+  },
+  {
+    path: '/journey-planner',
+    label: 'Journey Planner',
+    icon: Route,
   },
   {
     path: '/smart-charging',

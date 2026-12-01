@@ -1263,3 +1263,79 @@ a {
       var(--safe-area-top);
   }
 }
+
+
+/* ============================================
+   BUTTON LAYOUT CORRECTION
+   ============================================ */
+
+.app-button,
+.app-button-primary,
+.app-button-secondary {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+
+  gap: 0.5rem;
+
+  min-height: 44px;
+  padding: 0.625rem 1rem;
+
+  border-radius: 0.625rem;
+
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+
+  text-align: center;
+  vertical-align: middle;
+
+  cursor: pointer;
+}
+
+.app-button > svg,
+.app-button-secondary > svg {
+  position: static;
+
+  display: block;
+
+  flex: 0 0 auto;
+  align-self: center;
+
+  margin: 0;
+}
+
+/* Primary action buttons */
+
+.app-button-primary {
+  border: 1px solid transparent;
+}
+
+/* Hide decorative icons in primary buttons.
+   Preserve loading indicators. */
+
+.app-button-primary > svg:not(.animate-spin) {
+  display: none;
+}
+
+.app-button-primary > svg.animate-spin {
+  position: static;
+
+  display: block;
+
+  flex: 0 0 auto;
+  align-self: center;
+
+  margin: 0;
+}
+
+/* Disabled buttons */
+
+.app-button:disabled,
+.app-button-primary:disabled,
+.app-button-secondary:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}

@@ -1,0 +1,671 @@
+
+/* ============================================
+   GREENCHARGEUK — JOURNEY PLANNER
+   ============================================ */
+
+.journey-planner-page {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  isolation: isolate;
+}
+
+/* ============================================
+   RESPONSIVE CONTENT
+   ============================================ */
+
+.journey-planner-page section,
+.journey-planner-page article,
+.journey-planner-page fieldset,
+.journey-planner-page dl,
+.journey-planner-page dd,
+.journey-planner-page nav {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.journey-planner-page fieldset {
+  min-inline-size: 0;
+}
+
+.journey-planner-page legend {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.journey-planner-page h1,
+.journey-planner-page h2,
+.journey-planner-page h3,
+.journey-planner-page h4,
+.journey-planner-page p,
+.journey-planner-page dd {
+  overflow-wrap: anywhere;
+}
+
+/* ============================================
+   HIDDEN CONTENT
+   ============================================ */
+
+.journey-planner-page [hidden] {
+  display: none !important;
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+
+.journey-planner-page > .app-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.journey-planner-page > .app-hero::before {
+  position: absolute;
+  inset-inline-end: -5rem;
+  inset-block-end: -7rem;
+
+  width: 19rem;
+  height: 19rem;
+
+  border: 1px solid var(--color-primary);
+  border-radius: 50%;
+
+  opacity: 0.08;
+
+  pointer-events: none;
+
+  content: '';
+}
+
+/* ============================================
+   FORM CONTROLS
+   ============================================ */
+
+.journey-planner-page input,
+.journey-planner-page select,
+.journey-planner-page textarea {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.journey-planner-page input[type='number'],
+.journey-planner-page input[type='datetime-local'],
+.journey-planner-page input[type='search'],
+.journey-planner-page select {
+  min-height: 44px;
+}
+
+.journey-planner-page input[type='datetime-local'] {
+  width: 100%;
+  min-inline-size: 0;
+
+  color: var(--color-content);
+  background-color: var(--color-surface);
+}
+
+.journey-planner-page input[type='checkbox'],
+.journey-planner-page input[type='radio'],
+.journey-planner-page input[type='range'] {
+  accent-color: var(--color-primary);
+}
+
+.journey-planner-page input[type='range'] {
+  min-height: 44px;
+  max-width: 100%;
+
+  touch-action: pan-y;
+}
+
+.journey-planner-page input[type='number'] {
+  font-variant-numeric: tabular-nums;
+}
+
+.journey-planner-page input[aria-invalid='true'],
+.journey-planner-page select[aria-invalid='true'] {
+  border-color: var(--color-danger);
+}
+
+.journey-planner-page input:disabled,
+.journey-planner-page select:disabled,
+.journey-planner-page button:disabled {
+  cursor: not-allowed;
+}
+
+/* ============================================
+   BUTTONS AND NAVIGATION
+   ============================================ */
+
+.journey-planner-page .app-button,
+.journey-planner-page .app-button-primary {
+  min-height: 44px;
+  max-width: 100%;
+
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.journey-planner-page .app-icon-button {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.journey-planner-page button > svg {
+  flex-shrink: 0;
+}
+
+.journey-planner-page nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.journey-planner-page nav button {
+  flex: 0 1 auto;
+}
+
+.journey-planner-page nav button[aria-pressed='true'] {
+  border-color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* ============================================
+   KEYBOARD ACCESSIBILITY
+   ============================================ */
+
+.journey-planner-page :where(
+  button,
+  input,
+  select,
+  textarea,
+  summary,
+  a
+):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.journey-planner-page [tabindex='-1']:focus {
+  outline: none;
+}
+
+.journey-planner-page
+  label:has(input[type='checkbox']:focus-visible),
+.journey-planner-page
+  label:has(input[type='radio']:focus-visible) {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.journey-planner-page summary {
+  min-height: 44px;
+  padding-block: 0.5rem;
+}
+
+/* ============================================
+   RESULT CARDS
+   ============================================ */
+
+.journey-planner-page .app-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.journey-planner-page .status-message {
+  min-width: 0;
+  max-width: 100%;
+
+  overflow-wrap: anywhere;
+}
+
+.journey-planner-page .status-message > svg {
+  flex-shrink: 0;
+}
+
+.journey-planner-page .tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================
+   SVG BATTERY CHART
+   ============================================ */
+
+.journey-planner-page svg[role='img'] {
+  display: block;
+
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+.journey-planner-page svg[role='img'] text {
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================
+   LEAFLET MAP CONTAINER
+   ============================================ */
+
+.journey-planner-page .leaflet-container {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+
+  font-family: inherit;
+
+  background-color:
+    var(--color-surface-secondary);
+
+  isolation: isolate;
+}
+
+.journey-planner-page .leaflet-container:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: -3px;
+}
+
+/* ============================================
+   LEAFLET CONTROLS
+   ============================================ */
+
+.journey-planner-page .leaflet-bar {
+  overflow: hidden;
+
+  border: 1px solid var(--color-line);
+  border-radius: 0.5rem;
+
+  box-shadow:
+    0 2px 8px rgb(0 0 0 / 12%);
+}
+
+.journey-planner-page .leaflet-bar a,
+.journey-planner-page .leaflet-bar a:hover {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  color: var(--color-content);
+
+  background-color:
+    var(--color-surface);
+
+  border-bottom-color:
+    var(--color-line);
+}
+
+.journey-planner-page .leaflet-bar a:hover {
+  background-color:
+    var(--color-surface-secondary);
+}
+
+.journey-planner-page
+  .leaflet-bar a.leaflet-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.journey-planner-page
+  .leaflet-control-attribution {
+  max-width: calc(100% - 8px);
+
+  padding: 3px 6px;
+
+  color: var(--color-content);
+
+  background-color:
+    var(--color-surface);
+
+  font-size: 10px;
+
+  white-space: normal;
+}
+
+.journey-planner-page
+  .leaflet-control-attribution a {
+  color: var(--color-content);
+
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ============================================
+   LEAFLET POPUPS
+   ============================================ */
+
+.journey-planner-page
+  .leaflet-popup-content-wrapper,
+.journey-planner-page
+  .leaflet-popup-tip {
+  color: var(--color-content);
+
+  background-color:
+    var(--color-surface);
+}
+
+.journey-planner-page
+  .leaflet-popup-content-wrapper {
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+}
+
+.journey-planner-page .leaflet-popup-content {
+  min-width: 0;
+
+  max-width: min(18rem, 65vw);
+
+  max-height: 45vh;
+
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.journey-planner-page
+  .leaflet-popup-content strong {
+  color: var(--color-content);
+}
+
+.journey-planner-page
+  .leaflet-container a.leaflet-popup-close-button {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+
+  color: var(--color-content);
+}
+
+.journey-planner-page
+  .leaflet-popup-content .app-button {
+  margin-top: 0.5rem;
+}
+
+/* ============================================
+   CUSTOM JOURNEY MARKERS
+   ============================================ */
+
+.journey-planner-page .journey-map-marker {
+  background: transparent;
+
+  border: 0;
+}
+
+.journey-planner-page
+  .journey-map-marker:focus-visible {
+  outline: 3px solid var(--color-content);
+  outline-offset: 5px;
+
+  border-radius: 0.25rem;
+}
+
+/* ============================================
+   EXPANDED MAP DIALOG
+   ============================================ */
+
+.journey-planner-page dialog {
+  box-sizing: border-box;
+
+  max-width: min(72rem, calc(100vw - 1rem));
+  max-height: 95dvh;
+
+  overscroll-behavior: contain;
+
+  color: var(--color-content);
+  background-color: var(--color-surface);
+  border-color: var(--color-line);
+}
+
+.journey-planner-page dialog:not([open]) {
+  display: none;
+}
+
+.journey-planner-page dialog::backdrop {
+  background-color: rgb(0 0 0 / 65%);
+}
+
+.journey-planner-page dialog .leaflet-container {
+  min-height: 15rem;
+}
+
+/* ============================================
+   DARK MODE FORM CONTROLS
+   ============================================ */
+
+[data-theme='dark']
+  .journey-planner-page input,
+[data-theme='dark']
+  .journey-planner-page select {
+  color-scheme: dark;
+}
+
+[data-theme='light']
+  .journey-planner-page input,
+[data-theme='light']
+  .journey-planner-page select {
+  color-scheme: light;
+}
+
+/* ============================================
+   HIGH CONTRAST
+   ============================================ */
+
+[data-high-contrast='true']
+  .journey-planner-page .app-card,
+[data-high-contrast='true']
+  .journey-planner-page .app-button,
+[data-high-contrast='true']
+  .journey-planner-page .app-input,
+[data-high-contrast='true']
+  .journey-planner-page .app-select {
+  border-color: var(--color-content);
+}
+
+[data-high-contrast='true']
+  .journey-planner-page
+  button[aria-pressed='true'] {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+/* ============================================
+   REDUCED MOTION
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-planner-page *,
+  .journey-planner-page *::before,
+  .journey-planner-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
+
+    scroll-behavior: auto !important;
+  }
+}
+
+[data-reduced-motion='true']
+  .journey-planner-page *,
+[data-reduced-motion='true']
+  .journey-planner-page *::before,
+[data-reduced-motion='true']
+  .journey-planner-page *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+
+  transition-duration: 0.01ms !important;
+
+  scroll-behavior: auto !important;
+}
+
+/* ============================================
+   SIMPLIFIED INTERFACE
+   ============================================ */
+
+[data-simplified='true']
+  .journey-planner-page > .app-hero::before {
+  display: none;
+}
+
+[data-simplified='true']
+  .journey-planner-page .app-card {
+  box-shadow: none;
+}
+
+/* ============================================
+   MOBILE LAYOUT
+   ============================================ */
+
+@media (max-width: 640px) {
+  .journey-planner-page {
+    max-width: 100%;
+  }
+
+  .journey-planner-page .app-card {
+    padding: 1rem;
+  }
+
+  .journey-planner-page nav button {
+    flex: 1 1 8rem;
+  }
+
+  .journey-planner-page
+    .leaflet-popup-content {
+    max-width: 65vw;
+  }
+
+  .journey-planner-page dialog {
+    width: calc(100vw - 1rem);
+
+    max-height: 94dvh;
+
+    padding: 0.75rem;
+  }
+}
+
+/* ============================================
+   SMALL MOBILE SCREENS
+   ============================================ */
+
+@media (max-width: 380px) {
+  .journey-planner-page .app-card {
+    padding: 0.75rem;
+  }
+
+  .journey-planner-page
+    .app-button,
+  .journey-planner-page
+    .app-button-primary {
+    gap: 0.375rem;
+
+    padding-inline: 0.625rem;
+  }
+
+  .journey-planner-page nav button {
+    flex: 1 1 100%;
+  }
+
+  .journey-planner-page
+    .leaflet-control-attribution {
+    font-size: 9px;
+  }
+}
+
+/* ============================================
+   LARGE TEXT SETTINGS
+   ============================================ */
+
+[data-font-scale='150']
+  .journey-planner-page nav button,
+[data-font-scale='200']
+  .journey-planner-page nav button {
+  flex: 1 1 100%;
+}
+
+[data-font-scale='150']
+  .journey-planner-page button,
+[data-font-scale='200']
+  .journey-planner-page button {
+  height: auto;
+
+  white-space: normal;
+}
+
+[data-font-scale='150']
+  .journey-planner-page
+  .leaflet-popup-content,
+[data-font-scale='200']
+  .journey-planner-page
+  .leaflet-popup-content {
+  max-width: 65vw;
+  max-height: 40vh;
+
+  font-size: 1rem;
+}
+
+/* ============================================
+   SYSTEM FORCED COLOURS
+   ============================================ */
+
+@media (forced-colors: active) {
+  .journey-planner-page
+    button[aria-pressed='true'] {
+    outline: 2px solid Highlight;
+  }
+
+  .journey-planner-page
+    .journey-map-marker > div {
+    border: 3px solid CanvasText !important;
+
+    background: Canvas !important;
+    color: CanvasText !important;
+  }
+
+  .journey-planner-page
+    .leaflet-popup-content-wrapper {
+    border: 1px solid CanvasText;
+  }
+
+  .journey-planner-page
+    .status-message {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* ============================================
+   PRINT SUPPORT
+   ============================================ */
+
+@media print {
+  .journey-planner-page {
+    width: 100%;
+  }
+
+  .journey-planner-page .app-card {
+    break-inside: avoid;
+
+    box-shadow: none;
+  }
+
+  .journey-planner-page button,
+  .journey-planner-page nav,
+  .journey-planner-page dialog,
+  .journey-planner-page .leaflet-control-zoom {
+    display: none !important;
+  }
+
+  .journey-planner-page
+    .leaflet-control-attribution {
+    display: block !important;
+  }
+}

@@ -20,6 +20,7 @@ import { useSettings } from './hooks/useSettings';
 
 import './styles/layout.css';
 import './styles/accessibility.css';
+import './styles/journey.css';
 
 // ============================================
 // GREENCHARGE UK
@@ -30,6 +31,10 @@ import './styles/accessibility.css';
 
 const ChargersPage = lazy(
   () => import('./pages/ChargersPage'),
+);
+
+const JourneyPlannerPage = lazy(
+  () => import('./pages/JourneyPlannerPage'),
 );
 
 // ============================================
@@ -166,10 +171,7 @@ export default function App() {
           path="journey-planner"
           element={
             <ProtectedPage sectionName="Journey Planner">
-              <PagePlaceholder
-                title="Journey Planner"
-                description="Plan your electric vehicle journey and optimise charging stops along your route."
-              />
+              <JourneyPlannerPage />
             </ProtectedPage>
           }
         />
