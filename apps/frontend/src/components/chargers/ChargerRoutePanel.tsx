@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import {
   AlertCircle,
@@ -160,14 +161,9 @@ export default function ChargerRoutePanel({
           />
 
           <div className="min-w-0">
-            <h2 className="text-lg font-semibold">
-              Route to charger
-            </h2>
+            <h2 className="text-lg font-semibold"><GreenChargeTranslatedText text={"Route to charger"} fallback={"Route to charger"} /></h2>
 
-            <p className="text-sm text-muted">
-              Plan your drive and arrive
-              before charging begins.
-            </p>
+            <p className="text-sm text-muted"><GreenChargeTranslatedText text={"Plan your drive and arrive before charging begins."} fallback={"Plan your drive and arrive before charging begins."} /></p>
           </div>
         </div>
 
@@ -199,9 +195,7 @@ export default function ChargerRoutePanel({
           </div>
 
           <div className="min-w-0 flex-1">
-            <p className="text-sm text-muted">
-              Starting location
-            </p>
+            <p className="text-sm text-muted"><GreenChargeTranslatedText text={"Starting location"} fallback={"Starting location"} /></p>
 
             <p className="font-semibold wrap-break-word">
               {
@@ -226,9 +220,7 @@ export default function ChargerRoutePanel({
           </div>
 
           <div className="min-w-0 flex-1">
-            <p className="text-sm text-muted">
-              Charging station
-            </p>
+            <p className="text-sm text-muted"><GreenChargeTranslatedText text={"Charging station"} fallback={"Charging station"} /></p>
 
             <p className="font-semibold wrap-break-word">
               {destinationName}
@@ -248,9 +240,7 @@ export default function ChargerRoutePanel({
           />
 
           <div className="min-w-0">
-            <p className="font-medium">
-              Planned charging start
-            </p>
+            <p className="font-medium"><GreenChargeTranslatedText text={"Planned charging start"} fallback={"Planned charging start"} /></p>
 
             <p className="mt-1 text-sm text-muted">
               {chargingStartsAt
@@ -269,10 +259,7 @@ export default function ChargerRoutePanel({
               <Timer
                 size={18}
                 aria-hidden="true"
-              />
-
-              Arrival buffer
-            </span>
+              /><GreenChargeTranslatedText text={"Arrival buffer"} fallback={"Arrival buffer"} /></span>
 
             <select
               className="app-select w-full min-w-0"
@@ -298,10 +285,7 @@ export default function ChargerRoutePanel({
               )}
             </select>
 
-            <span className="text-sm text-muted">
-              Additional time to arrive,
-              park and prepare for charging.
-            </span>
+            <span className="text-sm text-muted"><GreenChargeTranslatedText text={"Additional time to arrive, park and prepare for charging."} fallback={"Additional time to arrive, park and prepare for charging."} /></span>
           </label>
         )}
       </div>
@@ -351,15 +335,9 @@ export default function ChargerRoutePanel({
             />
 
             <div className="min-w-0">
-              <p className="font-semibold">
-                Calculating your driving route
-              </p>
+              <p className="font-semibold"><GreenChargeTranslatedText text={"Calculating your driving route"} fallback={"Calculating your driving route"} /></p>
 
-              <p className="text-sm">
-                Retrieving road distance,
-                travel duration and route
-                geometry.
-              </p>
+              <p className="text-sm"><GreenChargeTranslatedText text={"Retrieving road distance, travel duration and route geometry."} fallback={"Retrieving road distance, travel duration and route geometry."} /></p>
             </div>
           </div>
 
@@ -368,9 +346,7 @@ export default function ChargerRoutePanel({
               type="button"
               className="app-button min-h-11 self-start"
               onClick={onCancel}
-            >
-              Cancel
-            </button>
+            ><GreenChargeTranslatedText text={"Cancel"} fallback={"Cancel"} /></button>
           )}
         </div>
       )}
@@ -403,10 +379,7 @@ export default function ChargerRoutePanel({
               <RefreshCw
                 size={18}
                 aria-hidden="true"
-              />
-
-              Try again
-            </button>
+              /><GreenChargeTranslatedText text={"Try again"} fallback={"Try again"} /></button>
           )}
         </div>
       )}
@@ -447,12 +420,7 @@ export default function ChargerRoutePanel({
               aria-hidden="true"
             />
 
-            <p className="text-sm">
-              Your charging schedule or
-              arrival buffer has changed.
-              Recalculate the route to
-              update departure information.
-            </p>
+            <p className="text-sm"><GreenChargeTranslatedText text={"Your charging schedule or arrival buffer has changed. Recalculate the route to update departure information."} fallback={"Your charging schedule or arrival buffer has changed. Recalculate the route to update departure information."} /></p>
           </div>
         )}
 
@@ -466,10 +434,7 @@ export default function ChargerRoutePanel({
                 <Route
                   size={18}
                   aria-hidden="true"
-                />
-
-                Driving distance
-              </div>
+                /><GreenChargeTranslatedText text={"Driving distance"} fallback={"Driving distance"} /></div>
 
               <p className="mt-2 text-2xl font-semibold tabular-nums">
                 {formatDistance(
@@ -485,10 +450,7 @@ export default function ChargerRoutePanel({
                 <Clock
                   size={18}
                   aria-hidden="true"
-                />
-
-                Estimated driving time
-              </div>
+                /><GreenChargeTranslatedText text={"Estimated driving time"} fallback={"Estimated driving time"} /></div>
 
               <p className="mt-2 text-2xl font-semibold tabular-nums">
                 {formatTravelDuration(
@@ -521,9 +483,7 @@ export default function ChargerRoutePanel({
                   />
 
                   <div className="min-w-0">
-                    <p className="text-sm font-medium">
-                      Suggested departure time
-                    </p>
+                    <p className="text-sm font-medium"><GreenChargeTranslatedText text={"Suggested departure time"} fallback={"Suggested departure time"} /></p>
 
                     <p className="mt-1 text-xl font-semibold wrap-break-word">
                       {formatDateTime(
@@ -536,9 +496,7 @@ export default function ChargerRoutePanel({
 
                 <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
                   <div>
-                    <p className="text-sm">
-                      Driving duration
-                    </p>
+                    <p className="text-sm"><GreenChargeTranslatedText text={"Driving duration"} fallback={"Driving duration"} /></p>
 
                     <p className="font-semibold">
                       {formatTravelDuration(
@@ -549,9 +507,7 @@ export default function ChargerRoutePanel({
                   </div>
 
                   <div>
-                    <p className="text-sm">
-                      Arrival buffer
-                    </p>
+                    <p className="text-sm"><GreenChargeTranslatedText text={"Arrival buffer"} fallback={"Arrival buffer"} /></p>
 
                     <p className="font-semibold">
                       {route.bufferMinutes} min
@@ -559,9 +515,7 @@ export default function ChargerRoutePanel({
                   </div>
 
                   <div>
-                    <p className="text-sm">
-                      Planned charging start
-                    </p>
+                    <p className="text-sm"><GreenChargeTranslatedText text={"Planned charging start"} fallback={"Planned charging start"} /></p>
 
                     <p className="font-semibold wrap-break-word">
                       {formatDateTime(
@@ -572,9 +526,7 @@ export default function ChargerRoutePanel({
                   </div>
 
                   <div>
-                    <p className="text-sm">
-                      Total time required
-                    </p>
+                    <p className="text-sm"><GreenChargeTranslatedText text={"Total time required"} fallback={"Total time required"} /></p>
 
                     <p className="font-semibold">
                       {formatTravelDuration(
@@ -595,20 +547,10 @@ export default function ChargerRoutePanel({
                       aria-hidden="true"
                     />
 
-                    <p className="text-sm font-medium">
-                      The suggested departure time
-                      has already passed. Consider
-                      choosing a later charging
-                      session.
-                    </p>
+                    <p className="text-sm font-medium"><GreenChargeTranslatedText text={"The suggested departure time has already passed. Consider choosing a later charging session."} fallback={"The suggested departure time has already passed. Consider choosing a later charging session."} /></p>
                   </div>
                 ) : (
-                  <p className="text-sm">
-                    Leave by the suggested time
-                    to allow for the estimated
-                    journey and selected arrival
-                    buffer.
-                  </p>
+                  <p className="text-sm"><GreenChargeTranslatedText text={"Leave by the suggested time to allow for the estimated journey and selected arrival buffer."} fallback={"Leave by the suggested time to allow for the estimated journey and selected arrival buffer."} /></p>
                 )}
               </div>
             )}
@@ -622,11 +564,7 @@ export default function ChargerRoutePanel({
                   aria-hidden="true"
                 />
 
-                <p className="text-sm">
-                  Select a charging start time
-                  to calculate a suggested
-                  departure time.
-                </p>
+                <p className="text-sm"><GreenChargeTranslatedText text={"Select a charging start time to calculate a suggested departure time."} fallback={"Select a charging start time to calculate a suggested departure time."} /></p>
               </div>
             )}
 
@@ -643,10 +581,7 @@ export default function ChargerRoutePanel({
                   <MapPin
                     size={18}
                     aria-hidden="true"
-                  />
-
-                  Show route on map
-                </button>
+                  /><GreenChargeTranslatedText text={"Show route on map"} fallback={"Show route on map"} /></button>
               )}
 
               {onReserve && (
@@ -662,11 +597,7 @@ export default function ChargerRoutePanel({
                   <Zap
                     size={18}
                     aria-hidden="true"
-                  />
-
-                  Create demo reservation
-
-                  <ArrowRight
+                  /><GreenChargeTranslatedText text={"Create demo reservation"} fallback={"Create demo reservation"} /><ArrowRight
                     size={18}
                     aria-hidden="true"
                   />
@@ -685,31 +616,19 @@ export default function ChargerRoutePanel({
                 aria-hidden="true"
               />
 
-              <p>
-                Driving times are estimates
-                and do not include live
-                traffic, road closures or
-                unexpected delays.
-              </p>
+              <p><GreenChargeTranslatedText text={"Driving times are estimates and do not include live traffic, road closures or unexpected delays."} fallback={"Driving times are estimates and do not include live traffic, road closures or unexpected delays."} /></p>
             </div>
 
-            <p>
-              A calculated route does not
-              guarantee charger availability.
-              Reservations within GreenChargeUK
-              are simulated.
-            </p>
+            <p><GreenChargeTranslatedText text={"A calculated route does not guarantee charger availability. Reservations within GreenChargeUK are simulated."} fallback={"A calculated route does not guarantee charger availability. Reservations within GreenChargeUK are simulated."} /></p>
 
-            <p>
-              Calculated:{' '}
+            <p><GreenChargeTranslatedText text={"Calculated:"} fallback={"Calculated:"} />{' '}
               {formatDateTime(
                 route.calculatedAt,
                 language,
               )}
             </p>
 
-            <p>
-              Routing by{' '}
+            <p><GreenChargeTranslatedText text={"Routing by"} fallback={"Routing by"} />{' '}
               <a
                 href={
                   ROUTING_PROVIDER_ATTRIBUTION.website
@@ -719,8 +638,7 @@ export default function ChargerRoutePanel({
                 className="underline"
               >
                 OSRM
-              </a>
-              . Map data ©{' '}
+              </a><GreenChargeTranslatedText text={". Map data ©"} fallback={". Map data ©"} />{' '}
               <a
                 href={
                   ROUTING_PROVIDER_ATTRIBUTION.mapDataWebsite
@@ -740,11 +658,7 @@ export default function ChargerRoutePanel({
       {/* LOCATION PRIVACY */}
 
       {!compact && (
-        <p className="text-xs text-muted">
-          Location coordinates are sent to
-          an external routing provider
-          when you calculate a driving route.
-        </p>
+        <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Location coordinates are sent to an external routing provider when you calculate a driving route."} fallback={"Location coordinates are sent to an external routing provider when you calculate a driving route."} /></p>
       )}
     </section>
   );

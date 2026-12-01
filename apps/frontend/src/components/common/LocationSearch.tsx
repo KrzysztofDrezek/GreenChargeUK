@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import { useId, useState } from 'react';
 
@@ -349,10 +350,7 @@ export default function LocationSearch({
             <p
               id={helpId}
               className="text-sm text-muted"
-            >
-              Enter an address, postcode, city
-              or place name.
-            </p>
+            ><GreenChargeTranslatedText text={"Enter an address, postcode, city or place name."} fallback={"Enter an address, postcode, city or place name."} /></p>
           )}
         </div>
 
@@ -363,9 +361,7 @@ export default function LocationSearch({
                 htmlFor={countryId}
                 className="flex items-center gap-2 text-sm font-medium"
               >
-                <Globe2 size={16} aria-hidden="true" />
-                Country
-              </label>
+                <Globe2 size={16} aria-hidden="true" /><GreenChargeTranslatedText text={"Country"} fallback={"Country"} /></label>
 
               <select
                 id={countryId}
@@ -460,10 +456,7 @@ export default function LocationSearch({
               />
             ) : (
               <Search size={18} aria-hidden="true" />
-            )}
-
-            Search
-          </button>
+            )}<GreenChargeTranslatedText text={"Search"} fallback={"Search"} /></button>
         </div>
       </div>
 
@@ -493,10 +486,7 @@ export default function LocationSearch({
                 />
               ) : (
                 <LocateFixed size={18} aria-hidden="true" />
-              )}
-
-              Use my location
-            </button>
+              )}<GreenChargeTranslatedText text={"Use my location"} fallback={"Use my location"} /></button>
           )}
 
           {onPickOnMap && (
@@ -506,9 +496,7 @@ export default function LocationSearch({
               disabled={disabled || isBusy}
               onClick={handleMapSelection}
             >
-              <MapPinned size={18} aria-hidden="true" />
-              Select on map
-            </button>
+              <MapPinned size={18} aria-hidden="true" /><GreenChargeTranslatedText text={"Select on map"} fallback={"Select on map"} /></button>
           )}
         </div>
       )}
@@ -516,19 +504,13 @@ export default function LocationSearch({
       {/* GEOLOCATION LIMITATIONS */}
 
       {allowGeolocation && !geolocation.isSupported && (
-        <p className="text-sm text-muted">
-          Device location is not supported by
-          this browser. Enter an address instead.
-        </p>
+        <p className="text-sm text-muted"><GreenChargeTranslatedText text={"Device location is not supported by this browser. Enter an address instead."} fallback={"Device location is not supported by this browser. Enter an address instead."} /></p>
       )}
 
       {allowGeolocation &&
         geolocation.isSupported &&
         !geolocation.isSecureContext && (
-          <p className="text-sm text-muted">
-            Device location requires a secure
-            HTTPS connection.
-          </p>
+          <p className="text-sm text-muted"><GreenChargeTranslatedText text={"Device location requires a secure HTTPS connection."} fallback={"Device location requires a secure HTTPS connection."} /></p>
         )}
 
       {/* LOADING STATE */}
@@ -554,9 +536,7 @@ export default function LocationSearch({
             type="button"
             className="app-button min-h-11"
             onClick={handleCancel}
-          >
-            Cancel
-          </button>
+          ><GreenChargeTranslatedText text={"Cancel"} fallback={"Cancel"} /></button>
         </div>
       )}
 
@@ -581,9 +561,7 @@ export default function LocationSearch({
           </div>
 
           {geocoding.error?.isRateLimited && (
-            <p className="text-sm">
-              Please wait a moment before trying again.
-            </p>
+            <p className="text-sm"><GreenChargeTranslatedText text={"Please wait a moment before trying again."} fallback={"Please wait a moment before trying again."} /></p>
           )}
 
           {geocoding.isError && (
@@ -594,9 +572,7 @@ export default function LocationSearch({
               onClick={() => {
                 void handleRetry();
               }}
-            >
-              Try again
-            </button>
+            ><GreenChargeTranslatedText text={"Try again"} fallback={"Try again"} /></button>
           )}
         </div>
       )}
@@ -607,11 +583,7 @@ export default function LocationSearch({
         <div
           role="status"
           className="status-message status-warning"
-        >
-          No matching locations were found.
-          Check the address, postcode or selected
-          country and try again.
-        </div>
+        ><GreenChargeTranslatedText text={"No matching locations were found. Check the address, postcode or selected country and try again."} fallback={"No matching locations were found. Check the address, postcode or selected country and try again."} /></div>
       )}
 
       {/* MULTIPLE SEARCH RESULTS */}
@@ -623,14 +595,9 @@ export default function LocationSearch({
             className="status-message status-info"
           >
             <p className="font-semibold">
-              {geocoding.results.length}{' '}
-              matching locations
-            </p>
+              {geocoding.results.length}{' '}<GreenChargeTranslatedText text={"matching locations"} fallback={"matching locations"} /></p>
 
-            <p className="mt-1 text-sm">
-              Select the correct location below
-              to continue.
-            </p>
+            <p className="mt-1 text-sm"><GreenChargeTranslatedText text={"Select the correct location below to continue."} fallback={"Select the correct location below to continue."} /></p>
           </div>
 
           <ul
@@ -676,9 +643,7 @@ export default function LocationSearch({
                       )}
                     </span>
 
-                    <span className="text-sm font-medium text-primary">
-                      Select this location
-                    </span>
+                    <span className="text-sm font-medium text-primary"><GreenChargeTranslatedText text={"Select this location"} fallback={"Select this location"} /></span>
                   </span>
                 </button>
               </li>
@@ -714,9 +679,7 @@ export default function LocationSearch({
           />
 
           <div className="flex min-w-0 flex-1 flex-col gap-1">
-            <span className="text-sm font-semibold">
-              Location confirmed
-            </span>
+            <span className="text-sm font-semibold"><GreenChargeTranslatedText text={"Location confirmed"} fallback={"Location confirmed"} /></span>
 
             <span className="font-medium wrap-break-word">
               {value.displayName}
@@ -724,8 +687,7 @@ export default function LocationSearch({
 
             {value.source === 'gps' &&
               geolocation.position && (
-                <span className="text-sm">
-                  Estimated accuracy:{' '}
+                <span className="text-sm"><GreenChargeTranslatedText text={"Estimated accuracy:"} fallback={"Estimated accuracy:"} />{' '}
                   {Math.round(
                     geolocation.position.accuracy,
                   )}{' '}
@@ -752,9 +714,7 @@ export default function LocationSearch({
               </a>
             )}
 
-            <span className="text-sm">
-              This location is ready to use.
-            </span>
+            <span className="text-sm"><GreenChargeTranslatedText text={"This location is ready to use."} fallback={"This location is ready to use."} /></span>
           </div>
         </div>
       )}
@@ -770,20 +730,13 @@ export default function LocationSearch({
           <p
             className="text-sm text-muted"
             role="status"
-          >
-            Confirm a location before continuing.
-          </p>
+          ><GreenChargeTranslatedText text={"Confirm a location before continuing."} fallback={"Confirm a location before continuing."} /></p>
         )}
 
       {/* PRIVACY NOTICE */}
 
       {!compact && (
-        <p className="text-xs text-muted">
-          Address searches are processed by external
-          location providers. Avoid entering
-          confidential information. Device location
-          is requested only when you choose to use it.
-        </p>
+        <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Address searches are processed by external location providers. Avoid entering confidential information. Device location is requested only when you choose to use it."} fallback={"Address searches are processed by external location providers. Avoid entering confidential information. Device location is requested only when you choose to use it."} /></p>
       )}
     </section>
   );

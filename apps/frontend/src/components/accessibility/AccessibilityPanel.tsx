@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import {
   useEffect,
@@ -130,9 +131,7 @@ export function AccessibilityPanel({
               aria-hidden="true"
             />
 
-            <h2 id="accessibility-title">
-              Accessibility
-            </h2>
+            <h2 id="accessibility-title"><GreenChargeTranslatedText text={"Accessibility"} fallback={"Accessibility"} /></h2>
           </div>
 
           <button
@@ -152,11 +151,7 @@ export function AccessibilityPanel({
         <p
           id="accessibility-description"
           className="text-muted"
-        >
-          Personalise GreenChargeUK to suit
-          your accessibility needs.
-          Changes are applied immediately.
-        </p>
+        ><GreenChargeTranslatedText text={"Personalise GreenChargeUK to suit your accessibility needs. Changes are applied immediately."} fallback={"Personalise GreenChargeUK to suit your accessibility needs. Changes are applied immediately."} /></p>
 
         <div className="accessibility-content">
 
@@ -167,17 +162,12 @@ export function AccessibilityPanel({
               <Eye
                 size={21}
                 aria-hidden="true"
-              />
-
-              Colour vision
-            </legend>
+              /><GreenChargeTranslatedText text={"Colour vision"} fallback={"Colour vision"} /></legend>
 
             <label
               htmlFor="accessibility-colour-vision"
               className="accessibility-label"
-            >
-              Colour palette
-            </label>
+            ><GreenChargeTranslatedText text={"Colour palette"} fallback={"Colour palette"} /></label>
 
             <select
               id="accessibility-colour-vision"
@@ -244,10 +234,7 @@ export function AccessibilityPanel({
               <Type
                 size={21}
                 aria-hidden="true"
-              />
-
-              Text size
-            </legend>
+              /><GreenChargeTranslatedText text={"Text size"} fallback={"Text size"} /></legend>
 
             <div className="accessibility-font-options">
               {FONT_SCALES.map((scale) => (
@@ -271,14 +258,9 @@ export function AccessibilityPanel({
 
             <label className="accessibility-toggle">
               <span>
-                <strong>
-                  Enhanced text spacing
-                </strong>
+                <strong><GreenChargeTranslatedText text={"Enhanced text spacing"} fallback={"Enhanced text spacing"} /></strong>
 
-                <small>
-                  Increase spacing between letters,
-                  words and lines.
-                </small>
+                <small><GreenChargeTranslatedText text={"Increase spacing between letters, words and lines."} fallback={"Increase spacing between letters, words and lines."} /></small>
               </span>
 
               <input
@@ -304,21 +286,13 @@ export function AccessibilityPanel({
               <Contrast
                 size={21}
                 aria-hidden="true"
-              />
-
-              Contrast
-            </legend>
+              /><GreenChargeTranslatedText text={"Contrast"} fallback={"Contrast"} /></legend>
 
             <label className="accessibility-toggle">
               <span>
-                <strong>
-                  High contrast
-                </strong>
+                <strong><GreenChargeTranslatedText text={"High contrast"} fallback={"High contrast"} /></strong>
 
-                <small>
-                  Improve visibility of text,
-                  controls and boundaries.
-                </small>
+                <small><GreenChargeTranslatedText text={"Improve visibility of text, controls and boundaries."} fallback={"Improve visibility of text, controls and boundaries."} /></small>
               </span>
 
               <input
@@ -342,17 +316,12 @@ export function AccessibilityPanel({
               <AudioLines
                 size={21}
                 aria-hidden="true"
-              />
-
-              Motion and animations
-            </legend>
+              /><GreenChargeTranslatedText text={"Motion and animations"} fallback={"Motion and animations"} /></legend>
 
             <label
               htmlFor="accessibility-motion"
               className="accessibility-label"
-            >
-              Motion preference
-            </label>
+            ><GreenChargeTranslatedText text={"Motion preference"} fallback={"Motion preference"} /></label>
 
             <select
               id="accessibility-motion"
@@ -384,10 +353,7 @@ export function AccessibilityPanel({
               )}
             </select>
 
-            <p className="accessibility-help">
-              System-level reduced motion
-              preferences are always respected.
-            </p>
+            <p className="accessibility-help"><GreenChargeTranslatedText text={"System-level reduced motion preferences are always respected."} fallback={"System-level reduced motion preferences are always respected."} /></p>
           </fieldset>
 
           {/* INTERFACE OPTIONS */}
@@ -397,21 +363,13 @@ export function AccessibilityPanel({
               <LayoutGrid
                 size={21}
                 aria-hidden="true"
-              />
-
-              Interface preferences
-            </legend>
+              /><GreenChargeTranslatedText text={"Interface preferences"} fallback={"Interface preferences"} /></legend>
 
             <label className="accessibility-toggle">
               <span>
-                <strong>
-                  Simplified interface
-                </strong>
+                <strong><GreenChargeTranslatedText text={"Simplified interface"} fallback={"Simplified interface"} /></strong>
 
-                <small>
-                  Reduce decorative elements
-                  and visual distractions.
-                </small>
+                <small><GreenChargeTranslatedText text={"Reduce decorative elements and visual distractions."} fallback={"Reduce decorative elements and visual distractions."} /></small>
               </span>
 
               <input
@@ -431,14 +389,9 @@ export function AccessibilityPanel({
 
             <label className="accessibility-toggle">
               <span>
-                <strong>
-                  Show additional text labels
-                </strong>
+                <strong><GreenChargeTranslatedText text={"Show additional text labels"} fallback={"Show additional text labels"} /></strong>
 
-                <small>
-                  Display text alongside
-                  supplementary interface icons.
-                </small>
+                <small><GreenChargeTranslatedText text={"Display text alongside supplementary interface icons."} fallback={"Display text alongside supplementary interface icons."} /></small>
               </span>
 
               <input
@@ -469,18 +422,13 @@ export function AccessibilityPanel({
             <RotateCcw
               size={18}
               aria-hidden="true"
-            />
-
-            Reset defaults
-          </button>
+            /><GreenChargeTranslatedText text={"Reset defaults"} fallback={"Reset defaults"} /></button>
 
           <button
             type="button"
             className="app-button app-button-primary"
             onClick={onClose}
-          >
-            Done
-          </button>
+          ><GreenChargeTranslatedText text={"Done"} fallback={"Done"} /></button>
         </footer>
       </div>
     </dialog>

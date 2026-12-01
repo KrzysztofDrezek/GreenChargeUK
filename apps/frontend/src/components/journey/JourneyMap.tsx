@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import {
   useEffect,
@@ -525,8 +526,7 @@ function ChargerPopup({
   return (
     <div className="min-w-0 space-y-2">
       {stopNumber !== undefined && (
-        <span className="text-xs font-semibold">
-          Charging stop {stopNumber}
+        <span className="text-xs font-semibold"><GreenChargeTranslatedText text={"Charging stop"} fallback={"Charging stop "} />{stopNumber}
         </span>
       )}
 
@@ -539,9 +539,7 @@ function ChargerPopup({
           'Unknown operator'}
       </div>
 
-      <div className="text-xs">
-        Compatible charging power:
-        {' '}
+      <div className="text-xs"><GreenChargeTranslatedText text={"Compatible charging power:"} fallback={"Compatible charging power:"} />{' '}
         {
           formatPower(
             charger.maximumCompatiblePowerKw,
@@ -552,9 +550,7 @@ function ChargerPopup({
 
       {stop ? (
         <>
-          <div className="text-xs">
-            Estimated arrival:
-            {' '}
+          <div className="text-xs"><GreenChargeTranslatedText text={"Estimated arrival:"} fallback={"Estimated arrival:"} />{' '}
             {
               formatDateTime(
                 stop.arrivalAt,
@@ -563,9 +559,7 @@ function ChargerPopup({
             }
           </div>
 
-          <div className="text-xs">
-            Charging duration:
-            {' '}
+          <div className="text-xs"><GreenChargeTranslatedText text={"Charging duration:"} fallback={"Charging duration:"} />{' '}
             {
               formatTravelDuration(
                 stop.charging
@@ -576,9 +570,7 @@ function ChargerPopup({
             }
           </div>
 
-          <div className="text-xs">
-            Battery:
-            {' '}
+          <div className="text-xs"><GreenChargeTranslatedText text={"Battery:"} fallback={"Battery:"} />{' '}
             {
               formatPercentage(
                 stop.batteryOnArrival
@@ -604,9 +596,7 @@ function ChargerPopup({
 
           {stop.energyForecast
             .averageCleanEnergyPercentage !== null && (
-              <div className="text-xs">
-                Forecast clean energy:
-                {' '}
+              <div className="text-xs"><GreenChargeTranslatedText text={"Forecast clean energy:"} fallback={"Forecast clean energy:"} />{' '}
                 {
                   formatPercentage(
                     stop.energyForecast
@@ -621,15 +611,9 @@ function ChargerPopup({
         </>
       ) : (
         <>
-          <div className="text-xs">
-            Alternative candidate — not
-            included in the planned journey.
-          </div>
+          <div className="text-xs"><GreenChargeTranslatedText text={"Alternative candidate — not included in the planned journey."} fallback={"Alternative candidate — not included in the planned journey."} /></div>
 
-          <div className="text-xs">
-            Geographic distance from
-            original route:
-            {' '}
+          <div className="text-xs"><GreenChargeTranslatedText text={"Geographic distance from original route:"} fallback={"Geographic distance from original route:"} />{' '}
             {
               formatDistance(
                 charger.distanceFromRouteKm,
@@ -644,9 +628,7 @@ function ChargerPopup({
       )}
 
       {charger.requiresAccessConfirmation && (
-        <div className="text-xs font-semibold">
-          Access confirmation required.
-        </div>
+        <div className="text-xs font-semibold"><GreenChargeTranslatedText text={"Access confirmation required."} fallback={"Access confirmation required."} /></div>
       )}
 
       {onViewDetails && (
@@ -658,15 +640,10 @@ function ChargerPopup({
               charger.chargerId,
             )
           }
-        >
-          Station details
-        </button>
+        ><GreenChargeTranslatedText text={"Station details"} fallback={"Station details"} /></button>
       )}
 
-      <div className="text-xs">
-        Live station availability
-        is not verified.
-      </div>
+      <div className="text-xs"><GreenChargeTranslatedText text={"Live station availability is not verified."} fallback={"Live station availability is not verified."} /></div>
     </div>
   );
 }
@@ -944,7 +921,7 @@ function JourneyMapContent({
           }
         >
           <Popup>
-            <strong>Starting point</strong>
+            <strong><GreenChargeTranslatedText text={"Starting point"} fallback={"Starting point"} /></strong>
 
             <div className="wrap-break-word">
               {plan.origin.displayName}
@@ -976,17 +953,14 @@ function JourneyMapContent({
               }
             >
               <Popup>
-                <strong>
-                  Intermediate stop {index + 1}
+                <strong><GreenChargeTranslatedText text={"Intermediate stop"} fallback={"Intermediate stop "} />{index + 1}
                 </strong>
 
                 <div className="wrap-break-word">
                   {waypoint.displayName}
                 </div>
 
-                <div>
-                  Planned stop:
-                  {' '}
+                <div><GreenChargeTranslatedText text={"Planned stop:"} fallback={"Planned stop:"} />{' '}
                   {
                     waypoint
                       .stopDurationMinutes ?? 0
@@ -1068,7 +1042,7 @@ function JourneyMapContent({
           }
         >
           <Popup>
-            <strong>Destination</strong>
+            <strong><GreenChargeTranslatedText text={"Destination"} fallback={"Destination"} /></strong>
 
             <div className="wrap-break-word">
               {plan.destination.displayName}
@@ -1234,10 +1208,7 @@ export function JourneyMap({
                 event.currentTarget.checked,
               )
             }
-          />
-
-          Show alternative charging stations
-        </label>
+          /><GreenChargeTranslatedText text={"Show alternative charging stations"} fallback={"Show alternative charging stations"} /></label>
 
         <button
           type="button"
@@ -1247,10 +1218,7 @@ export function JourneyMap({
           <Route
             size={17}
             aria-hidden="true"
-          />
-
-          Fit journey
-        </button>
+          /><GreenChargeTranslatedText text={"Fit journey"} fallback={"Fit journey"} /></button>
       </div>
     </div>
   );
@@ -1266,10 +1234,7 @@ export function JourneyMap({
                 palette.planned,
             }}
             aria-hidden="true"
-          />
-
-          Planned road route
-        </span>
+          /><GreenChargeTranslatedText text={"Planned road route"} fallback={"Planned road route"} /></span>
       )}
 
       <span className="inline-flex items-center gap-2">
@@ -1280,10 +1245,7 @@ export function JourneyMap({
               palette.original,
           }}
           aria-hidden="true"
-        />
-
-        Original road route
-      </span>
+        /><GreenChargeTranslatedText text={"Original road route"} fallback={"Original road route"} /></span>
 
       <span className="inline-flex items-center gap-2">
         <span
@@ -1295,10 +1257,7 @@ export function JourneyMap({
           aria-hidden="true"
         >
           1
-        </span>
-
-        Planned charging stop
-      </span>
+        </span><GreenChargeTranslatedText text={"Planned charging stop"} fallback={"Planned charging stop"} /></span>
 
       <span className="inline-flex items-center gap-2">
         <span
@@ -1310,10 +1269,7 @@ export function JourneyMap({
           aria-hidden="true"
         >
           A
-        </span>
-
-        Starting point / destination
-      </span>
+        </span><GreenChargeTranslatedText text={"Starting point / destination"} fallback={"Starting point / destination"} /></span>
 
       <span className="inline-flex items-center gap-2">
         <span
@@ -1323,10 +1279,7 @@ export function JourneyMap({
               palette.waypoint,
           }}
           aria-hidden="true"
-        />
-
-        Intermediate stop
-      </span>
+        /><GreenChargeTranslatedText text={"Intermediate stop"} fallback={"Intermediate stop"} /></span>
 
       {showCandidates && (
         <span className="inline-flex items-center gap-2">
@@ -1337,10 +1290,7 @@ export function JourneyMap({
                 palette.candidate,
             }}
             aria-hidden="true"
-          />
-
-          Alternative charger
-        </span>
+          /><GreenChargeTranslatedText text={"Alternative charger"} fallback={"Alternative charger"} /></span>
       )}
     </div>
   );
@@ -1367,15 +1317,9 @@ export function JourneyMap({
             <h2
               id={headingId}
               className="text-lg font-semibold"
-            >
-              Journey map
-            </h2>
+            ><GreenChargeTranslatedText text={"Journey map"} fallback={"Journey map"} /></h2>
 
-            <p className="mt-1 text-sm text-muted">
-              Road routes, planned charging
-              stops and compatible alternative
-              stations.
-            </p>
+            <p className="mt-1 text-sm text-muted"><GreenChargeTranslatedText text={"Road routes, planned charging stops and compatible alternative stations."} fallback={"Road routes, planned charging stops and compatible alternative stations."} /></p>
           </div>
         </div>
 
@@ -1409,10 +1353,7 @@ export function JourneyMap({
             aria-hidden="true"
           />
 
-          <p className="text-sm">
-            This map belongs to the previous
-            journey configuration.
-          </p>
+          <p className="text-sm"><GreenChargeTranslatedText text={"This map belongs to the previous journey configuration."} fallback={"This map belongs to the previous journey configuration."} /></p>
         </div>
       )}
 
@@ -1424,11 +1365,7 @@ export function JourneyMap({
             aria-hidden="true"
           />
 
-          <p className="text-sm">
-            The original road route may be
-            available, but a complete feasible
-            EV journey has not been verified.
-          </p>
+          <p className="text-sm"><GreenChargeTranslatedText text={"The original road route may be available, but a complete feasible EV journey has not been verified."} fallback={"The original road route may be available, but a complete feasible EV journey has not been verified."} /></p>
         </div>
       )}
 
@@ -1463,16 +1400,9 @@ export function JourneyMap({
 
       {preferSeparateMap && (
         <div className="rounded-xl border border-line bg-surface-secondary p-4">
-          <p className="text-sm font-semibold">
-            Separate map view enabled
-          </p>
+          <p className="text-sm font-semibold"><GreenChargeTranslatedText text={"Separate map view enabled"} fallback={"Separate map view enabled"} /></p>
 
-          <p className="mt-2 text-sm text-muted">
-            Your accessibility settings use
-            a separate interactive map.
-            Open the map to view routes,
-            zoom and inspect charging stations.
-          </p>
+          <p className="mt-2 text-sm text-muted"><GreenChargeTranslatedText text={"Your accessibility settings use a separate interactive map. Open the map to view routes, zoom and inspect charging stations."} fallback={"Your accessibility settings use a separate interactive map. Open the map to view routes, zoom and inspect charging stations."} /></p>
         </div>
       )}
 
@@ -1486,9 +1416,7 @@ export function JourneyMap({
         }
       >
         <div className="rounded-xl border border-line bg-surface-secondary p-4">
-          <p className="text-xs text-muted">
-            Original road route
-          </p>
+          <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Original road route"} fallback={"Original road route"} /></p>
 
           <p className="mt-2 text-xl font-bold tabular-nums">
             {
@@ -1510,14 +1438,12 @@ export function JourneyMap({
                 language,
               )
             }
-            {' driving time'}
+            {<GreenChargeTranslatedText text={"driving time"} fallback={" driving time"} />}
           </p>
         </div>
 
         <div className="rounded-xl border border-line bg-surface-secondary p-4">
-          <p className="text-xs text-muted">
-            Planned route with charging stops
-          </p>
+          <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Planned route with charging stops"} fallback={"Planned route with charging stops"} /></p>
 
           <p className="mt-2 text-xl font-bold tabular-nums">
             {plan.plannedRoute
@@ -1549,9 +1475,7 @@ export function JourneyMap({
       {/* ACCESSIBLE LOCATION LIST */}
 
       <div className="min-w-0 space-y-3">
-        <h3 className="font-semibold">
-          Journey map locations
-        </h3>
+        <h3 className="font-semibold"><GreenChargeTranslatedText text={"Journey map locations"} fallback={"Journey map locations"} /></h3>
 
         <div className="flex min-w-0 items-start gap-3 rounded-lg border border-line p-3">
           <MapPin
@@ -1561,9 +1485,7 @@ export function JourneyMap({
           />
 
           <div className="min-w-0">
-            <p className="text-xs text-muted">
-              Starting point
-            </p>
+            <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Starting point"} fallback={"Starting point"} /></p>
 
             <p className="wrap-break-word text-sm font-semibold">
               {plan.origin.displayName}
@@ -1584,8 +1506,7 @@ export function JourneyMap({
               />
 
               <div className="min-w-0">
-                <p className="text-xs text-muted">
-                  Intermediate stop {index + 1}
+                <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Intermediate stop"} fallback={"Intermediate stop "} />{index + 1}
                 </p>
 
                 <p className="wrap-break-word text-sm font-semibold">
@@ -1612,8 +1533,7 @@ export function JourneyMap({
                 />
 
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs text-muted">
-                    Charging stop {index + 1}
+                  <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Charging stop"} fallback={"Charging stop "} />{index + 1}
                   </p>
 
                   <p className="wrap-break-word text-sm font-semibold">
@@ -1647,10 +1567,7 @@ export function JourneyMap({
                   <MapPin
                     size={16}
                     aria-hidden="true"
-                  />
-
-                  Locate on map
-                </button>
+                  /><GreenChargeTranslatedText text={"Locate on map"} fallback={"Locate on map"} /></button>
 
                 {onViewChargerDetails && (
                   <button
@@ -1661,9 +1578,7 @@ export function JourneyMap({
                         stop.charger.chargerId,
                       )
                     }
-                  >
-                    Station details
-                  </button>
+                  ><GreenChargeTranslatedText text={"Station details"} fallback={"Station details"} /></button>
                 )}
               </div>
             </div>
@@ -1678,9 +1593,7 @@ export function JourneyMap({
           />
 
           <div className="min-w-0">
-            <p className="text-xs text-muted">
-              Destination
-            </p>
+            <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Destination"} fallback={"Destination"} /></p>
 
             <p className="wrap-break-word text-sm font-semibold">
               {plan.destination.displayName}
@@ -1690,9 +1603,7 @@ export function JourneyMap({
 
         {showCandidates && (
           <details className="rounded-lg border border-line p-3">
-            <summary className="min-h-11 cursor-pointer text-sm font-semibold">
-              Compatible alternative stations
-            </summary>
+            <summary className="min-h-11 cursor-pointer text-sm font-semibold"><GreenChargeTranslatedText text={"Compatible alternative stations"} fallback={"Compatible alternative stations"} /></summary>
 
             <div className="mt-3 max-h-80 space-y-2 overflow-y-auto">
               {plan.candidates
@@ -1759,15 +1670,7 @@ export function JourneyMap({
           aria-hidden="true"
         />
 
-        <p>
-          Road geometry is supplied by OSRM.
-          Map tiles are supplied by
-          OpenStreetMap. Alternative stations
-          are compatible candidates, not
-          verified alternative journey plans.
-          Live traffic and station occupancy
-          are not included.
-        </p>
+        <p><GreenChargeTranslatedText text={"Road geometry is supplied by OSRM. Map tiles are supplied by OpenStreetMap. Alternative stations are compatible candidates, not verified alternative journey plans. Live traffic and station occupancy are not included."} fallback={"Road geometry is supplied by OSRM. Map tiles are supplied by OpenStreetMap. Alternative stations are compatible candidates, not verified alternative journey plans. Live traffic and station occupancy are not included."} /></p>
       </div>
 
       {/* EXPANDED MAP DIALOG */}
@@ -1791,9 +1694,7 @@ export function JourneyMap({
               <h2
                 id={dialogHeadingId}
                 className="text-lg font-semibold"
-              >
-                Journey map
-              </h2>
+              ><GreenChargeTranslatedText text={"Journey map"} fallback={"Journey map"} /></h2>
 
               <button
                 type="button"
@@ -1803,10 +1704,7 @@ export function JourneyMap({
                 <X
                   size={19}
                   aria-hidden="true"
-                />
-
-                Close map
-              </button>
+                /><GreenChargeTranslatedText text={"Close map"} fallback={"Close map"} /></button>
             </div>
 
             {renderControls()}

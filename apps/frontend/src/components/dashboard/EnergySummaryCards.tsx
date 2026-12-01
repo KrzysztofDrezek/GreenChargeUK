@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import { Link } from 'react-router-dom';
 
@@ -202,22 +203,18 @@ export function EnergySummaryCards({
         loading={energyLoading}
       >
         {today?.status === 'partial' && (
-          <p className="text-sm">
-            Partial data
-            {' — '}
+          <p className="text-sm"><GreenChargeTranslatedText text={"Partial data"} fallback={"Partial data"} />{' — '}
             {formatPercentage(
               today.coveragePercentage,
               language,
               0,
             )}
-            {' coverage'}
+            {<GreenChargeTranslatedText text={"coverage"} fallback={" coverage"} />}
           </p>
         )}
 
         {mix.isError && today && (
-          <p className="text-muted text-sm">
-            Previously loaded data
-          </p>
+          <p className="text-muted text-sm"><GreenChargeTranslatedText text={"Previously loaded data"} fallback={"Previously loaded data"} /></p>
         )}
       </SummaryCard>
 
@@ -232,15 +229,11 @@ export function EnergySummaryCards({
         loading={energyLoading}
       >
         {mix.data?.status === 'partial' && (
-          <p className="text-sm">
-            Based on partial forecast data
-          </p>
+          <p className="text-sm"><GreenChargeTranslatedText text={"Based on partial forecast data"} fallback={"Based on partial forecast data"} /></p>
         )}
 
         {mix.isError && cleanestDay && (
-          <p className="text-muted text-sm">
-            Previously loaded forecast
-          </p>
+          <p className="text-muted text-sm"><GreenChargeTranslatedText text={"Previously loaded forecast"} fallback={"Previously loaded forecast"} /></p>
         )}
       </SummaryCard>
 
@@ -272,21 +265,17 @@ export function EnergySummaryCards({
               {formatNumber(duration, language)}
               {' '}
               {duration === 1 ? 'hour' : 'hours'}
-              {' charging session'}
+              {<GreenChargeTranslatedText text={"charging session"} fallback={" charging session"} />}
             </p>
           </>
         )}
 
         {bestWindow.data?.status === 'partial' && (
-          <p className="text-sm mt-2">
-            Based on partial forecast data
-          </p>
+          <p className="text-sm mt-2"><GreenChargeTranslatedText text={"Based on partial forecast data"} fallback={"Based on partial forecast data"} /></p>
         )}
 
         {bestWindow.isError && recommendedWindow && (
-          <p className="text-muted text-sm">
-            Previously loaded recommendation
-          </p>
+          <p className="text-muted text-sm"><GreenChargeTranslatedText text={"Previously loaded recommendation"} fallback={"Previously loaded recommendation"} /></p>
         )}
       </SummaryCard>
 
@@ -304,9 +293,7 @@ export function EnergySummaryCards({
         <Link
           to="/chargers"
           className="text-brand font-semibold inline-block"
-        >
-          Explore stations
-        </Link>
+        ><GreenChargeTranslatedText text={"Explore stations"} fallback={"Explore stations"} /></Link>
       </SummaryCard>
 
       <SummaryCard
@@ -332,10 +319,7 @@ export function EnergySummaryCards({
                 gCO₂/kWh
               </p>
 
-              <p className="text-muted text-xs leading-relaxed">
-                Calculated using the daily electricity
-                generation mix and fixed emission factors.
-              </p>
+              <p className="text-muted text-xs leading-relaxed"><GreenChargeTranslatedText text={"Calculated using the daily electricity generation mix and fixed emission factors."} fallback={"Calculated using the daily electricity generation mix and fixed emission factors."} /></p>
 
               {today && (
                 <p className="text-muted text-xs">
@@ -346,9 +330,7 @@ export function EnergySummaryCards({
           )}
 
           {emissionsEstimate?.status === 'partial' && (
-            <p className="text-warning text-sm">
-              Partial forecast
-              {emissionsEstimate.coveragePercentage !== null && (
+            <p className="text-warning text-sm"><GreenChargeTranslatedText text={"Partial forecast"} fallback={"Partial forecast"} />{emissionsEstimate.coveragePercentage !== null && (
                 <>
                   {' — '}
                   {formatPercentage(
@@ -356,40 +338,31 @@ export function EnergySummaryCards({
                     language,
                     0,
                   )}
-                  {' coverage'}
+                  {<GreenChargeTranslatedText text={"coverage"} fallback={" coverage"} />}
                 </>
               )}
             </p>
           )}
 
           {mix.isError && carbonIntensity !== null && (
-            <p className="text-muted text-sm">
-              Previously loaded forecast
-            </p>
+            <p className="text-muted text-sm"><GreenChargeTranslatedText text={"Previously loaded forecast"} fallback={"Previously loaded forecast"} /></p>
           )}
 
           {mix.isRefreshing &&
             !mix.isError &&
             carbonIntensity !== null && (
-              <p className="text-muted text-xs">
-                Updating forecast...
-              </p>
+              <p className="text-muted text-xs"><GreenChargeTranslatedText text={"Updating forecast..."} fallback={"Updating forecast..."} /></p>
             )}
 
           {emissionsEstimate?.status === 'unavailable' &&
             !energyLoading && (
-              <p className="text-muted text-xs leading-relaxed">
-                A usable electricity generation mix
-                is required to estimate emissions.
-              </p>
+              <p className="text-muted text-xs leading-relaxed"><GreenChargeTranslatedText text={"A usable electricity generation mix is required to estimate emissions."} fallback={"A usable electricity generation mix is required to estimate emissions."} /></p>
             )}
 
           <Link
             to="/energy"
             className="text-brand font-semibold inline-flex min-h-11 items-center self-start"
-          >
-            Explore energy and emissions
-          </Link>
+          ><GreenChargeTranslatedText text={"Explore energy and emissions"} fallback={"Explore energy and emissions"} /></Link>
         </div>
       </SummaryCard>
     </div>

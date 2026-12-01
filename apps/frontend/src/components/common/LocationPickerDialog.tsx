@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import {
   lazy,
@@ -66,13 +67,9 @@ function MapLoadingFallback() {
         aria-hidden="true"
       />
 
-      <p className="font-medium">
-        Loading location map...
-      </p>
+      <p className="font-medium"><GreenChargeTranslatedText text={"Loading location map..."} fallback={"Loading location map..."} /></p>
 
-      <p className="text-sm text-muted">
-        Preparing the interactive map.
-      </p>
+      <p className="text-sm text-muted"><GreenChargeTranslatedText text={"Preparing the interactive map."} fallback={"Preparing the interactive map."} /></p>
     </div>
   );
 }
@@ -208,10 +205,7 @@ export default function LocationPickerDialog({
                 <p
                   id={descriptionId}
                   className="mt-1 text-sm text-muted"
-                >
-                  Choose the exact location
-                  you want to use.
-                </p>
+                ><GreenChargeTranslatedText text={"Choose the exact location you want to use."} fallback={"Choose the exact location you want to use."} /></p>
               </div>
             </div>
 
@@ -251,12 +245,7 @@ export default function LocationPickerDialog({
 
             {/* Privacy information */}
 
-            <p className="text-xs text-muted">
-              The map uses OpenStreetMap tiles.
-              Selecting a location does not
-              automatically save it or create
-              a reservation.
-            </p>
+            <p className="text-xs text-muted"><GreenChargeTranslatedText text={"The map uses OpenStreetMap tiles. Selecting a location does not automatically save it or create a reservation."} fallback={"The map uses OpenStreetMap tiles. Selecting a location does not automatically save it or create a reservation."} /></p>
           </div>
         </div>
       )}

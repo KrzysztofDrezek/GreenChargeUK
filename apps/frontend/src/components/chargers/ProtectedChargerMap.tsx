@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import { lazy, Suspense } from 'react';
 
@@ -46,9 +47,7 @@ function MapLoading() {
         aria-hidden="true"
       />
 
-      <p className="text-muted">
-        Initialising interactive map...
-      </p>
+      <p className="text-muted"><GreenChargeTranslatedText text={"Initialising interactive map..."} fallback={"Initialising interactive map..."} /></p>
     </div>
   );
 }

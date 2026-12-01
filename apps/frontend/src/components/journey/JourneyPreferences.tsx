@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import {
   useId,
@@ -298,14 +299,9 @@ function OptimisationSelector({
       disabled={disabled}
       className="min-w-0 space-y-3"
     >
-      <legend className="mb-2 font-semibold">
-        Journey optimisation
-      </legend>
+      <legend className="mb-2 font-semibold"><GreenChargeTranslatedText text={"Journey optimisation"} fallback={"Journey optimisation"} /></legend>
 
-      <p className="text-sm text-muted">
-        Choose which factors should receive
-        priority when planning your journey.
-      </p>
+      <p className="text-sm text-muted"><GreenChargeTranslatedText text={"Choose which factors should receive priority when planning your journey."} fallback={"Choose which factors should receive priority when planning your journey."} /></p>
 
       <div
         className={
@@ -536,22 +532,14 @@ function OperatorSelector({
   return (
     <div className="min-w-0 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="font-semibold">
-          Preferred charging operators
-        </h3>
+        <h3 className="font-semibold"><GreenChargeTranslatedText text={"Preferred charging operators"} fallback={"Preferred charging operators"} /></h3>
 
         <span className="text-sm text-muted">
           {selectedOperators.length}
-          {' '}
-          selected
-        </span>
+          {' '}<GreenChargeTranslatedText text={"selected"} fallback={"selected"} /></span>
       </div>
 
-      <p className="text-sm text-muted">
-        Select charging networks you prefer
-        to use. Available operators are based
-        on the charging station catalogue.
-      </p>
+      <p className="text-sm text-muted"><GreenChargeTranslatedText text={"Select charging networks you prefer to use. Available operators are based on the charging station catalogue."} fallback={"Select charging networks you prefer to use. Available operators are based on the charging station catalogue."} /></p>
 
       {selectedOperators.length > 0 && (
         <div className="flex flex-wrap gap-2">
@@ -593,9 +581,7 @@ function OperatorSelector({
             onClick={() =>
               onChange([])
             }
-          >
-            Clear selection
-          </button>
+          ><GreenChargeTranslatedText text={"Clear selection"} fallback={"Clear selection"} /></button>
         </div>
       )}
 
@@ -603,9 +589,7 @@ function OperatorSelector({
         <label
           htmlFor={id}
           className="block text-sm font-medium"
-        >
-          Search operators
-        </label>
+        ><GreenChargeTranslatedText text={"Search operators"} fallback={"Search operators"} /></label>
 
         <div className="relative">
           <Search
@@ -639,9 +623,7 @@ function OperatorSelector({
         <p
           role="status"
           className="text-sm text-muted"
-        >
-          Loading charging operators…
-        </p>
+        ><GreenChargeTranslatedText text={"Loading charging operators…"} fallback={"Loading charging operators…"} /></p>
       )}
 
       {error && (
@@ -652,11 +634,7 @@ function OperatorSelector({
             aria-hidden="true"
           />
 
-          <p className="text-sm">
-            The operator catalogue could not
-            be loaded. Existing selections
-            remain available.
-          </p>
+          <p className="text-sm"><GreenChargeTranslatedText text={"The operator catalogue could not be loaded. Existing selections remain available."} fallback={"The operator catalogue could not be loaded. Existing selections remain available."} /></p>
         </div>
       )}
 
@@ -665,9 +643,7 @@ function OperatorSelector({
           disabled={disabled}
           className="min-w-0 space-y-2"
         >
-          <legend className="sr-only">
-            Available charging operators
-          </legend>
+          <legend className="sr-only"><GreenChargeTranslatedText text={"Available charging operators"} fallback={"Available charging operators"} /></legend>
 
           {visibleOperators.map(
             (option) => {
@@ -713,9 +689,7 @@ function OperatorSelector({
                   {option.stationCount > 0 && (
                     <span className="shrink-0 text-xs text-muted tabular-nums">
                       {option.stationCount}
-                      {' '}
-                      stations
-                    </span>
+                      {' '}<GreenChargeTranslatedText text={"stations"} fallback={"stations"} /></span>
                   )}
                 </label>
               );
@@ -727,9 +701,7 @@ function OperatorSelector({
       {!loading &&
         !error &&
         visibleOperators.length === 0 && (
-          <p className="text-sm text-muted">
-            No matching operators found.
-          </p>
+          <p className="text-sm text-muted"><GreenChargeTranslatedText text={"No matching operators found."} fallback={"No matching operators found."} /></p>
         )}
 
       {filteredOperators.length > 12 && (
@@ -752,10 +724,7 @@ function OperatorSelector({
 
       {selectedOperators.length >=
         MAXIMUM_PREFERRED_OPERATORS && (
-          <p className="text-sm text-muted">
-            The maximum number of preferred
-            operators has been reached.
-          </p>
+          <p className="text-sm text-muted"><GreenChargeTranslatedText text={"The maximum number of preferred operators has been reached."} fallback={"The maximum number of preferred operators has been reached."} /></p>
         )}
 
       {validationError && (
@@ -1002,14 +971,9 @@ export function JourneyPreferences({
             <h2
               id={headingId}
               className="text-lg font-semibold"
-            >
-              Journey preferences
-            </h2>
+            ><GreenChargeTranslatedText text={"Journey preferences"} fallback={"Journey preferences"} /></h2>
 
-            <p className="mt-1 text-sm text-muted">
-              Control how charging stops
-              and charging times are selected.
-            </p>
+            <p className="mt-1 text-sm text-muted"><GreenChargeTranslatedText text={"Control how charging stops and charging times are selected."} fallback={"Control how charging stops and charging times are selected."} /></p>
           </div>
         </div>
 
@@ -1022,10 +986,7 @@ export function JourneyPreferences({
           <RotateCcw
             size={16}
             aria-hidden="true"
-          />
-
-          Reset
-        </button>
+          /><GreenChargeTranslatedText text={"Reset"} fallback={"Reset"} /></button>
       </div>
 
       {/* OPTIMISATION */}
@@ -1061,13 +1022,7 @@ export function JourneyPreferences({
               aria-hidden="true"
             />
 
-            <p className="text-sm">
-              Energy optimisation uses available
-              clean energy forecasts. When
-              forecasts are unavailable, the
-              planner may use another
-              optimisation strategy.
-            </p>
+            <p className="text-sm"><GreenChargeTranslatedText text={"Energy optimisation uses available clean energy forecasts. When forecasts are unavailable, the planner may use another optimisation strategy."} fallback={"Energy optimisation uses available clean energy forecasts. When forecasts are unavailable, the planner may use another optimisation strategy."} /></p>
           </div>
         )}
 
@@ -1114,12 +1069,7 @@ export function JourneyPreferences({
                 aria-hidden="true"
               />
 
-              <p className="text-sm">
-                No preferred operators have
-                been selected. Choose at least
-                one network to benefit from
-                this optimisation mode.
-              </p>
+              <p className="text-sm"><GreenChargeTranslatedText text={"No preferred operators have been selected. Choose at least one network to benefit from this optimisation mode."} fallback={"No preferred operators have been selected. Choose at least one network to benefit from this optimisation mode."} /></p>
             </div>
           )}
       </div>
@@ -1134,10 +1084,7 @@ export function JourneyPreferences({
           <ShieldCheck
             size={20}
             aria-hidden="true"
-          />
-
-          Charging station access
-        </legend>
+          /><GreenChargeTranslatedText text={"Charging station access"} fallback={"Charging station access"} /></legend>
 
         <div className="flex items-start gap-3 rounded-xl border border-primary bg-primary/10 p-3">
           <Zap
@@ -1147,15 +1094,9 @@ export function JourneyPreferences({
           />
 
           <div>
-            <p className="text-sm font-semibold">
-              Public charging stations
-            </p>
+            <p className="text-sm font-semibold"><GreenChargeTranslatedText text={"Public charging stations"} fallback={"Public charging stations"} /></p>
 
-            <p className="mt-1 text-xs text-muted">
-              Included by default when compatible
-              with your vehicle and other
-              selected preferences.
-            </p>
+            <p className="mt-1 text-xs text-muted"><GreenChargeTranslatedText text={"Included by default when compatible with your vehicle and other selected preferences."} fallback={"Included by default when compatible with your vehicle and other selected preferences."} /></p>
           </div>
         </div>
 
@@ -1221,12 +1162,7 @@ export function JourneyPreferences({
               aria-hidden="true"
             />
 
-            <p className="text-sm">
-              Enabling restricted access does not
-              grant permission to use a charging
-              station. Confirm access directly
-              with the operator before travelling.
-            </p>
+            <p className="text-sm"><GreenChargeTranslatedText text={"Enabling restricted access does not grant permission to use a charging station. Confirm access directly with the operator before travelling."} fallback={"Enabling restricted access does not grant permission to use a charging station. Confirm access directly with the operator before travelling."} /></p>
           </div>
         )}
 
@@ -1237,11 +1173,7 @@ export function JourneyPreferences({
             aria-hidden="true"
           />
 
-          <p>
-            Stations with unknown access
-            requirements are excluded from
-            automatic journey planning.
-          </p>
+          <p><GreenChargeTranslatedText text={"Stations with unknown access requirements are excluded from automatic journey planning."} fallback={"Stations with unknown access requirements are excluded from automatic journey planning."} /></p>
         </div>
       </fieldset>
 
@@ -1263,10 +1195,7 @@ export function JourneyPreferences({
             <SlidersHorizontal
               size={19}
               aria-hidden="true"
-            />
-
-            Advanced routing options
-          </span>
+            /><GreenChargeTranslatedText text={"Advanced routing options"} fallback={"Advanced routing options"} /></span>
 
           <span className="text-sm text-muted">
             {hasAdvancedErrors
@@ -1286,9 +1215,7 @@ export function JourneyPreferences({
               disabled={disabled}
               className="min-w-0"
             >
-              <legend className="sr-only">
-                Routing limits
-              </legend>
+              <legend className="sr-only"><GreenChargeTranslatedText text={"Routing limits"} fallback={"Routing limits"} /></legend>
 
               <div className={fieldGridClass}>
                 <NumericSelect
@@ -1411,13 +1338,7 @@ export function JourneyPreferences({
                 aria-hidden="true"
               />
 
-              <p className="text-sm">
-                A wider search corridor can
-                increase the number of compatible
-                charging stations. The planner
-                uses verified road distances
-                where available.
-              </p>
+              <p className="text-sm"><GreenChargeTranslatedText text={"A wider search corridor can increase the number of compatible charging stations. The planner uses verified road distances where available."} fallback={"A wider search corridor can increase the number of compatible charging stations. The planner uses verified road distances where available."} /></p>
             </div>
           </div>
         )}
@@ -1431,16 +1352,11 @@ export function JourneyPreferences({
             size={19}
             className="text-brand"
             aria-hidden="true"
-          />
-
-          Current planning strategy
-        </h3>
+          /><GreenChargeTranslatedText text={"Current planning strategy"} fallback={"Current planning strategy"} /></h3>
 
         <dl className={fieldGridClass}>
           <div>
-            <dt className="text-xs text-muted">
-              Optimisation
-            </dt>
+            <dt className="text-xs text-muted"><GreenChargeTranslatedText text={"Optimisation"} fallback={"Optimisation"} /></dt>
 
             <dd className="mt-1 text-sm font-semibold">
               {
@@ -1452,9 +1368,7 @@ export function JourneyPreferences({
           </div>
 
           <div>
-            <dt className="text-xs text-muted">
-              Preferred operators
-            </dt>
+            <dt className="text-xs text-muted"><GreenChargeTranslatedText text={"Preferred operators"} fallback={"Preferred operators"} /></dt>
 
             <dd className="mt-1 text-sm font-semibold">
               {preferredOperators.length === 0
@@ -1464,9 +1378,7 @@ export function JourneyPreferences({
           </div>
 
           <div>
-            <dt className="text-xs text-muted">
-              Search corridor
-            </dt>
+            <dt className="text-xs text-muted"><GreenChargeTranslatedText text={"Search corridor"} fallback={"Search corridor"} /></dt>
 
             <dd className="mt-1 text-sm font-semibold">
               {formatCorridor(corridorRadius)}
@@ -1474,9 +1386,7 @@ export function JourneyPreferences({
           </div>
 
           <div>
-            <dt className="text-xs text-muted">
-              Maximum detour per stop
-            </dt>
+            <dt className="text-xs text-muted"><GreenChargeTranslatedText text={"Maximum detour per stop"} fallback={"Maximum detour per stop"} /></dt>
 
             <dd className="mt-1 text-sm font-semibold">
               {formatMinutes(maximumDetour)}
@@ -1484,9 +1394,7 @@ export function JourneyPreferences({
           </div>
 
           <div>
-            <dt className="text-xs text-muted">
-              Minimum charging power
-            </dt>
+            <dt className="text-xs text-muted"><GreenChargeTranslatedText text={"Minimum charging power"} fallback={"Minimum charging power"} /></dt>
 
             <dd className="mt-1 text-sm font-semibold">
               {minimumPower === 0
@@ -1496,9 +1404,7 @@ export function JourneyPreferences({
           </div>
 
           <div>
-            <dt className="text-xs text-muted">
-              Optional energy waiting time
-            </dt>
+            <dt className="text-xs text-muted"><GreenChargeTranslatedText text={"Optional energy waiting time"} fallback={"Optional energy waiting time"} /></dt>
 
             <dd className="mt-1 text-sm font-semibold">
               {
@@ -1523,13 +1429,7 @@ export function JourneyPreferences({
           aria-hidden="true"
         />
 
-        <p>
-          Charging station access, power,
-          reported prices and availability
-          may change. The planner does not
-          verify live station occupancy or
-          create real operator reservations.
-        </p>
+        <p><GreenChargeTranslatedText text={"Charging station access, power, reported prices and availability may change. The planner does not verify live station occupancy or create real operator reservations."} fallback={"Charging station access, power, reported prices and availability may change. The planner does not verify live station occupancy or create real operator reservations."} /></p>
       </div>
     </section>
   );

@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import {
   useId,
@@ -339,9 +340,7 @@ function TimelineEventCard({
             aria-hidden="true"
           />
 
-          <span className="text-muted">
-            Battery:
-          </span>
+          <span className="text-muted"><GreenChargeTranslatedText text={"Battery:"} fallback={"Battery:"} /></span>
 
           {batteryStart && (
             <span className="font-semibold tabular-nums">
@@ -386,9 +385,7 @@ function TimelineEventCard({
             )}
 
           {!reserveMaintained && (
-            <span className="font-medium text-danger">
-              Below reserve
-            </span>
+            <span className="font-medium text-danger"><GreenChargeTranslatedText text={"Below reserve"} fallback={"Below reserve"} /></span>
           )}
         </div>
       )}
@@ -402,9 +399,7 @@ function TimelineEventCard({
       >
         <dl className={gridClass}>
           <div>
-            <dt className="text-xs text-muted">
-              Starts
-            </dt>
+            <dt className="text-xs text-muted"><GreenChargeTranslatedText text={"Starts"} fallback={"Starts"} /></dt>
 
             <dd className="mt-1 wrap-break-word text-sm font-semibold">
               {
@@ -417,9 +412,7 @@ function TimelineEventCard({
           </div>
 
           <div>
-            <dt className="text-xs text-muted">
-              Ends
-            </dt>
+            <dt className="text-xs text-muted"><GreenChargeTranslatedText text={"Ends"} fallback={"Ends"} /></dt>
 
             <dd className="mt-1 wrap-break-word text-sm font-semibold">
               {
@@ -432,9 +425,7 @@ function TimelineEventCard({
           </div>
 
           <div>
-            <dt className="text-xs text-muted">
-              Duration
-            </dt>
+            <dt className="text-xs text-muted"><GreenChargeTranslatedText text={"Duration"} fallback={"Duration"} /></dt>
 
             <dd className="mt-1 text-sm font-semibold">
               {duration}
@@ -443,9 +434,7 @@ function TimelineEventCard({
 
           {event.distanceKm !== null && (
             <div>
-              <dt className="text-xs text-muted">
-                Road distance
-              </dt>
+              <dt className="text-xs text-muted"><GreenChargeTranslatedText text={"Road distance"} fallback={"Road distance"} /></dt>
 
               <dd className="mt-1 text-sm font-semibold">
                 {
@@ -464,16 +453,12 @@ function TimelineEventCard({
 
         {(batteryStart || batteryEnd) && (
           <div className="space-y-3 rounded-lg border border-line bg-surface p-3">
-            <h4 className="text-sm font-semibold">
-              Battery performance
-            </h4>
+            <h4 className="text-sm font-semibold"><GreenChargeTranslatedText text={"Battery performance"} fallback={"Battery performance"} /></h4>
 
             <dl className={gridClass}>
               {batteryStart && (
                 <div>
-                  <dt className="text-xs text-muted">
-                    Battery at start
-                  </dt>
+                  <dt className="text-xs text-muted"><GreenChargeTranslatedText text={"Battery at start"} fallback={"Battery at start"} /></dt>
 
                   <dd className="mt-1 font-semibold tabular-nums">
                     {
@@ -498,9 +483,7 @@ function TimelineEventCard({
 
               {batteryEnd && (
                 <div>
-                  <dt className="text-xs text-muted">
-                    Battery at end
-                  </dt>
+                  <dt className="text-xs text-muted"><GreenChargeTranslatedText text={"Battery at end"} fallback={"Battery at end"} /></dt>
 
                   <dd className="mt-1 font-semibold tabular-nums">
                     {
@@ -525,9 +508,7 @@ function TimelineEventCard({
 
               {batteryChange !== null && (
                 <div>
-                  <dt className="text-xs text-muted">
-                    Battery level change
-                  </dt>
+                  <dt className="text-xs text-muted"><GreenChargeTranslatedText text={"Battery level change"} fallback={"Battery level change"} /></dt>
 
                   <dd
                     className={[
@@ -548,16 +529,14 @@ function TimelineEventCard({
                         2,
                       )
                     }
-                    {' p.p.'}
+                    {<GreenChargeTranslatedText text={"p.p."} fallback={" p.p."} />}
                   </dd>
                 </div>
               )}
 
               {batteryEnd && (
                 <div>
-                  <dt className="text-xs text-muted">
-                    Estimated remaining range
-                  </dt>
+                  <dt className="text-xs text-muted"><GreenChargeTranslatedText text={"Estimated remaining range"} fallback={"Estimated remaining range"} /></dt>
 
                   <dd className="mt-1 text-sm font-semibold">
                     {
@@ -593,7 +572,7 @@ function TimelineEventCard({
                   ? 'Battery reserve maintained.'
                   : 'Battery reserve not maintained.'}
 
-                {' Minimum reserve: '}
+                {<GreenChargeTranslatedText text={"Minimum reserve:"} fallback={" Minimum reserve: "} />}
 
                 {percentage(reservePercentage)}.
               </p>
@@ -620,10 +599,7 @@ function TimelineEventCard({
                 <Info
                   size={16}
                   aria-hidden="true"
-                />
-
-                Station details
-              </button>
+                /><GreenChargeTranslatedText text={"Station details"} fallback={"Station details"} /></button>
             )}
 
             {onShowMap && (
@@ -641,10 +617,7 @@ function TimelineEventCard({
                 <MapPin
                   size={16}
                   aria-hidden="true"
-                />
-
-                Show on map
-              </button>
+                /><GreenChargeTranslatedText text={"Show on map"} fallback={"Show on map"} /></button>
             )}
           </div>
         )}
@@ -718,9 +691,7 @@ function JourneyTimeBreakdown({
   return (
     <div className="space-y-4 rounded-xl border border-line bg-surface-secondary p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="font-semibold">
-          Journey time allocation
-        </h3>
+        <h3 className="font-semibold"><GreenChargeTranslatedText text={"Journey time allocation"} fallback={"Journey time allocation"} /></h3>
 
         <span className="font-semibold tabular-nums">
           {
@@ -998,16 +969,9 @@ export function JourneyTimeline({
             <h2
               id={headingId}
               className="text-lg font-semibold"
-            >
-              Journey timeline
-            </h2>
+            ><GreenChargeTranslatedText text={"Journey timeline"} fallback={"Journey timeline"} /></h2>
 
-            <p className="mt-1 text-sm text-muted">
-              Follow the planned journey
-              from departure to arrival,
-              including all charging periods
-              and intermediate stops.
-            </p>
+            <p className="mt-1 text-sm text-muted"><GreenChargeTranslatedText text={"Follow the planned journey from departure to arrival, including all charging periods and intermediate stops."} fallback={"Follow the planned journey from departure to arrival, including all charging periods and intermediate stops."} /></p>
           </div>
         </div>
 
@@ -1033,11 +997,7 @@ export function JourneyTimeline({
             aria-hidden="true"
           />
 
-          <p className="text-sm">
-            This timeline belongs to the
-            previous journey configuration.
-            Recalculate to update the schedule.
-          </p>
+          <p className="text-sm"><GreenChargeTranslatedText text={"This timeline belongs to the previous journey configuration. Recalculate to update the schedule."} fallback={"This timeline belongs to the previous journey configuration. Recalculate to update the schedule."} /></p>
         </div>
       )}
 
@@ -1049,12 +1009,7 @@ export function JourneyTimeline({
             aria-hidden="true"
           />
 
-          <p className="text-sm">
-            A complete journey could not
-            be verified. The timeline may
-            only contain part of the
-            attempted journey.
-          </p>
+          <p className="text-sm"><GreenChargeTranslatedText text={"A complete journey could not be verified. The timeline may only contain part of the attempted journey."} fallback={"A complete journey could not be verified. The timeline may only contain part of the attempted journey."} /></p>
         </div>
       )}
 
@@ -1072,10 +1027,7 @@ export function JourneyTimeline({
             <Navigation
               size={17}
               aria-hidden="true"
-            />
-
-            Departure
-          </div>
+            /><GreenChargeTranslatedText text={"Departure"} fallback={"Departure"} /></div>
 
           <p className="mt-2 wrap-break-word font-semibold">
             {plan.origin.displayName}
@@ -1096,10 +1048,7 @@ export function JourneyTimeline({
             <Flag
               size={17}
               aria-hidden="true"
-            />
-
-            Estimated arrival
-          </div>
+            /><GreenChargeTranslatedText text={"Estimated arrival"} fallback={"Estimated arrival"} /></div>
 
           <p className="mt-2 wrap-break-word font-semibold">
             {plan.destination.displayName}
@@ -1165,13 +1114,11 @@ export function JourneyTimeline({
             <p
               role="status"
               className="text-xs text-muted"
-            >
-              Showing
-              {' '}
+            ><GreenChargeTranslatedText text={"Showing"} fallback={"Showing"} />{' '}
               {visibleEvents.length}
-              {' of '}
+              {<GreenChargeTranslatedText text={"of"} fallback={" of "} />}
               {events.length}
-              {' events'}
+              {<GreenChargeTranslatedText text={"events"} fallback={" events"} />}
             </p>
 
             {visibleEvents.length > 0 && (
@@ -1230,9 +1177,7 @@ export function JourneyTimeline({
               onClick={() =>
                 setFilter('all')
               }
-            >
-              Show all events
-            </button>
+            ><GreenChargeTranslatedText text={"Show all events"} fallback={"Show all events"} /></button>
           )}
         </div>
       )}
@@ -1308,15 +1253,7 @@ export function JourneyTimeline({
           aria-hidden="true"
         />
 
-        <p>
-          All times are displayed in UK local
-          time. The schedule is estimated
-          using road routing, vehicle battery
-          simulation and available electricity
-          generation forecasts. Actual traffic
-          and charging conditions may affect
-          your arrival time.
-        </p>
+        <p><GreenChargeTranslatedText text={"All times are displayed in UK local time. The schedule is estimated using road routing, vehicle battery simulation and available electricity generation forecasts. Actual traffic and charging conditions may affect your arrival time."} fallback={"All times are displayed in UK local time. The schedule is estimated using road routing, vehicle battery simulation and available electricity generation forecasts. Actual traffic and charging conditions may affect your arrival time."} /></p>
       </div>
     </section>
   );

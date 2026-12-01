@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../i18n/TranslatedText';
 
 import { useId, useState } from 'react';
 import type { ReactNode } from 'react';
@@ -385,14 +386,8 @@ export function SettingsPage() {
             <h1
               id={headingId}
               className="text-2xl font-bold sm:text-3xl"
-            >
-              Settings
-            </h1>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
-              Personalise GreenChargeUK to suit your
-              accessibility needs, charging preferences
-              and preferred application experience.
-            </p>
+            ><GreenChargeTranslatedText text={"Settings"} fallback={"Settings"} /></h1>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted"><GreenChargeTranslatedText text={"Personalise GreenChargeUK to suit your accessibility needs, charging preferences and preferred application experience."} fallback={"Personalise GreenChargeUK to suit your accessibility needs, charging preferences and preferred application experience."} /></p>
           </div>
           <div className="rounded-2xl border border-primary/20 bg-primary/10 p-5 text-brand">
             <Settings size={42} aria-hidden="true" />
@@ -437,9 +432,7 @@ export function SettingsPage() {
               type="button"
               className="app-button self-start"
               onClick={() => setMessage('')}
-            >
-              Dismiss
-            </button>
+            ><GreenChargeTranslatedText text={"Dismiss"} fallback={"Dismiss"} /></button>
           </div>
         </div>
       )}
@@ -469,9 +462,7 @@ export function SettingsPage() {
               aria-hidden="true"
             />
             <div className="flex flex-col gap-1">
-              <p className="text-sm font-semibold">
-                Active theme
-              </p>
+              <p className="text-sm font-semibold"><GreenChargeTranslatedText text={"Active theme"} fallback={"Active theme"} /></p>
               <p className="text-sm text-muted">
                 {resolvedTheme === 'dark'
                   ? 'Dark mode'
@@ -516,17 +507,11 @@ export function SettingsPage() {
             options={DISTANCE_OPTIONS}
             onChange={setDistanceUnit}
           />
-          <p className="text-xs leading-relaxed text-muted">
-            Active distance unit:
-            {' '}
+          <p className="text-xs leading-relaxed text-muted"><GreenChargeTranslatedText text={"Active distance unit:"} fallback={"Active distance unit:"} />{' '}
             {resolvedDistanceUnit === 'mi'
               ? 'Miles'
               : 'Kilometres'}
-            {' · '}
-            Time zone: Europe/London
-            {' · '}
-            Currency: GBP
-          </p>
+            {' · '}<GreenChargeTranslatedText text={"Time zone: Europe/London"} fallback={"Time zone: Europe/London"} />{' · '}<GreenChargeTranslatedText text={"Currency: GBP"} fallback={"Currency: GBP"} /></p>
         </SettingsSection>
 
         <SettingsSection
@@ -609,26 +594,20 @@ export function SettingsPage() {
             <div className="status-message status-warning">
               <AlertTriangle size={20} aria-hidden="true" />
               <div className="flex min-w-0 flex-col gap-3">
-                <p className="text-sm">
-                  Restore default accessibility preferences?
-                </p>
+                <p className="text-sm"><GreenChargeTranslatedText text={"Restore default accessibility preferences?"} fallback={"Restore default accessibility preferences?"} /></p>
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
                     className="app-button-primary"
                     onClick={restoreAccessibility}
-                  >
-                    Restore defaults
-                  </button>
+                  ><GreenChargeTranslatedText text={"Restore defaults"} fallback={"Restore defaults"} /></button>
                   <button
                     type="button"
                     className="app-button"
                     onClick={() => {
                       setConfirmAccessibilityReset(false);
                     }}
-                  >
-                    Cancel
-                  </button>
+                  ><GreenChargeTranslatedText text={"Cancel"} fallback={"Cancel"} /></button>
                 </div>
               </div>
             </div>
@@ -640,9 +619,7 @@ export function SettingsPage() {
                 setConfirmAccessibilityReset(true);
               }}
             >
-              <RotateCcw size={18} aria-hidden="true" />
-              Reset accessibility preferences
-            </button>
+              <RotateCcw size={18} aria-hidden="true" /><GreenChargeTranslatedText text={"Reset accessibility preferences"} fallback={"Reset accessibility preferences"} /></button>
           )}
         </SettingsSection>
 
@@ -706,11 +683,7 @@ export function SettingsPage() {
           />
           <div className="status-message status-info">
             <Info size={20} aria-hidden="true" />
-            <p className="text-sm leading-relaxed">
-              Charging recommendations maximise the forecast
-              clean energy share. Electricity prices and live
-              charging station occupancy are not guaranteed.
-            </p>
+            <p className="text-sm leading-relaxed"><GreenChargeTranslatedText text={"Charging recommendations maximise the forecast clean energy share. Electricity prices and live charging station occupancy are not guaranteed."} fallback={"Charging recommendations maximise the forecast clean energy share. Electricity prices and live charging station occupancy are not guaranteed."} /></p>
           </div>
         </SettingsSection>
       </div>
@@ -731,9 +704,7 @@ export function SettingsPage() {
           <label
             htmlFor={`${headingId}-operator`}
             className="text-sm font-semibold"
-          >
-            Charging operator name
-          </label>
+          ><GreenChargeTranslatedText text={"Charging operator name"} fallback={"Charging operator name"} /></label>
           <div className="flex flex-wrap gap-3">
             <input
               id={`${headingId}-operator`}
@@ -751,9 +722,7 @@ export function SettingsPage() {
               type="submit"
               className="app-button-primary"
               disabled={!operatorInput.trim()}
-            >
-              Add operator
-            </button>
+            ><GreenChargeTranslatedText text={"Add operator"} fallback={"Add operator"} /></button>
           </div>
           {operatorError && (
             <p role="alert" className="text-sm text-danger">
@@ -763,9 +732,7 @@ export function SettingsPage() {
         </form>
 
         {preferredOperators.length === 0 ? (
-          <p className="text-sm text-muted">
-            No preferred charging operators have been added.
-          </p>
+          <p className="text-sm text-muted"><GreenChargeTranslatedText text={"No preferred charging operators have been added."} fallback={"No preferred charging operators have been added."} /></p>
         ) : (
           <ul className="flex flex-col gap-2">
             {preferredOperators.map((operator) => (
@@ -781,9 +748,7 @@ export function SettingsPage() {
                   className="app-button min-h-11"
                   aria-label={`Remove ${operator}`}
                   onClick={() => removeOperator(operator)}
-                >
-                  Remove
-                </button>
+                ><GreenChargeTranslatedText text={"Remove"} fallback={"Remove"} /></button>
               </li>
             ))}
           </ul>
@@ -802,10 +767,7 @@ export function SettingsPage() {
           }}
         />
 
-        <p className="text-xs leading-relaxed text-muted">
-          Operator preferences do not create or verify
-          a charging network membership or authorisation.
-        </p>
+        <p className="text-xs leading-relaxed text-muted"><GreenChargeTranslatedText text={"Operator preferences do not create or verify a charging network membership or authorisation."} fallback={"Operator preferences do not create or verify a charging network membership or authorisation."} /></p>
       </SettingsSection>
 
       <SettingsSection
@@ -820,37 +782,16 @@ export function SettingsPage() {
             aria-hidden="true"
           />
           <div className="flex min-w-0 flex-col gap-3">
-            <h3 className="text-sm font-semibold">
-              Browser-based preferences
-            </h3>
-            <p className="text-sm leading-relaxed text-muted">
-              Application preferences and saved journeys
-              are stored locally in your browser.
-              They are not automatically synchronised
-              between devices.
-            </p>
-            <p className="text-sm leading-relaxed text-muted">
-              Demonstration reservations use a locally
-              stored anonymous identifier. Clearing browser
-              storage may permanently remove your access
-              to previously created reservations.
-            </p>
-            <p className="text-sm leading-relaxed text-muted">
-              Location information is used when requested
-              for station discovery and route calculation.
-              The application does not continuously track
-              your location.
-            </p>
+            <h3 className="text-sm font-semibold"><GreenChargeTranslatedText text={"Browser-based preferences"} fallback={"Browser-based preferences"} /></h3>
+            <p className="text-sm leading-relaxed text-muted"><GreenChargeTranslatedText text={"Application preferences and saved journeys are stored locally in your browser. They are not automatically synchronised between devices."} fallback={"Application preferences and saved journeys are stored locally in your browser. They are not automatically synchronised between devices."} /></p>
+            <p className="text-sm leading-relaxed text-muted"><GreenChargeTranslatedText text={"Demonstration reservations use a locally stored anonymous identifier. Clearing browser storage may permanently remove your access to previously created reservations."} fallback={"Demonstration reservations use a locally stored anonymous identifier. Clearing browser storage may permanently remove your access to previously created reservations."} /></p>
+            <p className="text-sm leading-relaxed text-muted"><GreenChargeTranslatedText text={"Location information is used when requested for station discovery and route calculation. The application does not continuously track your location."} fallback={"Location information is used when requested for station discovery and route calculation. The application does not continuously track your location."} /></p>
           </div>
         </div>
 
         <div className="status-message status-info">
           <Info size={20} aria-hidden="true" />
-          <p className="text-sm leading-relaxed">
-            Resetting application preferences does not
-            intentionally delete saved journeys or your
-            anonymous reservation identifier.
-          </p>
+          <p className="text-sm leading-relaxed"><GreenChargeTranslatedText text={"Resetting application preferences does not intentionally delete saved journeys or your anonymous reservation identifier."} fallback={"Resetting application preferences does not intentionally delete saved journeys or your anonymous reservation identifier."} /></p>
         </div>
       </SettingsSection>
 
@@ -867,30 +808,19 @@ export function SettingsPage() {
               aria-hidden="true"
             />
             <div className="flex min-w-0 flex-col gap-3">
-              <p className="font-semibold">
-                Reset all application preferences?
-              </p>
-              <p className="text-sm leading-relaxed">
-                Your application preferences will be replaced
-                with the GreenChargeUK default settings.
-                Saved vehicle preferences, journeys and
-                reservations will remain unchanged.
-              </p>
+              <p className="font-semibold"><GreenChargeTranslatedText text={"Reset all application preferences?"} fallback={"Reset all application preferences?"} /></p>
+              <p className="text-sm leading-relaxed"><GreenChargeTranslatedText text={"Your application preferences will be replaced with the GreenChargeUK default settings. Saved vehicle preferences, journeys and reservations will remain unchanged."} fallback={"Your application preferences will be replaced with the GreenChargeUK default settings. Saved vehicle preferences, journeys and reservations will remain unchanged."} /></p>
               <div className="flex flex-wrap gap-3">
                 <button
                   type="button"
                   className="app-button-primary"
                   onClick={restoreDefaults}
-                >
-                  Confirm reset
-                </button>
+                ><GreenChargeTranslatedText text={"Confirm reset"} fallback={"Confirm reset"} /></button>
                 <button
                   type="button"
                   className="app-button"
                   onClick={() => setConfirmReset(false)}
-                >
-                  Cancel
-                </button>
+                ><GreenChargeTranslatedText text={"Cancel"} fallback={"Cancel"} /></button>
               </div>
             </div>
           </div>
@@ -900,9 +830,7 @@ export function SettingsPage() {
             className="app-button self-start"
             onClick={() => setConfirmReset(true)}
           >
-            <RotateCcw size={18} aria-hidden="true" />
-            Reset all preferences
-          </button>
+            <RotateCcw size={18} aria-hidden="true" /><GreenChargeTranslatedText text={"Reset all preferences"} fallback={"Reset all preferences"} /></button>
         )}
       </SettingsSection>
     </div>

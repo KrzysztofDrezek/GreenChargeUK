@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import {
   useId,
@@ -575,15 +576,9 @@ export function JourneyBatteryChart({
             <h2
               id={headingId}
               className="text-lg font-semibold"
-            >
-              Journey battery profile
-            </h2>
+            ><GreenChargeTranslatedText text={"Journey battery profile"} fallback={"Journey battery profile"} /></h2>
 
-            <p className="mt-1 text-sm text-muted">
-              Estimated battery levels throughout
-              the journey, including driving,
-              charging and planned stops.
-            </p>
+            <p className="mt-1 text-sm text-muted"><GreenChargeTranslatedText text={"Estimated battery levels throughout the journey, including driving, charging and planned stops."} fallback={"Estimated battery levels throughout the journey, including driving, charging and planned stops."} /></p>
           </div>
         </div>
 
@@ -612,10 +607,7 @@ export function JourneyBatteryChart({
               <ChartNoAxesCombined
                 size={17}
                 aria-hidden="true"
-              />
-
-              Chart
-            </button>
+              /><GreenChargeTranslatedText text={"Chart"} fallback={"Chart"} /></button>
 
             <button
               type="button"
@@ -636,10 +628,7 @@ export function JourneyBatteryChart({
               <Table2
                 size={17}
                 aria-hidden="true"
-              />
-
-              Table
-            </button>
+              /><GreenChargeTranslatedText text={"Table"} fallback={"Table"} /></button>
           </div>
         )}
       </div>
@@ -657,12 +646,7 @@ export function JourneyBatteryChart({
             aria-hidden="true"
           />
 
-          <p className="text-sm">
-            This battery profile belongs to
-            the previous journey configuration.
-            Recalculate the journey to update
-            the estimates.
-          </p>
+          <p className="text-sm"><GreenChargeTranslatedText text={"This battery profile belongs to the previous journey configuration. Recalculate the journey to update the estimates."} fallback={"This battery profile belongs to the previous journey configuration. Recalculate the journey to update the estimates."} /></p>
         </div>
       )}
 
@@ -776,14 +760,9 @@ export function JourneyBatteryChart({
             aria-hidden="true"
           />
 
-          <p className="mt-3 font-semibold">
-            Battery profile unavailable
-          </p>
+          <p className="mt-3 font-semibold"><GreenChargeTranslatedText text={"Battery profile unavailable"} fallback={"Battery profile unavailable"} /></p>
 
-          <p className="mt-2 text-sm text-muted">
-            No valid battery simulation points
-            were returned for this journey.
-          </p>
+          <p className="mt-2 text-sm text-muted"><GreenChargeTranslatedText text={"No valid battery simulation points were returned for this journey."} fallback={"No valid battery simulation points were returned for this journey."} /></p>
         </div>
       )}
 
@@ -793,13 +772,9 @@ export function JourneyBatteryChart({
         hasChartData && (
           <div className="min-w-0 space-y-4 rounded-xl border border-line p-3 sm:p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="font-semibold">
-                Battery level over time
-              </h3>
+              <h3 className="font-semibold"><GreenChargeTranslatedText text={"Battery level over time"} fallback={"Battery level over time"} /></h3>
 
-              <span className="text-xs text-muted">
-                State of charge (%)
-              </span>
+              <span className="text-xs text-muted"><GreenChargeTranslatedText text={"State of charge (%)"} fallback={"State of charge (%)"} /></span>
             </div>
 
             <svg
@@ -811,20 +786,9 @@ export function JourneyBatteryChart({
               aria-labelledby={`${chartId}-title`}
               aria-describedby={`${chartId}-description`}
             >
-              <title id={`${chartId}-title`}>
-                Journey battery level over time
-              </title>
+              <title id={`${chartId}-title`}><GreenChargeTranslatedText text={"Journey battery level over time"} fallback={"Journey battery level over time"} /></title>
 
-              <desc id={`${chartId}-description`}>
-                The line represents estimated battery
-                levels at each journey event.
-                Shaded charging periods indicate
-                when the vehicle receives energy.
-                The dashed horizontal line indicates
-                the minimum battery reserve.
-                Detailed values are available
-                in the table view.
-              </desc>
+              <desc id={`${chartId}-description`}><GreenChargeTranslatedText text={"The line represents estimated battery levels at each journey event. Shaded charging periods indicate when the vehicle receives energy. The dashed horizontal line indicates the minimum battery reserve. Detailed values are available in the table view."} fallback={"The line represents estimated battery levels at each journey event. Shaded charging periods indicate when the vehicle receives energy. The dashed horizontal line indicates the minimum battery reserve. Detailed values are available in the table view."} /></desc>
 
               <defs>
                 <pattern
@@ -1133,9 +1097,7 @@ export function JourneyBatteryChart({
                 textAnchor="middle"
                 fontSize="12"
                 fill="var(--color-muted)"
-              >
-                Journey time (UK local time)
-              </text>
+              ><GreenChargeTranslatedText text={"Journey time (UK local time)"} fallback={"Journey time (UK local time)"} /></text>
             </svg>
 
             {/* CHART LEGEND */}
@@ -1145,19 +1107,13 @@ export function JourneyBatteryChart({
                 <span
                   className="h-1 w-6 rounded-full bg-primary"
                   aria-hidden="true"
-                />
-
-                Estimated battery level
-              </span>
+                /><GreenChargeTranslatedText text={"Estimated battery level"} fallback={"Estimated battery level"} /></span>
 
               <span className="inline-flex items-center gap-2">
                 <span
                   className="h-3 w-6 border-t-2 border-dashed border-danger"
                   aria-hidden="true"
-                />
-
-                Minimum battery reserve
-                {' '}
+                /><GreenChargeTranslatedText text={"Minimum battery reserve"} fallback={"Minimum battery reserve"} />{' '}
                 ({percentage(reserve)})
               </span>
 
@@ -1171,18 +1127,10 @@ export function JourneyBatteryChart({
                     color: 'var(--color-primary)',
                   }}
                   aria-hidden="true"
-                />
-
-                Charging period
-              </span>
+                /><GreenChargeTranslatedText text={"Charging period"} fallback={"Charging period"} /></span>
             </div>
 
-            <p className="text-xs text-muted">
-              Lines between recorded battery
-              states represent estimated changes.
-              They do not show live vehicle
-              telemetry.
-            </p>
+            <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Lines between recorded battery states represent estimated changes. They do not show live vehicle telemetry."} fallback={"Lines between recorded battery states represent estimated changes. They do not show live vehicle telemetry."} /></p>
           </div>
         )}
 
@@ -1195,9 +1143,7 @@ export function JourneyBatteryChart({
             <label
               htmlFor={`${chartId}-event`}
               className="block text-sm font-semibold"
-            >
-              Inspect journey event
-            </label>
+            ><GreenChargeTranslatedText text={"Inspect journey event"} fallback={"Inspect journey event"} /></label>
 
             <select
               id={`${chartId}-event`}
@@ -1244,9 +1190,7 @@ export function JourneyBatteryChart({
               aria-live="polite"
             >
               <div>
-                <dt className="text-xs text-muted">
-                  Battery level
-                </dt>
+                <dt className="text-xs text-muted"><GreenChargeTranslatedText text={"Battery level"} fallback={"Battery level"} /></dt>
 
                 <dd className="mt-1 text-xl font-bold tabular-nums">
                   {
@@ -1258,9 +1202,7 @@ export function JourneyBatteryChart({
               </div>
 
               <div>
-                <dt className="text-xs text-muted">
-                  Battery energy
-                </dt>
+                <dt className="text-xs text-muted"><GreenChargeTranslatedText text={"Battery energy"} fallback={"Battery energy"} /></dt>
 
                 <dd className="mt-1 font-semibold">
                   {
@@ -1272,9 +1214,7 @@ export function JourneyBatteryChart({
               </div>
 
               <div>
-                <dt className="text-xs text-muted">
-                  Estimated remaining range
-                </dt>
+                <dt className="text-xs text-muted"><GreenChargeTranslatedText text={"Estimated remaining range"} fallback={"Estimated remaining range"} /></dt>
 
                 <dd className="mt-1 font-semibold">
                   {
@@ -1308,15 +1248,10 @@ export function JourneyBatteryChart({
           !hasChartData
         ) && (
           <div className="min-w-0 space-y-3">
-            <h3 className="font-semibold">
-              Detailed battery states
-            </h3>
+            <h3 className="font-semibold"><GreenChargeTranslatedText text={"Detailed battery states"} fallback={"Detailed battery states"} /></h3>
 
             {preferTable && (
-              <p className="text-sm text-muted">
-                A readable data layout is enabled
-                by your accessibility settings.
-              </p>
+              <p className="text-sm text-muted"><GreenChargeTranslatedText text={"A readable data layout is enabled by your accessibility settings."} fallback={"A readable data layout is enabled by your accessibility settings."} /></p>
             )}
 
             {points.map((point) => (
@@ -1376,9 +1311,7 @@ export function JourneyBatteryChart({
                   }
                 >
                   <div>
-                    <dt className="text-xs text-muted">
-                      Battery energy
-                    </dt>
+                    <dt className="text-xs text-muted"><GreenChargeTranslatedText text={"Battery energy"} fallback={"Battery energy"} /></dt>
 
                     <dd className="mt-1 text-sm font-semibold">
                       {
@@ -1390,9 +1323,7 @@ export function JourneyBatteryChart({
                   </div>
 
                   <div>
-                    <dt className="text-xs text-muted">
-                      Estimated remaining range
-                    </dt>
+                    <dt className="text-xs text-muted"><GreenChargeTranslatedText text={"Estimated remaining range"} fallback={"Estimated remaining range"} /></dt>
 
                     <dd className="mt-1 text-sm font-semibold">
                       {
@@ -1429,15 +1360,7 @@ export function JourneyBatteryChart({
           aria-hidden="true"
         />
 
-        <p>
-          Battery levels are simulated using
-          the configured vehicle capacity,
-          estimated driving range, charging
-          efficiency and planned road distances.
-          Actual battery consumption may differ
-          because of weather, speed, terrain,
-          temperature and vehicle condition.
-        </p>
+        <p><GreenChargeTranslatedText text={"Battery levels are simulated using the configured vehicle capacity, estimated driving range, charging efficiency and planned road distances. Actual battery consumption may differ because of weather, speed, terrain, temperature and vehicle condition."} fallback={"Battery levels are simulated using the configured vehicle capacity, estimated driving range, charging efficiency and planned road distances. Actual battery consumption may differ because of weather, speed, terrain, temperature and vehicle condition."} /></p>
       </div>
     </section>
   );

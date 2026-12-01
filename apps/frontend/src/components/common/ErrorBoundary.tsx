@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import { Component } from 'react';
 
@@ -118,21 +119,12 @@ export default class ErrorBoundary extends Component<
         </div>
 
         <div className="max-w-lg">
-          <h2 className="text-xl font-bold">
-            Something went wrong
-          </h2>
+          <h2 className="text-xl font-bold"><GreenChargeTranslatedText text={"Something went wrong"} fallback={"Something went wrong"} /></h2>
 
           <p className="text-muted mt-3">
-            {sectionName} could not be displayed.
-            An unexpected error occurred while
-            loading this part of the application.
-          </p>
+            {sectionName}<GreenChargeTranslatedText text={"could not be displayed. An unexpected error occurred while loading this part of the application."} fallback={" could not be displayed. An unexpected error occurred while loading this part of the application."} /></p>
 
-          <p className="text-muted mt-2">
-            Try loading this section again.
-            If the problem continues,
-            reload the application.
-          </p>
+          <p className="text-muted mt-2"><GreenChargeTranslatedText text={"Try loading this section again. If the problem continues, reload the application."} fallback={"Try loading this section again. If the problem continues, reload the application."} /></p>
         </div>
 
         <div className="flex flex-wrap justify-center gap-3">
@@ -144,18 +136,13 @@ export default class ErrorBoundary extends Component<
             <RefreshCw
               size={18}
               aria-hidden="true"
-            />
-
-            Try again
-          </button>
+            /><GreenChargeTranslatedText text={"Try again"} fallback={"Try again"} /></button>
 
           <button
             type="button"
             className="app-button"
             onClick={this.handleReload}
-          >
-            Reload application
-          </button>
+          ><GreenChargeTranslatedText text={"Reload application"} fallback={"Reload application"} /></button>
         </div>
 
         <p className="text-muted text-sm">

@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import { NavLink } from 'react-router-dom';
 
@@ -115,9 +116,7 @@ export function Sidebar({
 
           <span className="brand-wordmark">
             GreenCharge
-            <span className="text-brand">
-              UK
-            </span>
+            <span className="text-brand"><GreenChargeTranslatedText text={"UK"} fallback={"UK"} /></span>
           </span>
         </NavLink>
 
@@ -137,9 +136,7 @@ export function Sidebar({
       </div>
 
       {!simplified && (
-        <p className="sidebar-tagline decorative-element">
-          Charge smarter. Drive greener.
-        </p>
+        <p className="sidebar-tagline decorative-element"><GreenChargeTranslatedText text={"Charge smarter. Drive greener."} fallback={"Charge smarter. Drive greener."} /></p>
       )}
 
       {/* MAIN NAVIGATION */}
@@ -195,7 +192,7 @@ export function Sidebar({
                 className="shrink-0"
               />
 
-              <span>Settings</span>
+              <span><GreenChargeTranslatedText text={"Settings"} fallback={"Settings"} /></span>
             </NavLink>
           </li>
         </ul>
@@ -219,11 +216,7 @@ export function Sidebar({
             />
           </div>
 
-          <p className="sidebar-footer-title">
-            Clean energy
-            <br />
-            for a greener UK
-          </p>
+          <p className="sidebar-footer-title"><GreenChargeTranslatedText text={"Clean energy"} fallback={"Clean energy"} /><br /><GreenChargeTranslatedText text={"for a greener UK"} fallback={"for a greener UK"} /></p>
 
           <div className="sidebar-footer-line" />
         </div>

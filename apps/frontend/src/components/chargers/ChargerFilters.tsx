@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import { useState } from 'react';
 
@@ -177,9 +178,7 @@ export default function ChargerFilters({
             aria-hidden="true"
           />
 
-          <h2 className="text-lg font-bold">
-            Charger Filters
-          </h2>
+          <h2 className="text-lg font-bold"><GreenChargeTranslatedText text={"Charger Filters"} fallback={"Charger Filters"} /></h2>
 
           {activeCount > 0 && (
             <span className="text-brand font-bold">
@@ -197,19 +196,14 @@ export default function ChargerFilters({
           <RotateCcw
             size={17}
             aria-hidden="true"
-          />
-
-          Reset filters
-        </button>
+          /><GreenChargeTranslatedText text={"Reset filters"} fallback={"Reset filters"} /></button>
       </header>
 
       {isLoading && !options && (
         <p
           className="text-muted"
           role="status"
-        >
-          Loading available filters...
-        </p>
+        ><GreenChargeTranslatedText text={"Loading available filters..."} fallback={"Loading available filters..."} /></p>
       )}
 
       <fieldset
@@ -219,9 +213,7 @@ export default function ChargerFilters({
         {/* ACCESS CATEGORIES */}
 
         <fieldset className="flex flex-col gap-3 min-w-0">
-          <legend className="font-semibold mb-3">
-            Access category
-          </legend>
+          <legend className="font-semibold mb-3"><GreenChargeTranslatedText text={"Access category"} fallback={"Access category"} /></legend>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
             {CHARGER_ACCESS_CATEGORIES.map(
@@ -285,18 +277,13 @@ export default function ChargerFilters({
             )}
           </div>
 
-          <p className="text-muted text-sm">
-            Select one or more access categories.
-            Leave all unselected to show every category.
-          </p>
+          <p className="text-muted text-sm"><GreenChargeTranslatedText text={"Select one or more access categories. Leave all unselected to show every category."} fallback={"Select one or more access categories. Leave all unselected to show every category."} /></p>
         </fieldset>
 
         {/* CHARGING OPERATORS */}
 
         <fieldset className="flex flex-col gap-3 min-w-0">
-          <legend className="font-semibold mb-3">
-            Charging operators
-          </legend>
+          <legend className="font-semibold mb-3"><GreenChargeTranslatedText text={"Charging operators"} fallback={"Charging operators"} /></legend>
 
           <div className="flex flex-wrap gap-2">
             <button
@@ -308,9 +295,7 @@ export default function ChargerFilters({
               aria-pressed={
                 values.operators.length === 0
               }
-            >
-              All operators
-            </button>
+            ><GreenChargeTranslatedText text={"All operators"} fallback={"All operators"} /></button>
 
             {preferredOperators.length > 0 && (
               <button
@@ -332,10 +317,7 @@ export default function ChargerFilters({
                   size={17}
                   className="text-brand"
                   aria-hidden="true"
-                />
-
-                My preferred operators
-              </button>
+                /><GreenChargeTranslatedText text={"My preferred operators"} fallback={"My preferred operators"} /></button>
             )}
           </div>
 
@@ -346,9 +328,7 @@ export default function ChargerFilters({
               aria-hidden="true"
             />
 
-            <span className="sr-only">
-              Search charging operators
-            </span>
+            <span className="sr-only"><GreenChargeTranslatedText text={"Search charging operators"} fallback={"Search charging operators"} /></span>
 
             <input
               type="search"
@@ -456,9 +436,7 @@ export default function ChargerFilters({
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
 
           <label className="flex flex-col gap-2 min-w-0">
-            <span className="font-semibold">
-              Connector type
-            </span>
+            <span className="font-semibold"><GreenChargeTranslatedText text={"Connector type"} fallback={"Connector type"} /></span>
 
             <select
               className="app-select w-full"
@@ -469,9 +447,7 @@ export default function ChargerFilters({
                 })
               }
             >
-              <option value="">
-                All connector types
-              </option>
+              <option value=""><GreenChargeTranslatedText text={"All connector types"} fallback={"All connector types"} /></option>
 
               {options?.connectorTypes.map(
                 (item) => (
@@ -489,9 +465,7 @@ export default function ChargerFilters({
           </label>
 
           <label className="flex flex-col gap-2 min-w-0">
-            <span className="font-semibold">
-              Minimum charging power
-            </span>
+            <span className="font-semibold"><GreenChargeTranslatedText text={"Minimum charging power"} fallback={"Minimum charging power"} /></span>
 
             <select
               className="app-select w-full"
@@ -505,9 +479,7 @@ export default function ChargerFilters({
                 })
               }
             >
-              <option value="">
-                Any charging power
-              </option>
+              <option value=""><GreenChargeTranslatedText text={"Any charging power"} fallback={"Any charging power"} /></option>
 
               {[7, 11, 22, 50, 100, 150, 250, 350]
                 .map((power) => (
@@ -522,9 +494,7 @@ export default function ChargerFilters({
           </label>
 
           <label className="flex flex-col gap-2 min-w-0">
-            <span className="font-semibold">
-              Sort results
-            </span>
+            <span className="font-semibold"><GreenChargeTranslatedText text={"Sort results"} fallback={"Sort results"} /></span>
 
             <select
               className="app-select w-full"
@@ -542,44 +512,27 @@ export default function ChargerFilters({
                 });
               }}
             >
-              <option value="name:asc">
-                Station name A–Z
-              </option>
+              <option value="name:asc"><GreenChargeTranslatedText text={"Station name A–Z"} fallback={"Station name A–Z"} /></option>
 
-              <option value="name:desc">
-                Station name Z–A
-              </option>
+              <option value="name:desc"><GreenChargeTranslatedText text={"Station name Z–A"} fallback={"Station name Z–A"} /></option>
 
-              <option value="operator:asc">
-                Operator A–Z
-              </option>
+              <option value="operator:asc"><GreenChargeTranslatedText text={"Operator A–Z"} fallback={"Operator A–Z"} /></option>
 
-              <option value="operator:desc">
-                Operator Z–A
-              </option>
+              <option value="operator:desc"><GreenChargeTranslatedText text={"Operator Z–A"} fallback={"Operator Z–A"} /></option>
 
-              <option value="power:desc">
-                Highest charging power
-              </option>
+              <option value="power:desc"><GreenChargeTranslatedText text={"Highest charging power"} fallback={"Highest charging power"} /></option>
 
-              <option value="power:asc">
-                Lowest charging power
-              </option>
+              <option value="power:asc"><GreenChargeTranslatedText text={"Lowest charging power"} fallback={"Lowest charging power"} /></option>
 
               {allowDistanceSorting && (
-                <option value="distance:asc">
-                  Nearest — straight-line distance
-                </option>
+                <option value="distance:asc"><GreenChargeTranslatedText text={"Nearest — straight-line distance"} fallback={"Nearest — straight-line distance"} /></option>
               )}
             </select>
           </label>
         </div>
       </fieldset>
 
-      <p className="text-muted text-sm">
-        Filters can be combined. Access categories
-        do not represent real-time availability.
-      </p>
+      <p className="text-muted text-sm"><GreenChargeTranslatedText text={"Filters can be combined. Access categories do not represent real-time availability."} fallback={"Filters can be combined. Access categories do not represent real-time availability."} /></p>
     </section>
   );
 }

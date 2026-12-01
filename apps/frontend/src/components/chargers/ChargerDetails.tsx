@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import {
   useEffect,
@@ -225,9 +226,7 @@ export default function ChargerDetails({
           <h2
             id={titleId}
             className="text-xl font-bold"
-          >
-            Charging Station Details
-          </h2>
+          ><GreenChargeTranslatedText text={"Charging Station Details"} fallback={"Charging Station Details"} /></h2>
         </div>
 
         <button
@@ -267,9 +266,7 @@ export default function ChargerDetails({
               aria-hidden="true"
             />
 
-            <p className="text-muted">
-              Loading station details...
-            </p>
+            <p className="text-muted"><GreenChargeTranslatedText text={"Loading station details..."} fallback={"Loading station details..."} /></p>
           </div>
         )}
 
@@ -287,29 +284,21 @@ export default function ChargerDetails({
             />
 
             <div>
-              <p className="font-semibold">
-                Station details could not
-                be refreshed.
-              </p>
+              <p className="font-semibold"><GreenChargeTranslatedText text={"Station details could not be refreshed."} fallback={"Station details could not be refreshed."} /></p>
 
               <p className="mt-2">
                 {result.error?.message}
               </p>
 
               {charger && (
-                <p className="mt-2">
-                  Previously loaded information
-                  is displayed.
-                </p>
+                <p className="mt-2"><GreenChargeTranslatedText text={"Previously loaded information is displayed."} fallback={"Previously loaded information is displayed."} /></p>
               )}
 
               <button
                 type="button"
                 className="app-button mt-3"
                 onClick={result.refresh}
-              >
-                Try again
-              </button>
+              ><GreenChargeTranslatedText text={"Try again"} fallback={"Try again"} /></button>
             </div>
           </div>
         )}
@@ -335,10 +324,7 @@ export default function ChargerDetails({
                       size={17}
                       fill="currentColor"
                       aria-hidden="true"
-                    />
-
-                    Preferred operator
-                  </span>
+                    /><GreenChargeTranslatedText text={"Preferred operator"} fallback={"Preferred operator"} /></span>
                 )}
               </div>
 
@@ -359,9 +345,7 @@ export default function ChargerDetails({
                     aria-hidden="true"
                   />
 
-                  <span className="text-sm font-medium">
-                    Maximum charging power
-                  </span>
+                  <span className="text-sm font-medium"><GreenChargeTranslatedText text={"Maximum charging power"} fallback={"Maximum charging power"} /></span>
                 </div>
 
                 <p className="text-xl font-bold mt-3">
@@ -382,9 +366,7 @@ export default function ChargerDetails({
                     aria-hidden="true"
                   />
 
-                  <span className="text-sm font-medium">
-                    Charging points
-                  </span>
+                  <span className="text-sm font-medium"><GreenChargeTranslatedText text={"Charging points"} fallback={"Charging points"} /></span>
                 </div>
 
                 <p className="text-xl font-bold mt-3">
@@ -401,9 +383,7 @@ export default function ChargerDetails({
             {/* ACCESS CONDITIONS */}
 
             <section className="rounded-lg border border-line p-4">
-              <h3 className="font-bold text-lg">
-                Access conditions
-              </h3>
+              <h3 className="font-bold text-lg"><GreenChargeTranslatedText text={"Access conditions"} fallback={"Access conditions"} /></h3>
 
               <div className="flex items-center gap-3 mt-3">
                 <span
@@ -442,35 +422,22 @@ export default function ChargerDetails({
 
               {bookingEligibility ===
                 'confirmation_required' && (
-                <p className="text-muted text-sm mt-2">
-                  You must confirm that you
-                  meet the station's access
-                  requirements before making
-                  a demonstration reservation.
-                </p>
+                <p className="text-muted text-sm mt-2"><GreenChargeTranslatedText text={"You must confirm that you meet the station's access requirements before making a demonstration reservation."} fallback={"You must confirm that you meet the station's access requirements before making a demonstration reservation."} /></p>
               )}
 
               {bookingEligibility ===
                 'unavailable' && (
-                <p className="text-muted text-sm mt-2">
-                  Demonstration reservations
-                  are not available for this
-                  station.
-                </p>
+                <p className="text-muted text-sm mt-2"><GreenChargeTranslatedText text={"Demonstration reservations are not available for this station."} fallback={"Demonstration reservations are not available for this station."} /></p>
               )}
             </section>
 
             {/* CONNECTORS */}
 
             <section>
-              <h3 className="text-lg font-bold mb-3">
-                Available connector types
-              </h3>
+              <h3 className="text-lg font-bold mb-3"><GreenChargeTranslatedText text={"Available connector types"} fallback={"Available connector types"} /></h3>
 
               {charger.connectors.length === 0 ? (
-                <p className="text-muted">
-                  Connector information unavailable.
-                </p>
+                <p className="text-muted"><GreenChargeTranslatedText text={"Connector information unavailable."} fallback={"Connector information unavailable."} /></p>
               ) : (
                 <ul className="flex flex-col gap-3">
                   {charger.connectors.map(
@@ -509,9 +476,7 @@ export default function ChargerDetails({
                         </div>
 
                         {connector.quantity !== null && (
-                          <p className="text-sm text-muted mt-2">
-                            Reported quantity:
-                            {' '}
+                          <p className="text-sm text-muted mt-2"><GreenChargeTranslatedText text={"Reported quantity:"} fallback={"Reported quantity:"} />{' '}
                             {formatNumber(
                               connector.quantity,
                               language,
@@ -528,20 +493,14 @@ export default function ChargerDetails({
             {/* CHARGING PRICE */}
 
             <section className="rounded-lg border border-line p-4">
-              <h3 className="text-lg font-bold">
-                Charging price
-              </h3>
+              <h3 className="text-lg font-bold"><GreenChargeTranslatedText text={"Charging price"} fallback={"Charging price"} /></h3>
 
               <p className="mt-3 wrap-break-word">
                 {charger.usageCost ??
                   'Pricing information unavailable.'}
               </p>
 
-              <p className="text-muted text-sm mt-2">
-                Prices may have changed.
-                Verify current tariffs with
-                the charging operator.
-              </p>
+              <p className="text-muted text-sm mt-2"><GreenChargeTranslatedText text={"Prices may have changed. Verify current tariffs with the charging operator."} fallback={"Prices may have changed. Verify current tariffs with the charging operator."} /></p>
             </section>
 
             {/* IMPORTANT INFORMATION */}
@@ -554,17 +513,9 @@ export default function ChargerDetails({
               />
 
               <div>
-                <p className="font-semibold">
-                  Station availability
-                </p>
+                <p className="font-semibold"><GreenChargeTranslatedText text={"Station availability"} fallback={"Station availability"} /></p>
 
-                <p className="text-sm mt-2">
-                  Catalogue information does not
-                  indicate real-time occupancy.
-                  GreenChargeUK reservations are
-                  simulated and do not reserve
-                  physical charging points.
-                </p>
+                <p className="text-sm mt-2"><GreenChargeTranslatedText text={"Catalogue information does not indicate real-time occupancy. GreenChargeUK reservations are simulated and do not reserve physical charging points."} fallback={"Catalogue information does not indicate real-time occupancy. GreenChargeUK reservations are simulated and do not reserve physical charging points."} /></p>
               </div>
             </div>
 
@@ -581,10 +532,7 @@ export default function ChargerDetails({
                     <Navigation
                       size={19}
                       aria-hidden="true"
-                    />
-
-                    Plan route
-                  </button>
+                    /><GreenChargeTranslatedText text={"Plan route"} fallback={"Plan route"} /></button>
                 )}
 
                 {onReserve && (
@@ -602,10 +550,7 @@ export default function ChargerDetails({
                     <CalendarDays
                       size={19}
                       aria-hidden="true"
-                    />
-
-                    Reserve charging
-                  </button>
+                    /><GreenChargeTranslatedText text={"Reserve charging"} fallback={"Reserve charging"} /></button>
                 )}
               </div>
             )}
@@ -613,29 +558,21 @@ export default function ChargerDetails({
             {/* DATA SOURCE */}
 
             <footer className="border-t border-line pt-4 text-sm text-muted flex flex-col gap-2">
-              <p>
-                Data source: Open Charge Map
-              </p>
+              <p><GreenChargeTranslatedText text={"Data source: Open Charge Map"} fallback={"Data source: Open Charge Map"} /></p>
 
               {charger.attribution.providerName && (
-                <p className="wrap-break-word">
-                  Data provider:
-                  {' '}
+                <p className="wrap-break-word"><GreenChargeTranslatedText text={"Data provider:"} fallback={"Data provider:"} />{' '}
                   {charger.attribution.providerName}
                 </p>
               )}
 
               {charger.attribution.license && (
-                <p className="wrap-break-word">
-                  Licence:
-                  {' '}
+                <p className="wrap-break-word"><GreenChargeTranslatedText text={"Licence:"} fallback={"Licence:"} />{' '}
                   {charger.attribution.license}
                 </p>
               )}
 
-              <p>
-                Last synchronised:
-                {' '}
+              <p><GreenChargeTranslatedText text={"Last synchronised:"} fallback={"Last synchronised:"} />{' '}
 
                 <time
                   dateTime={charger.lastSyncedAt}
@@ -653,10 +590,7 @@ export default function ChargerDetails({
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 text-brand underline"
-                >
-                  Data provider website
-
-                  <ExternalLink
+                ><GreenChargeTranslatedText text={"Data provider website"} fallback={"Data provider website"} /><ExternalLink
                     size={15}
                     aria-hidden="true"
                   />
@@ -669,10 +603,7 @@ export default function ChargerDetails({
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 text-brand underline"
-                >
-                  View original station data
-
-                  <ExternalLink
+                ><GreenChargeTranslatedText text={"View original station data"} fallback={"View original station data"} /><ExternalLink
                     size={15}
                     aria-hidden="true"
                   />

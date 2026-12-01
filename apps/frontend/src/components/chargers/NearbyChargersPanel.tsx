@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import {
   useRef,
@@ -425,15 +426,9 @@ export default function NearbyChargersPanel({
           />
 
           <div className="min-w-0">
-            <h2 className="text-lg font-semibold">
-              Find chargers near you
-            </h2>
+            <h2 className="text-lg font-semibold"><GreenChargeTranslatedText text={"Find chargers near you"} fallback={"Find chargers near you"} /></h2>
 
-            <p className="text-sm text-muted">
-              Choose a location and compare charging
-              stations by estimated driving time,
-              distance or power.
-            </p>
+            <p className="text-sm text-muted"><GreenChargeTranslatedText text={"Choose a location and compare charging stations by estimated driving time, distance or power."} fallback={"Choose a location and compare charging stations by estimated driving time, distance or power."} /></p>
           </div>
         </header>
 
@@ -458,9 +453,7 @@ export default function NearbyChargersPanel({
 
         <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
           <label className="flex min-w-0 flex-col gap-2">
-            <span className="font-medium">
-              Search radius
-            </span>
+            <span className="font-medium"><GreenChargeTranslatedText text={"Search radius"} fallback={"Search radius"} /></span>
 
             <select
               className="app-select w-full min-w-0"
@@ -487,9 +480,7 @@ export default function NearbyChargersPanel({
           </label>
 
           <label className="flex min-w-0 flex-col gap-2">
-            <span className="font-medium">
-              Sort recommendations
-            </span>
+            <span className="font-medium"><GreenChargeTranslatedText text={"Sort recommendations"} fallback={"Sort recommendations"} /></span>
 
             <select
               className="app-select w-full min-w-0"
@@ -512,9 +503,7 @@ export default function NearbyChargersPanel({
           </label>
 
           <label className="flex min-w-0 flex-col gap-2">
-            <span className="font-medium">
-              Maximum recommendations
-            </span>
+            <span className="font-medium"><GreenChargeTranslatedText text={"Maximum recommendations"} fallback={"Maximum recommendations"} /></span>
 
             <select
               className="app-select w-full min-w-0"
@@ -529,8 +518,7 @@ export default function NearbyChargersPanel({
               {[5, 10, 20, 30, 40, 50].map(
                 (limit) => (
                   <option key={limit} value={limit}>
-                    {limit} stations
-                  </option>
+                    {limit}<GreenChargeTranslatedText text={"stations"} fallback={" stations"} /></option>
                 ),
               )}
             </select>
@@ -553,9 +541,7 @@ export default function NearbyChargersPanel({
                 }}
               />
 
-              <span className="font-medium">
-                Preferred operators only
-              </span>
+              <span className="font-medium"><GreenChargeTranslatedText text={"Preferred operators only"} fallback={"Preferred operators only"} /></span>
             </label>
 
             <p className="text-sm text-muted">
@@ -579,11 +565,7 @@ export default function NearbyChargersPanel({
               aria-hidden="true"
             />
 
-            <p className="text-sm">
-              No preferred operators match the current
-              filters. Adjust your filters or disable
-              preferred operators only.
-            </p>
+            <p className="text-sm"><GreenChargeTranslatedText text={"No preferred operators match the current filters. Adjust your filters or disable preferred operators only."} fallback={"No preferred operators match the current filters. Adjust your filters or disable preferred operators only."} /></p>
           </div>
         )}
 
@@ -605,10 +587,7 @@ export default function NearbyChargersPanel({
         </button>
 
         {!location && !isBusy && (
-          <p className="text-sm text-muted">
-            Select a starting location to enable
-            charger recommendations.
-          </p>
+          <p className="text-sm text-muted"><GreenChargeTranslatedText text={"Select a starting location to enable charger recommendations."} fallback={"Select a starting location to enable charger recommendations."} /></p>
         )}
 
         {/* SEARCH STATUS */}
@@ -626,11 +605,7 @@ export default function NearbyChargersPanel({
                 aria-hidden="true"
               />
 
-              <p className="text-sm">
-                Search settings have changed.
-                Run another search to update
-                the recommendations.
-              </p>
+              <p className="text-sm"><GreenChargeTranslatedText text={"Search settings have changed. Run another search to update the recommendations."} fallback={"Search settings have changed. Run another search to update the recommendations."} /></p>
             </div>
           )}
 
@@ -643,13 +618,7 @@ export default function NearbyChargersPanel({
             aria-hidden="true"
           />
 
-          <p>
-            Location coordinates are sent to OSRM
-            to calculate driving routes. Live traffic
-            and real-time charger availability are not
-            included. Charger coverage is currently
-            limited to the UK.
-          </p>
+          <p><GreenChargeTranslatedText text={"Location coordinates are sent to OSRM to calculate driving routes. Live traffic and real-time charger availability are not included. Charger coverage is currently limited to the UK."} fallback={"Location coordinates are sent to OSRM to calculate driving routes. Live traffic and real-time charger availability are not included. Charger coverage is currently limited to the UK."} /></p>
         </div>
       </div>
 
@@ -669,9 +638,7 @@ export default function NearbyChargersPanel({
               aria-hidden="true"
             />
 
-            <span className="text-sm font-medium text-muted">
-              Selected journey
-            </span>
+            <span className="text-sm font-medium text-muted"><GreenChargeTranslatedText text={"Selected journey"} fallback={"Selected journey"} /></span>
           </div>
 
           <ChargerRoutePanel

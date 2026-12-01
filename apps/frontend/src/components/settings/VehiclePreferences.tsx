@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import { useId, useState } from 'react';
 import {
@@ -269,21 +270,14 @@ export function VehiclePreferences() {
           <h2
             id={`${id}-heading`}
             className="text-lg font-semibold"
-          >
-            Electric vehicle preferences
-          </h2>
+          ><GreenChargeTranslatedText text={"Electric vehicle preferences"} fallback={"Electric vehicle preferences"} /></h2>
 
-          <p className="mt-2 text-sm leading-relaxed text-muted">
-            Save your vehicle configuration for journey
-            planning and charging emissions calculations.
-          </p>
+          <p className="mt-2 text-sm leading-relaxed text-muted"><GreenChargeTranslatedText text={"Save your vehicle configuration for journey planning and charging emissions calculations."} fallback={"Save your vehicle configuration for journey planning and charging emissions calculations."} /></p>
         </div>
       </div>
 
       <div className="rounded-xl border border-line bg-surface-secondary p-4">
-        <p className="text-sm font-semibold">
-          Configuration status
-        </p>
+        <p className="text-sm font-semibold"><GreenChargeTranslatedText text={"Configuration status"} fallback={"Configuration status"} /></p>
         <p className="mt-2 text-sm text-muted">
           {dirty
             ? 'Unsaved changes'
@@ -305,9 +299,7 @@ export function VehiclePreferences() {
           <label
             htmlFor={`${id}-vehicle-name`}
             className="text-sm font-semibold"
-          >
-            Vehicle name (optional)
-          </label>
+          ><GreenChargeTranslatedText text={"Vehicle name (optional)"} fallback={"Vehicle name (optional)"} /></label>
           <input
             id={`${id}-vehicle-name`}
             type="text"
@@ -355,8 +347,7 @@ export function VehiclePreferences() {
                   className="text-xs leading-relaxed text-muted"
                 >
                   {field.description}
-                  {' '}
-                  Range: {limits.min}–{limits.max}.
+                  {' '}<GreenChargeTranslatedText text={"Range:"} fallback={"Range: "} />{limits.min}–{limits.max}.
                 </p>
 
                 <input
@@ -386,9 +377,7 @@ export function VehiclePreferences() {
                 size={22}
                 aria-hidden="true"
               />
-              <h3 className="font-semibold">
-                Estimated full-battery range
-              </h3>
+              <h3 className="font-semibold"><GreenChargeTranslatedText text={"Estimated full-battery range"} fallback={"Estimated full-battery range"} /></h3>
             </div>
 
             <p className="text-3xl font-bold text-brand tabular-nums">
@@ -399,12 +388,7 @@ export function VehiclePreferences() {
               {rangeUnit}
             </p>
 
-            <p className="text-xs leading-relaxed text-muted">
-              Theoretical range calculated from battery
-              capacity and average energy consumption.
-              Actual range depends on driving conditions,
-              speed, temperature and vehicle efficiency.
-            </p>
+            <p className="text-xs leading-relaxed text-muted"><GreenChargeTranslatedText text={"Theoretical range calculated from battery capacity and average energy consumption. Actual range depends on driving conditions, speed, temperature and vehicle efficiency."} fallback={"Theoretical range calculated from battery capacity and average energy consumption. Actual range depends on driving conditions, speed, temperature and vehicle efficiency."} /></p>
           </div>
         )}
 
@@ -420,9 +404,7 @@ export function VehiclePreferences() {
             />
 
             <div className="flex min-w-0 flex-col gap-2">
-              <p className="font-semibold">
-                Check your vehicle configuration
-              </p>
+              <p className="font-semibold"><GreenChargeTranslatedText text={"Check your vehicle configuration"} fallback={"Check your vehicle configuration"} /></p>
 
               {issues.map((issue) => (
                 <p key={issue} className="text-sm">
@@ -459,18 +441,14 @@ export function VehiclePreferences() {
             className="app-button-primary min-h-11"
             disabled={!valid || (!dirty && hasSaved)}
           >
-            <Save size={18} aria-hidden="true" />
-            Save vehicle preferences
-          </button>
+            <Save size={18} aria-hidden="true" /><GreenChargeTranslatedText text={"Save vehicle preferences"} fallback={"Save vehicle preferences"} /></button>
 
           {dirty && (
             <button
               type="button"
               className="app-button min-h-11"
               onClick={discardChanges}
-            >
-              Discard changes
-            </button>
+            ><GreenChargeTranslatedText text={"Discard changes"} fallback={"Discard changes"} /></button>
           )}
 
           <button
@@ -478,9 +456,7 @@ export function VehiclePreferences() {
             className="app-button min-h-11"
             onClick={() => setConfirmReset(true)}
           >
-            <RotateCcw size={18} aria-hidden="true" />
-            Restore default vehicle
-          </button>
+            <RotateCcw size={18} aria-hidden="true" /><GreenChargeTranslatedText text={"Restore default vehicle"} fallback={"Restore default vehicle"} /></button>
         </div>
       </form>
 
@@ -493,30 +469,20 @@ export function VehiclePreferences() {
           />
 
           <div className="flex min-w-0 flex-col gap-3">
-            <p className="font-semibold">
-              Restore default vehicle configuration?
-            </p>
-            <p className="text-sm leading-relaxed">
-              Your saved vehicle preferences and unsaved
-              changes will be replaced with demonstration
-              default values.
-            </p>
+            <p className="font-semibold"><GreenChargeTranslatedText text={"Restore default vehicle configuration?"} fallback={"Restore default vehicle configuration?"} /></p>
+            <p className="text-sm leading-relaxed"><GreenChargeTranslatedText text={"Your saved vehicle preferences and unsaved changes will be replaced with demonstration default values."} fallback={"Your saved vehicle preferences and unsaved changes will be replaced with demonstration default values."} /></p>
 
             <div className="flex flex-wrap gap-3">
               <button
                 type="button"
                 className="app-button-primary"
                 onClick={handleReset}
-              >
-                Confirm reset
-              </button>
+              ><GreenChargeTranslatedText text={"Confirm reset"} fallback={"Confirm reset"} /></button>
               <button
                 type="button"
                 className="app-button"
                 onClick={() => setConfirmReset(false)}
-              >
-                Cancel
-              </button>
+              ><GreenChargeTranslatedText text={"Cancel"} fallback={"Cancel"} /></button>
             </div>
           </div>
         </div>
@@ -528,11 +494,7 @@ export function VehiclePreferences() {
           className="shrink-0"
           aria-hidden="true"
         />
-        <p className="text-sm leading-relaxed">
-          Vehicle preferences are stored only in this
-          browser. Changing them does not modify existing
-          saved journeys or reservations.
-        </p>
+        <p className="text-sm leading-relaxed"><GreenChargeTranslatedText text={"Vehicle preferences are stored only in this browser. Changing them does not modify existing saved journeys or reservations."} fallback={"Vehicle preferences are stored only in this browser. Changing them does not modify existing saved journeys or reservations."} /></p>
       </div>
     </section>
   );

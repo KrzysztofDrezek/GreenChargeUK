@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 import {
   useEffect,
   useMemo,
@@ -408,16 +409,12 @@ function MapControls({
       {hasRoute && (
         <button type="button" className="app-button bg-surface min-h-11"
           onClick={() => fitBounds(focusBounds, focusZoom)}>
-          <Maximize size={18} aria-hidden="true" />
-          Fit route
-        </button>
+          <Maximize size={18} aria-hidden="true" /><GreenChargeTranslatedText text={"Fit route"} fallback={"Fit route"} /></button>
       )}
       {!hasRoute && hasRecommendations && (
         <button type="button" className="app-button bg-surface min-h-11"
           onClick={() => fitBounds(focusBounds, focusZoom)}>
-          <Maximize size={18} aria-hidden="true" />
-          Fit recommendations
-        </button>
+          <Maximize size={18} aria-hidden="true" /><GreenChargeTranslatedText text={"Fit recommendations"} fallback={"Fit recommendations"} /></button>
       )}
       <button type="button" className="app-icon-button bg-surface min-h-11 min-w-11"
         aria-label="Fit all map results" title="Fit all results"
@@ -671,9 +668,7 @@ export default function ChargerMap({
             aria-hidden="true"
           />
 
-          <h2 className="text-lg font-bold">
-            Charging Station Map
-          </h2>
+          <h2 className="text-lg font-bold"><GreenChargeTranslatedText text={"Charging Station Map"} fallback={"Charging Station Map"} /></h2>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
@@ -698,10 +693,7 @@ export default function ChargerMap({
               <Expand
                 size={18}
                 aria-hidden="true"
-              />
-
-              Expand map
-            </button>
+              /><GreenChargeTranslatedText text={"Expand map"} fallback={"Expand map"} /></button>
           )}
         </div>
       </header>
@@ -885,7 +877,7 @@ export default function ChargerMap({
                             language,
                           )}
 
-                          {' straight-line distance'}
+                          {<GreenChargeTranslatedText text={"straight-line distance"} fallback={" straight-line distance"} />}
                         </span>
                       )}
 
@@ -896,9 +888,7 @@ export default function ChargerMap({
                         onClick={() =>
                           onSelectCharger(charger)
                         }
-                      >
-                        View details
-                      </button>
+                      ><GreenChargeTranslatedText text={"View details"} fallback={"View details"} /></button>
                     )}
                   </div>
                 </Popup>
@@ -922,9 +912,7 @@ export default function ChargerMap({
                 fillOpacity: 1,
               }}
             >
-              <Popup>
-                Your location
-              </Popup>
+              <Popup><GreenChargeTranslatedText text={"Your location"} fallback={"Your location"} /></Popup>
             </CircleMarker>
           )}
 
@@ -958,22 +946,11 @@ export default function ChargerMap({
       {/* MAP INFORMATION */}
 
       <footer className="p-4 text-sm text-muted">
-        <p>
-          Use your mouse wheel, touch gestures
-          or map controls to zoom.
-        </p>
+        <p><GreenChargeTranslatedText text={"Use your mouse wheel, touch gestures or map controls to zoom."} fallback={"Use your mouse wheel, touch gestures or map controls to zoom."} /></p>
 
-        <p className="mt-2">
-          Select a charging station to view
-          its details. Use the list view for
-          keyboard-accessible station browsing.
-        </p>
+        <p className="mt-2"><GreenChargeTranslatedText text={"Select a charging station to view its details. Use the list view for keyboard-accessible station browsing."} fallback={"Select a charging station to view its details. Use the list view for keyboard-accessible station browsing."} /></p>
 
-        <p className="mt-2">
-          Marker colours represent access
-          categories, not live charger
-          availability.
-        </p>
+        <p className="mt-2"><GreenChargeTranslatedText text={"Marker colours represent access categories, not live charger availability."} fallback={"Marker colours represent access categories, not live charger availability."} /></p>
       </footer>
     </section>
   );

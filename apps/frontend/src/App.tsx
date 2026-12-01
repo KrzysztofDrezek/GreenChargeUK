@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from './i18n/TranslatedText';
 
 import { lazy, Suspense } from 'react';
 import type { ReactNode } from 'react';
@@ -75,9 +76,7 @@ function PageLoading() {
         aria-hidden="true"
       />
 
-      <p className="text-muted font-medium">
-        Loading page...
-      </p>
+      <p className="text-muted font-medium"><GreenChargeTranslatedText text={"Loading page..."} fallback={"Loading page..."} /></p>
     </div>
   );
 }

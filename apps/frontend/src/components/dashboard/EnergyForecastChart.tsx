@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import {
   BarChart3,
@@ -130,15 +131,10 @@ export function EnergyForecastChart({
               aria-hidden="true"
             />
 
-            <h2 className="text-lg font-bold">
-              Three-day Energy Forecast
-            </h2>
+            <h2 className="text-lg font-bold"><GreenChargeTranslatedText text={"Three-day Energy Forecast"} fallback={"Three-day Energy Forecast"} /></h2>
           </div>
 
-          <p className="text-muted text-sm mt-2">
-            Average daily electricity generation
-            mix across the United Kingdom.
-          </p>
+          <p className="text-muted text-sm mt-2"><GreenChargeTranslatedText text={"Average daily electricity generation mix across the United Kingdom."} fallback={"Average daily electricity generation mix across the United Kingdom."} /></p>
         </div>
 
         {/* VIEW CONTROLS */}
@@ -167,10 +163,7 @@ export function EnergyForecastChart({
                 <BarChart3
                   size={18}
                   aria-hidden="true"
-                />
-
-                Chart
-              </button>
+                /><GreenChargeTranslatedText text={"Chart"} fallback={"Chart"} /></button>
 
               <button
                 type="button"
@@ -189,10 +182,7 @@ export function EnergyForecastChart({
                 <Table2
                   size={18}
                   aria-hidden="true"
-                />
-
-                Table
-              </button>
+                /><GreenChargeTranslatedText text={"Table"} fallback={"Table"} /></button>
             </div>
           )}
       </header>
@@ -208,9 +198,7 @@ export function EnergyForecastChart({
             className="energy-chart-empty"
             role="status"
           >
-            <p className="text-muted">
-              Loading energy forecast...
-            </p>
+            <p className="text-muted"><GreenChargeTranslatedText text={"Loading energy forecast..."} fallback={"Loading energy forecast..."} /></p>
           </div>
         )}
 
@@ -218,18 +206,14 @@ export function EnergyForecastChart({
 
         {!mix.isLoading && !hasAvailableData && (
           <div className="energy-chart-empty">
-            <p className="text-muted">
-              Energy forecast unavailable.
-            </p>
+            <p className="text-muted"><GreenChargeTranslatedText text={"Energy forecast unavailable."} fallback={"Energy forecast unavailable."} /></p>
 
             <button
               type="button"
               className="app-button mt-4"
               onClick={mix.refresh}
               disabled={mix.isRefreshing}
-            >
-              Try again
-            </button>
+            ><GreenChargeTranslatedText text={"Try again"} fallback={"Try again"} /></button>
           </div>
         )}
 
@@ -362,9 +346,7 @@ export function EnergyForecastChart({
                           )}
                         </div>
                       ) : (
-                        <span className="text-muted text-sm">
-                          N/A
-                        </span>
+                        <span className="text-muted text-sm"><GreenChargeTranslatedText text={"N/A"} fallback={"N/A"} /></span>
                       )}
                     </div>
                   ))}
@@ -406,7 +388,7 @@ export function EnergyForecastChart({
                         0,
                       )}
 
-                      {' coverage'}
+                      {<GreenChargeTranslatedText text={"coverage"} fallback={" coverage"} />}
                     </span>
 
                     {day.status !== 'complete' && (
@@ -434,10 +416,7 @@ export function EnergyForecastChart({
                     backgroundColor:
                       'var(--energy-wind)',
                   }}
-                />
-
-                Clean energy
-              </div>
+                /><GreenChargeTranslatedText text={"Clean energy"} fallback={"Clean energy"} /></div>
 
               <div className="flex items-center gap-2 text-base font-medium">
                 <span
@@ -449,10 +428,7 @@ export function EnergyForecastChart({
                     backgroundColor:
                       'var(--energy-gas)',
                   }}
-                />
-
-                Other energy
-              </div>
+                /><GreenChargeTranslatedText text={"Other energy"} fallback={"Other energy"} /></div>
             </div>
           </div>
         )}
@@ -468,22 +444,19 @@ export function EnergyForecastChart({
             }
           >
             <table className="energy-data-table w-full text-base">
-              <caption className="sr-only">
-                Three-day electricity generation
-                forecast
-              </caption>
+              <caption className="sr-only"><GreenChargeTranslatedText text={"Three-day electricity generation forecast"} fallback={"Three-day electricity generation forecast"} /></caption>
 
               <thead>
                 <tr>
-                  <th scope="col">Date</th>
+                  <th scope="col"><GreenChargeTranslatedText text={"Date"} fallback={"Date"} /></th>
 
-                  <th scope="col">Clean energy</th>
+                  <th scope="col"><GreenChargeTranslatedText text={"Clean energy"} fallback={"Clean energy"} /></th>
 
-                  <th scope="col">Other energy</th>
+                  <th scope="col"><GreenChargeTranslatedText text={"Other energy"} fallback={"Other energy"} /></th>
 
-                  <th scope="col">Coverage</th>
+                  <th scope="col"><GreenChargeTranslatedText text={"Coverage"} fallback={"Coverage"} /></th>
 
-                  <th scope="col">Data status</th>
+                  <th scope="col"><GreenChargeTranslatedText text={"Data status"} fallback={"Data status"} /></th>
                 </tr>
               </thead>
 
@@ -541,9 +514,7 @@ export function EnergyForecastChart({
           />
 
           <div className="min-w-0">
-            <p className="font-semibold">
-              Forecast availability
-            </p>
+            <p className="font-semibold"><GreenChargeTranslatedText text={"Forecast availability"} fallback={"Forecast availability"} /></p>
 
             {incompleteDays.map((day) => (
               <p
@@ -563,18 +534,13 @@ export function EnergyForecastChart({
                         0,
                       )}
 
-                      {' of forecast intervals available.'}
+                      {<GreenChargeTranslatedText text={"of forecast intervals available."} fallback={" of forecast intervals available."} />}
                     </>
                   )}
               </p>
             ))}
 
-            <p className="text-sm mt-2">
-              Forecasts may become more complete
-              as the provider publishes updates.
-              Energy shares are calculated using
-              available intervals.
-            </p>
+            <p className="text-sm mt-2"><GreenChargeTranslatedText text={"Forecasts may become more complete as the provider publishes updates. Energy shares are calculated using available intervals."} fallback={"Forecasts may become more complete as the provider publishes updates. Energy shares are calculated using available intervals."} /></p>
           </div>
         </div>
       )}
@@ -582,18 +548,12 @@ export function EnergyForecastChart({
       {/* ACTUAL REFRESH ERROR */}
 
       {mix.isError && mix.data && (
-        <p className="status-message status-warning mt-4">
-          Refresh failed. Previously loaded
-          forecast data is displayed.
-        </p>
+        <p className="status-message status-warning mt-4"><GreenChargeTranslatedText text={"Refresh failed. Previously loaded forecast data is displayed."} fallback={"Refresh failed. Previously loaded forecast data is displayed."} /></p>
       )}
 
       {/* ENERGY CLASSIFICATION */}
 
-      <p className="text-muted text-sm mt-4">
-        Clean energy includes wind, solar,
-        hydro, biomass and nuclear generation.
-      </p>
+      <p className="text-muted text-sm mt-4"><GreenChargeTranslatedText text={"Clean energy includes wind, solar, hydro, biomass and nuclear generation."} fallback={"Clean energy includes wind, solar, hydro, biomass and nuclear generation."} /></p>
     </article>
   );
 }

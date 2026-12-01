@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import { NavLink } from 'react-router-dom';
 
@@ -129,9 +130,7 @@ export function MobileNavigation({
               />
             </span>
 
-            <span className="mobile-nav-label">
-              More
-            </span>
+            <span className="mobile-nav-label"><GreenChargeTranslatedText text={"More"} fallback={"More"} /></span>
           </button>
         </li>
       </ul>

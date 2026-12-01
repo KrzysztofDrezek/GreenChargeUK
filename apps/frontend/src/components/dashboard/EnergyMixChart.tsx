@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import { useState } from 'react';
 
@@ -176,14 +177,10 @@ export function EnergyMixChart({
               aria-hidden="true"
             />
 
-            <h2 className="text-lg font-bold">
-              Energy Mix
-            </h2>
+            <h2 className="text-lg font-bold"><GreenChargeTranslatedText text={"Energy Mix"} fallback={"Energy Mix"} /></h2>
           </div>
 
-          <p className="text-muted text-sm mt-2">
-            Electricity generation by energy source.
-          </p>
+          <p className="text-muted text-sm mt-2"><GreenChargeTranslatedText text={"Electricity generation by energy source."} fallback={"Electricity generation by energy source."} /></p>
         </div>
 
         {days.length > 0 && (
@@ -191,9 +188,7 @@ export function EnergyMixChart({
             <label
               htmlFor="energy-mix-date"
               className="sr-only"
-            >
-              Select energy mix date
-            </label>
+            ><GreenChargeTranslatedText text={"Select energy mix date"} fallback={"Select energy mix date"} /></label>
 
             <select
               id="energy-mix-date"
@@ -226,9 +221,7 @@ export function EnergyMixChart({
           className="energy-chart-empty"
           role="status"
         >
-          <p className="text-muted">
-            Loading energy mix...
-          </p>
+          <p className="text-muted"><GreenChargeTranslatedText text={"Loading energy mix..."} fallback={"Loading energy mix..."} /></p>
         </div>
       )}
 
@@ -236,19 +229,14 @@ export function EnergyMixChart({
 
       {!mix.isLoading && !hasAvailableData && (
         <div className="energy-chart-empty">
-          <p className="text-muted">
-            Energy mix unavailable for
-            the selected date.
-          </p>
+          <p className="text-muted"><GreenChargeTranslatedText text={"Energy mix unavailable for the selected date."} fallback={"Energy mix unavailable for the selected date."} /></p>
 
           <button
             type="button"
             className="app-button mt-4"
             onClick={mix.refresh}
             disabled={mix.isRefreshing}
-          >
-            Try again
-          </button>
+          ><GreenChargeTranslatedText text={"Try again"} fallback={"Try again"} /></button>
         </div>
       )}
 
@@ -306,9 +294,7 @@ export function EnergyMixChart({
                 )}
               </strong>
 
-              <span className="text-muted text-base font-medium mt-2">
-                Clean energy
-              </span>
+              <span className="text-muted text-base font-medium mt-2"><GreenChargeTranslatedText text={"Clean energy"} fallback={"Clean energy"} /></span>
             </div>
           </div>
         </div>
@@ -318,9 +304,7 @@ export function EnergyMixChart({
 
       {hasAvailableData && (
         <div className="energy-mix-summary flex flex-wrap items-center justify-between gap-2 mt-4">
-          <span className="text-base font-medium">
-            Total clean energy
-          </span>
+          <span className="text-base font-medium"><GreenChargeTranslatedText text={"Total clean energy"} fallback={"Total clean energy"} /></span>
 
           <strong className="text-brand text-xl tabular-nums">
             {formatPercentage(
@@ -336,9 +320,7 @@ export function EnergyMixChart({
       {hasAvailableData && (
         <div className="energy-table-container mt-4">
           <table className="energy-data-table energy-mix-table w-full text-base">
-            <caption className="sr-only">
-              Electricity generation by source
-              for {formatDate(
+            <caption className="sr-only"><GreenChargeTranslatedText text={"Electricity generation by source for"} fallback={"Electricity generation by source for "} />{formatDate(
                 selectedDay?.from,
                 language,
               )}
@@ -346,17 +328,11 @@ export function EnergyMixChart({
 
             <thead>
               <tr>
-                <th scope="col">
-                  Energy source
-                </th>
+                <th scope="col"><GreenChargeTranslatedText text={"Energy source"} fallback={"Energy source"} /></th>
 
-                <th scope="col">
-                  Share
-                </th>
+                <th scope="col"><GreenChargeTranslatedText text={"Share"} fallback={"Share"} /></th>
 
-                <th scope="col">
-                  Clean
-                </th>
+                <th scope="col"><GreenChargeTranslatedText text={"Clean"} fallback={"Clean"} /></th>
               </tr>
             </thead>
 
@@ -397,13 +373,9 @@ export function EnergyMixChart({
 
                   <td>
                     {source.isClean ? (
-                      <span className="text-brand font-medium">
-                        Yes
-                      </span>
+                      <span className="text-brand font-medium"><GreenChargeTranslatedText text={"Yes"} fallback={"Yes"} /></span>
                     ) : (
-                      <span className="text-muted">
-                        No
-                      </span>
+                      <span className="text-muted"><GreenChargeTranslatedText text={"No"} fallback={"No"} /></span>
                     )}
                   </td>
                 </tr>
@@ -418,9 +390,7 @@ export function EnergyMixChart({
       {selectedDay && (
         <div className="energy-mix-coverage mt-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-muted text-sm">
-              Data coverage
-            </span>
+            <span className="text-muted text-sm"><GreenChargeTranslatedText text={"Data coverage"} fallback={"Data coverage"} /></span>
 
             <strong className="tabular-nums">
               {formatPercentage(
@@ -453,29 +423,20 @@ export function EnergyMixChart({
           />
 
           <div>
-            <p className="font-semibold">
-              Forecast availability
-            </p>
+            <p className="font-semibold"><GreenChargeTranslatedText text={"Forecast availability"} fallback={"Forecast availability"} /></p>
 
-            <p className="text-sm mt-1">
-              The forecast for
-              {' '}
+            <p className="text-sm mt-1"><GreenChargeTranslatedText text={"The forecast for"} fallback={"The forecast for"} />{' '}
               {formatDate(
                 selectedDay.from,
                 language,
               )}
-              {' '}
-              is currently
-              {' '}
+              {' '}<GreenChargeTranslatedText text={"is currently"} fallback={"is currently"} />{' '}
               {formatPercentage(
                 selectedDay.coveragePercentage,
                 language,
                 0,
               )}
-              {' '}
-              complete. Energy shares are
-              calculated using available intervals.
-            </p>
+              {' '}<GreenChargeTranslatedText text={"complete. Energy shares are calculated using available intervals."} fallback={"complete. Energy shares are calculated using available intervals."} /></p>
           </div>
         </div>
       )}
@@ -483,17 +444,12 @@ export function EnergyMixChart({
       {/* REFRESH ERROR */}
 
       {mix.isError && mix.data && (
-        <p className="status-message status-warning mt-4">
-          Refresh failed. Previously loaded
-          energy data is displayed.
-        </p>
+        <p className="status-message status-warning mt-4"><GreenChargeTranslatedText text={"Refresh failed. Previously loaded energy data is displayed."} fallback={"Refresh failed. Previously loaded energy data is displayed."} /></p>
       )}
 
       {/* SOURCE */}
 
-      <p className="text-muted text-sm mt-4">
-        Source: UK Carbon Intensity API.
-      </p>
+      <p className="text-muted text-sm mt-4"><GreenChargeTranslatedText text={"Source: UK Carbon Intensity API."} fallback={"Source: UK Carbon Intensity API."} /></p>
     </article>
   );
 }

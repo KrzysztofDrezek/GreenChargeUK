@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import {
   Clock,
@@ -55,17 +56,11 @@ export function ChargingDurationSelector({
               aria-hidden="true"
             />
 
-            <h2 className="text-lg font-bold">
-              Plan your charging session
-            </h2>
+            <h2 className="text-lg font-bold"><GreenChargeTranslatedText text={"Plan your charging session"} fallback={"Plan your charging session"} /></h2>
           </div>
 
           {!compact && (
-            <p className="text-muted text-sm mt-2">
-              Choose a charging duration to find
-              the cleanest continuous charging
-              window over the next two days.
-            </p>
+            <p className="text-muted text-sm mt-2"><GreenChargeTranslatedText text={"Choose a charging duration to find the cleanest continuous charging window over the next two days."} fallback={"Choose a charging duration to find the cleanest continuous charging window over the next two days."} /></p>
           )}
         </div>
 
@@ -90,9 +85,7 @@ export function ChargingDurationSelector({
         className="charging-duration-fieldset mt-4"
         disabled={disabled}
       >
-        <legend className="sr-only">
-          Select charging duration
-        </legend>
+        <legend className="sr-only"><GreenChargeTranslatedText text={"Select charging duration"} fallback={"Select charging duration"} /></legend>
 
         <div className="charging-duration-options">
           {CHARGING_DURATIONS.map((hours) => (
@@ -130,12 +123,9 @@ export function ChargingDurationSelector({
         aria-atomic="true"
       >
         {isLoading ? (
-          <p className="text-muted text-sm">
-            Calculating the best charging window...
-          </p>
+          <p className="text-muted text-sm"><GreenChargeTranslatedText text={"Calculating the best charging window..."} fallback={"Calculating the best charging window..."} /></p>
         ) : (
-          <p className="text-muted text-sm">
-            Selected duration: {duration}
+          <p className="text-muted text-sm"><GreenChargeTranslatedText text={"Selected duration:"} fallback={"Selected duration: "} />{duration}
             {' '}
             {duration === 1 ? 'hour' : 'hours'}.
           </p>
@@ -143,11 +133,7 @@ export function ChargingDurationSelector({
       </div>
 
       {!compact && (
-        <p className="text-muted text-sm mt-2">
-          Recommendations are based on continuous
-          30-minute electricity generation forecast
-          intervals.
-        </p>
+        <p className="text-muted text-sm mt-2"><GreenChargeTranslatedText text={"Recommendations are based on continuous 30-minute electricity generation forecast intervals."} fallback={"Recommendations are based on continuous 30-minute electricity generation forecast intervals."} /></p>
       )}
     </article>
   );

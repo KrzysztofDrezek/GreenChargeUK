@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import {
   useId,
@@ -550,15 +551,9 @@ const maximumDeparture =
             <h2
               id={headingId}
               className="text-lg font-semibold"
-            >
-              Journey locations
-            </h2>
+            ><GreenChargeTranslatedText text={"Journey locations"} fallback={"Journey locations"} /></h2>
 
-            <p className="mt-1 text-sm text-muted">
-              Choose your starting point,
-              destination and any intermediate
-              stops along the way.
-            </p>
+            <p className="mt-1 text-sm text-muted"><GreenChargeTranslatedText text={"Choose your starting point, destination and any intermediate stops along the way."} fallback={"Choose your starting point, destination and any intermediate stops along the way."} /></p>
           </div>
         </div>
 
@@ -567,9 +562,7 @@ const maximumDeparture =
           aria-live="polite"
         >
           {confirmedLocations}/{totalLocations}
-          {' '}
-          confirmed
-        </span>
+          {' '}<GreenChargeTranslatedText text={"confirmed"} fallback={"confirmed"} /></span>
       </div>
 
       {/* STARTING LOCATION */}
@@ -583,9 +576,7 @@ const maximumDeparture =
             />
           </span>
 
-          <h3 className="font-semibold">
-            Starting point
-          </h3>
+          <h3 className="font-semibold"><GreenChargeTranslatedText text={"Starting point"} fallback={"Starting point"} /></h3>
         </div>
 
         <LocationSearch
@@ -651,8 +642,7 @@ const maximumDeparture =
                         {index + 1}
                       </span>
 
-                      <h3 className="font-semibold">
-                        Stop {index + 1}
+                      <h3 className="font-semibold"><GreenChargeTranslatedText text={"Stop"} fallback={"Stop "} />{index + 1}
                       </h3>
                     </div>
 
@@ -777,10 +767,7 @@ const maximumDeparture =
                       <Clock
                         size={17}
                         aria-hidden="true"
-                      />
-
-                      Planned stop duration
-                    </label>
+                      /><GreenChargeTranslatedText text={"Planned stop duration"} fallback={"Planned stop duration"} /></label>
 
                     <div className="flex flex-wrap items-center gap-2">
                       <input
@@ -818,9 +805,7 @@ const maximumDeparture =
                         }
                       />
 
-                      <span className="text-sm text-muted">
-                        minutes
-                      </span>
+                      <span className="text-sm text-muted"><GreenChargeTranslatedText text={"minutes"} fallback={"minutes"} /></span>
                     </div>
 
                     <div className="flex flex-wrap gap-2">
@@ -861,11 +846,7 @@ const maximumDeparture =
                     <p
                       id={`${durationId}-help`}
                       className="text-xs text-muted"
-                    >
-                      Optional time spent at this
-                      location, excluding automatic
-                      charging stops.
-                    </p>
+                    ><GreenChargeTranslatedText text={"Optional time spent at this location, excluding automatic charging stops."} fallback={"Optional time spent at this location, excluding automatic charging stops."} /></p>
 
                     {durationError && (
                       <p
@@ -897,21 +878,14 @@ const maximumDeparture =
         <Plus
           size={19}
           aria-hidden="true"
-        />
-
-        Add intermediate stop
-
-        <span className="text-xs text-muted">
+        /><GreenChargeTranslatedText text={"Add intermediate stop"} fallback={"Add intermediate stop"} /><span className="text-xs text-muted">
           ({waypoints.length}/
           {JOURNEY_LIMITS.maximumWaypoints})
         </span>
       </button>
 
       {!canAddWaypoint && (
-        <p className="text-sm text-muted">
-          The maximum number of intermediate
-          stops has been reached.
-        </p>
+        <p className="text-sm text-muted"><GreenChargeTranslatedText text={"The maximum number of intermediate stops has been reached."} fallback={"The maximum number of intermediate stops has been reached."} /></p>
       )}
 
       {/* DESTINATION */}
@@ -925,9 +899,7 @@ const maximumDeparture =
             />
           </span>
 
-          <h3 className="font-semibold">
-            Destination
-          </h3>
+          <h3 className="font-semibold"><GreenChargeTranslatedText text={"Destination"} fallback={"Destination"} /></h3>
         </div>
 
         <LocationSearch
@@ -977,18 +949,10 @@ const maximumDeparture =
         <ArrowDownUp
           size={18}
           aria-hidden="true"
-        />
-
-        Swap starting point and destination
-      </button>
+        /><GreenChargeTranslatedText text={"Swap starting point and destination"} fallback={"Swap starting point and destination"} /></button>
 
       {waypoints.length > 0 && (
-        <p className="text-xs text-muted">
-          Swapping the starting point and
-          destination does not change the order
-          of intermediate stops. Use the arrow
-          buttons to reorder them if necessary.
-        </p>
+        <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Swapping the starting point and destination does not change the order of intermediate stops. Use the arrow buttons to reorder them if necessary."} fallback={"Swapping the starting point and destination does not change the order of intermediate stops. Use the arrow buttons to reorder them if necessary."} /></p>
       )}
 
       {locationsError && (
@@ -1019,9 +983,7 @@ const maximumDeparture =
               aria-hidden="true"
             />
 
-            <h3 className="font-semibold">
-              Departure date and time
-            </h3>
+            <h3 className="font-semibold"><GreenChargeTranslatedText text={"Departure date and time"} fallback={"Departure date and time"} /></h3>
           </div>
 
           <button
@@ -1033,10 +995,7 @@ const maximumDeparture =
             <RotateCcw
               size={16}
               aria-hidden="true"
-            />
-
-            Reset
-          </button>
+            /><GreenChargeTranslatedText text={"Reset"} fallback={"Reset"} /></button>
         </div>
 
         <div
@@ -1050,9 +1009,7 @@ const maximumDeparture =
             <label
               htmlFor={departureId}
               className="block text-sm font-medium"
-            >
-              Planned departure
-            </label>
+            ><GreenChargeTranslatedText text={"Planned departure"} fallback={"Planned departure"} /></label>
 
             <input
               id={departureId}
@@ -1087,15 +1044,11 @@ const maximumDeparture =
             <p
               id={departureHelpId}
               className="text-xs text-muted"
-            >
-              UK local time (GMT/BST).
-            </p>
+            ><GreenChargeTranslatedText text={"UK local time (GMT/BST)."} fallback={"UK local time (GMT/BST)."} /></p>
           </div>
 
           <div className="rounded-lg bg-surface-secondary p-3">
-            <p className="text-xs text-muted">
-              Selected departure
-            </p>
+            <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Selected departure"} fallback={"Selected departure"} /></p>
 
             <p className="mt-1 font-semibold wrap-break-word">
               {formatDeparture(
@@ -1124,9 +1077,7 @@ const maximumDeparture =
         {/* QUICK DEPARTURE OPTIONS */}
 
         <div className="space-y-2">
-          <p className="text-sm font-medium">
-            Quick departure options
-          </p>
+          <p className="text-sm font-medium"><GreenChargeTranslatedText text={"Quick departure options"} fallback={"Quick departure options"} /></p>
 
           <div className="flex flex-wrap gap-2">
             {[
@@ -1203,19 +1154,11 @@ const maximumDeparture =
             aria-hidden="true"
           />
 
-          <p className="text-sm">
-            Journeys can be planned up to
-            {' '}
+          <p className="text-sm"><GreenChargeTranslatedText text={"Journeys can be planned up to"} fallback={"Journeys can be planned up to"} />{' '}
             {
               JOURNEY_LIMITS.maximumDepartureDaysAhead
             }
-            {' '}
-            days in advance. Clean energy
-            forecasts are only available
-            for a limited period, so future
-            journeys may not include complete
-            energy information.
-          </p>
+            {' '}<GreenChargeTranslatedText text={"days in advance. Clean energy forecasts are only available for a limited period, so future journeys may not include complete energy information."} fallback={"days in advance. Clean energy forecasts are only available for a limited period, so future journeys may not include complete energy information."} /></p>
         </div>
       </div>
 
@@ -1228,13 +1171,7 @@ const maximumDeparture =
           aria-hidden="true"
         />
 
-        <p>
-          Selected coordinates are sent to
-          routing providers to calculate your
-          journey. Routes use road-network
-          estimates and do not include live
-          traffic conditions.
-        </p>
+        <p><GreenChargeTranslatedText text={"Selected coordinates are sent to routing providers to calculate your journey. Routes use road-network estimates and do not include live traffic conditions."} fallback={"Selected coordinates are sent to routing providers to calculate your journey. Routes use road-network estimates and do not include live traffic conditions."} /></p>
       </div>
 
       {/* MAP LOCATION PICKER */}

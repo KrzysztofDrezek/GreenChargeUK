@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../i18n/TranslatedText';
 import {
   Suspense,
   useMemo,
@@ -457,14 +458,9 @@ export default function ChargersPage() {
 
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold">
-            Find Chargers
-          </h1>
+          <h1 className="text-3xl font-bold"><GreenChargeTranslatedText text={"Find Chargers"} fallback={"Find Chargers"} /></h1>
 
-          <p className="text-muted mt-2">
-            Discover electric vehicle charging
-            stations across the United Kingdom.
-          </p>
+          <p className="text-muted mt-2"><GreenChargeTranslatedText text={"Discover electric vehicle charging stations across the United Kingdom."} fallback={"Discover electric vehicle charging stations across the United Kingdom."} /></p>
         </div>
 
         <button
@@ -524,9 +520,7 @@ export default function ChargersPage() {
             <label
               htmlFor="charger-search"
               className="sr-only"
-            >
-              Search charging stations
-            </label>
+            ><GreenChargeTranslatedText text={"Search charging stations"} fallback={"Search charging stations"} /></label>
 
             <input
               id="charger-search"
@@ -547,9 +541,7 @@ export default function ChargersPage() {
             type="submit"
             className="app-button app-button-primary"
           >
-            <Search size={18} aria-hidden="true" />
-            Search
-          </button>
+            <Search size={18} aria-hidden="true" /><GreenChargeTranslatedText text={"Search"} fallback={"Search"} /></button>
 
           {search && (
             <button
@@ -557,9 +549,7 @@ export default function ChargersPage() {
               className="app-button"
               onClick={clearSearch}
             >
-              <X size={18} aria-hidden="true" />
-              Clear
-            </button>
+              <X size={18} aria-hidden="true" /><GreenChargeTranslatedText text={"Clear"} fallback={"Clear"} /></button>
           )}
         </form>
 
@@ -578,11 +568,7 @@ export default function ChargersPage() {
             <SlidersHorizontal
               size={18}
               aria-hidden="true"
-            />
-
-            Filters
-
-            {activeFilterCount > 0 && (
+            /><GreenChargeTranslatedText text={"Filters"} fallback={"Filters"} />{activeFilterCount > 0 && (
               <span className="text-brand font-bold">
                 ({activeFilterCount})
               </span>
@@ -604,9 +590,7 @@ export default function ChargersPage() {
               aria-pressed={mapViewSelected}
               onClick={selectMapView}
             >
-              <MapIcon size={18} aria-hidden="true" />
-              Map
-            </button>
+              <MapIcon size={18} aria-hidden="true" /><GreenChargeTranslatedText text={"Map"} fallback={"Map"} /></button>
 
             <button
               type="button"
@@ -618,18 +602,14 @@ export default function ChargersPage() {
               aria-pressed={!mapViewSelected}
               onClick={selectListView}
             >
-              <List size={18} aria-hidden="true" />
-              List
-            </button>
+              <List size={18} aria-hidden="true" /><GreenChargeTranslatedText text={"List"} fallback={"List"} /></button>
 
             <button
               type="button"
               className="app-button"
               onClick={openMap}
             >
-              <Expand size={18} aria-hidden="true" />
-              Open map
-            </button>
+              <Expand size={18} aria-hidden="true" /><GreenChargeTranslatedText text={"Open map"} fallback={"Open map"} /></button>
           </div>
         </div>
 
@@ -650,9 +630,7 @@ export default function ChargersPage() {
               }}
             />
 
-            <span className="font-medium">
-              Search within visible map area
-            </span>
+            <span className="font-medium"><GreenChargeTranslatedText text={"Search within visible map area"} fallback={"Search within visible map area"} /></span>
           </label>
         )}
       </div>
@@ -689,10 +667,7 @@ export default function ChargersPage() {
           />
 
           <div className="min-w-0">
-            <p className="font-semibold">
-              Some charging station data
-              could not be loaded.
-            </p>
+            <p className="font-semibold"><GreenChargeTranslatedText text={"Some charging station data could not be loaded."} fallback={"Some charging station data could not be loaded."} /></p>
 
             {[
               catalogue.error,
@@ -709,9 +684,7 @@ export default function ChargersPage() {
               className="app-button mt-3"
               onClick={refreshCatalogue}
               disabled={isFetching}
-            >
-              Try again
-            </button>
+            ><GreenChargeTranslatedText text={"Try again"} fallback={"Try again"} /></button>
           </div>
         </div>
       )}
@@ -733,39 +706,29 @@ export default function ChargersPage() {
           </p>
 
           {localResultsAvailable && viewport && (
-            <p className="text-muted text-sm mt-1">
-              Showing stations within the visible map area.
-            </p>
+            <p className="text-muted text-sm mt-1"><GreenChargeTranslatedText text={"Showing stations within the visible map area."} fallback={"Showing stations within the visible map area."} /></p>
           )}
 
           {useSpatialFiltering &&
             !localResultsAvailable &&
             !mapCatalogue.isError && (
-              <p className="text-muted text-sm mt-1">
-                Map area filtering will be available
-                when the catalogue has loaded.
-              </p>
+              <p className="text-muted text-sm mt-1"><GreenChargeTranslatedText text={"Map area filtering will be available when the catalogue has loaded."} fallback={"Map area filtering will be available when the catalogue has loaded."} /></p>
             )}
 
           {useSpatialFiltering &&
             !localResultsAvailable &&
             mapCatalogue.isError && (
-              <p className="text-muted text-sm mt-1">
-                Map area filtering unavailable.
-                Showing catalogue results.
-              </p>
+              <p className="text-muted text-sm mt-1"><GreenChargeTranslatedText text={"Map area filtering unavailable. Showing catalogue results."} fallback={"Map area filtering unavailable. Showing catalogue results."} /></p>
             )}
         </div>
 
         {filters.data && (
-          <p className="text-muted">
-            UK catalogue:
-            {' '}
+          <p className="text-muted"><GreenChargeTranslatedText text={"UK catalogue:"} fallback={"UK catalogue:"} />{' '}
             {formatNumber(
               filters.data.stationCount,
               language,
             )}
-            {' stations'}
+            {<GreenChargeTranslatedText text={"stations"} fallback={" stations"} />}
           </p>
         )}
       </div>
@@ -777,9 +740,7 @@ export default function ChargersPage() {
           mapCatalogue.isRefreshing) && (
           <div className="charger-catalogue-progress">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-medium">
-                Loading map catalogue
-              </span>
+              <span className="font-medium"><GreenChargeTranslatedText text={"Loading map catalogue"} fallback={"Loading map catalogue"} /></span>
 
               {mapCatalogue.progress.total > 0 && (
                 <span className="font-semibold tabular-nums">
@@ -818,23 +779,16 @@ export default function ChargersPage() {
         mapViewSelected &&
         !mapDialogOpen && (
           <div className="app-card p-5 flex flex-col gap-3">
-            <p className="font-semibold">
-              Interactive map
-            </p>
+            <p className="font-semibold"><GreenChargeTranslatedText text={"Interactive map"} fallback={"Interactive map"} /></p>
 
-            <p className="text-muted">
-              Open the map in a separate window
-              for a larger and more accessible view.
-            </p>
+            <p className="text-muted"><GreenChargeTranslatedText text={"Open the map in a separate window for a larger and more accessible view."} fallback={"Open the map in a separate window for a larger and more accessible view."} /></p>
 
             <button
               type="button"
               className="app-button app-button-primary w-full"
               onClick={openMap}
             >
-              <Expand size={20} aria-hidden="true" />
-              Open interactive map
-            </button>
+              <Expand size={20} aria-hidden="true" /><GreenChargeTranslatedText text={"Open interactive map"} fallback={"Open interactive map"} /></button>
           </div>
         )}
 
@@ -903,10 +857,7 @@ export default function ChargersPage() {
               />
             ) : (
               <div className="app-card p-6">
-                <p className="text-muted">
-                  Charging station results
-                  are currently unavailable.
-                </p>
+                <p className="text-muted"><GreenChargeTranslatedText text={"Charging station results are currently unavailable."} fallback={"Charging station results are currently unavailable."} /></p>
               </div>
             )}
           </div>
@@ -927,12 +878,9 @@ export default function ChargersPage() {
                 <ChevronLeft
                   size={18}
                   aria-hidden="true"
-                />
-                Previous
-              </button>
+                /><GreenChargeTranslatedText text={"Previous"} fallback={"Previous"} /></button>
 
-              <span className="font-medium tabular-nums">
-                Page {page + 1} of {pageCount}
+              <span className="font-medium tabular-nums"><GreenChargeTranslatedText text={"Page"} fallback={"Page "} />{page + 1}<GreenChargeTranslatedText text={"of"} fallback={" of "} />{pageCount}
               </span>
 
               <button
@@ -943,9 +891,7 @@ export default function ChargersPage() {
                   listLoading
                 }
                 onClick={() => changePage(page + 1)}
-              >
-                Next
-                <ChevronRight
+              ><GreenChargeTranslatedText text={"Next"} fallback={"Next"} /><ChevronRight
                   size={18}
                   aria-hidden="true"
                 />
@@ -970,9 +916,7 @@ export default function ChargersPage() {
       />
       {/* ATTRIBUTION */}
       <footer className="text-muted text-sm">
-        <p>
-          Charging station data provided by
-          {' '}
+        <p><GreenChargeTranslatedText text={"Charging station data provided by"} fallback={"Charging station data provided by"} />{' '}
           <a
             href="https://openchargemap.org/"
             target="_blank"
@@ -983,12 +927,7 @@ export default function ChargersPage() {
           </a>
           .
         </p>
-        <p className="mt-2">
-          Station access categories do not indicate
-          real-time availability. Charging prices
-          and operating conditions should be verified
-          with the charging operator.
-        </p>
+        <p className="mt-2"><GreenChargeTranslatedText text={"Station access categories do not indicate real-time availability. Charging prices and operating conditions should be verified with the charging operator."} fallback={"Station access categories do not indicate real-time availability. Charging prices and operating conditions should be verified with the charging operator."} /></p>
       </footer>
     </section>
   );

@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import {
   useId,
@@ -360,9 +361,7 @@ function BatteryPreview({
           aria-hidden="true"
         />
 
-        <h3 className="text-sm font-semibold">
-          Battery configuration
-        </h3>
+        <h3 className="text-sm font-semibold"><GreenChargeTranslatedText text={"Battery configuration"} fallback={"Battery configuration"} /></h3>
       </div>
 
       <div
@@ -415,27 +414,21 @@ function BatteryPreview({
           <span
             aria-hidden="true"
             className="h-3 w-3 rounded-sm bg-primary"
-          />
-
-          Starting charge: {starting}%
+          /><GreenChargeTranslatedText text={"Starting charge:"} fallback={"Starting charge: "} />{starting}%
         </span>
 
         <span className="inline-flex items-center gap-2">
           <span
             aria-hidden="true"
             className="h-3 w-3 rounded-sm border-2 border-danger"
-          />
-
-          Reserve: {reserve}%
+          /><GreenChargeTranslatedText text={"Reserve:"} fallback={"Reserve: "} />{reserve}%
         </span>
 
         <span className="inline-flex items-center gap-2">
           <span
             aria-hidden="true"
             className="h-3 w-3 border-l-2 border-dashed border-content"
-          />
-
-          Target: {target}%
+          /><GreenChargeTranslatedText text={"Target:"} fallback={"Target: "} />{target}%
         </span>
       </div>
 
@@ -447,12 +440,7 @@ function BatteryPreview({
             aria-hidden="true"
           />
 
-          <p className="text-sm">
-            Your starting battery level is below
-            the selected minimum reserve.
-            Charging may be required before
-            starting the journey.
-          </p>
+          <p className="text-sm"><GreenChargeTranslatedText text={"Your starting battery level is below the selected minimum reserve. Charging may be required before starting the journey."} fallback={"Your starting battery level is below the selected minimum reserve. Charging may be required before starting the journey."} /></p>
         </div>
       )}
     </div>
@@ -635,15 +623,9 @@ export function VehicleConfiguration({
             <h2
               id={headingId}
               className="text-lg font-semibold"
-            >
-              Vehicle configuration
-            </h2>
+            ><GreenChargeTranslatedText text={"Vehicle configuration"} fallback={"Vehicle configuration"} /></h2>
 
-            <p className="mt-1 text-sm text-muted">
-              Configure your electric vehicle
-              to estimate charging requirements
-              along the journey.
-            </p>
+            <p className="mt-1 text-sm text-muted"><GreenChargeTranslatedText text={"Configure your electric vehicle to estimate charging requirements along the journey."} fallback={"Configure your electric vehicle to estimate charging requirements along the journey."} /></p>
           </div>
         </div>
 
@@ -660,10 +642,7 @@ export function VehicleConfiguration({
           <RotateCcw
             size={16}
             aria-hidden="true"
-          />
-
-          Reset
-        </button>
+          /><GreenChargeTranslatedText text={"Reset"} fallback={"Reset"} /></button>
       </div>
 
       {/* VEHICLE SPECIFICATIONS */}
@@ -676,10 +655,7 @@ export function VehicleConfiguration({
           <Gauge
             size={19}
             aria-hidden="true"
-          />
-
-          Vehicle specifications
-        </legend>
+          /><GreenChargeTranslatedText text={"Vehicle specifications"} fallback={"Vehicle specifications"} /></legend>
 
         <div className={fieldGridClass}>
           <NumericField
@@ -804,10 +780,7 @@ export function VehicleConfiguration({
           <BatteryCharging
             size={19}
             aria-hidden="true"
-          />
-
-          Battery and charging preferences
-        </legend>
+          /><GreenChargeTranslatedText text={"Battery and charging preferences"} fallback={"Battery and charging preferences"} /></legend>
 
         <div
           className={
@@ -902,16 +875,9 @@ export function VehicleConfiguration({
           <Plug
             size={19}
             aria-hidden="true"
-          />
+          /><GreenChargeTranslatedText text={"Compatible connectors"} fallback={"Compatible connectors"} /></legend>
 
-          Compatible connectors
-        </legend>
-
-        <p className="text-sm text-muted">
-          Select all connector types supported
-          by your vehicle. Only compatible
-          charging stations will be considered.
-        </p>
+        <p className="text-sm text-muted"><GreenChargeTranslatedText text={"Select all connector types supported by your vehicle. Only compatible charging stations will be considered."} fallback={"Select all connector types supported by your vehicle. Only compatible charging stations will be considered."} /></p>
 
         <div
           className={
@@ -974,9 +940,7 @@ export function VehicleConfiguration({
 
         <p className="text-xs text-muted">
           {vehicle.connectorTypes.length}
-          {' '}
-          connector types selected
-        </p>
+          {' '}<GreenChargeTranslatedText text={"connector types selected"} fallback={"connector types selected"} /></p>
       </fieldset>
 
       {/* ESTIMATED VEHICLE METRICS */}
@@ -989,16 +953,12 @@ export function VehicleConfiguration({
             aria-hidden="true"
           />
 
-          <h3 className="font-semibold">
-            Estimated vehicle performance
-          </h3>
+          <h3 className="font-semibold"><GreenChargeTranslatedText text={"Estimated vehicle performance"} fallback={"Estimated vehicle performance"} /></h3>
         </div>
 
         <dl className={fieldGridClass}>
           <div>
-            <dt className="text-sm text-muted">
-              Range before reaching reserve
-            </dt>
+            <dt className="text-sm text-muted"><GreenChargeTranslatedText text={"Range before reaching reserve"} fallback={"Range before reaching reserve"} /></dt>
 
             <dd className="mt-1 text-xl font-bold tabular-nums">
               {
@@ -1016,9 +976,7 @@ export function VehicleConfiguration({
           </div>
 
           <div>
-            <dt className="text-sm text-muted">
-              Estimated energy consumption
-            </dt>
+            <dt className="text-sm text-muted"><GreenChargeTranslatedText text={"Estimated energy consumption"} fallback={"Estimated energy consumption"} /></dt>
 
             <dd className="mt-1 text-xl font-bold tabular-nums">
               {formatNumber(consumption)}
@@ -1030,9 +988,7 @@ export function VehicleConfiguration({
           </div>
 
           <div>
-            <dt className="text-sm text-muted">
-              Starting battery energy
-            </dt>
+            <dt className="text-sm text-muted"><GreenChargeTranslatedText text={"Starting battery energy"} fallback={"Starting battery energy"} /></dt>
 
             <dd className="mt-1 text-lg font-semibold tabular-nums">
               {formatNumber(startingEnergy)}
@@ -1042,9 +998,7 @@ export function VehicleConfiguration({
           </div>
 
           <div>
-            <dt className="text-sm text-muted">
-              Reserved battery energy
-            </dt>
+            <dt className="text-sm text-muted"><GreenChargeTranslatedText text={"Reserved battery energy"} fallback={"Reserved battery energy"} /></dt>
 
             <dd className="mt-1 text-lg font-semibold tabular-nums">
               {formatNumber(reserveEnergy)}
@@ -1061,13 +1015,7 @@ export function VehicleConfiguration({
             aria-hidden="true"
           />
 
-          <p>
-            These estimates use the configured
-            battery capacity and driving range.
-            Actual consumption depends on speed,
-            weather, temperature, terrain and
-            driving behaviour.
-          </p>
+          <p><GreenChargeTranslatedText text={"These estimates use the configured battery capacity and driving range. Actual consumption depends on speed, weather, temperature, terrain and driving behaviour."} fallback={"These estimates use the configured battery capacity and driving range. Actual consumption depends on speed, weather, temperature, terrain and driving behaviour."} /></p>
         </div>
       </div>
     </section>

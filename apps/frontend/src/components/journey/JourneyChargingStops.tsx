@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 import { useEffect, useId, useState } from 'react';
 import { useReservationOwner } from '../../hooks/useReservations';
 import { reservationApi } from '../../services/reservation.api';
@@ -208,8 +209,7 @@ function ChargingStopCard({ stop, stopNumber, reservationStatus, matchedReservat
             {stopNumber}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-medium text-muted">
-              Charging stop {stopNumber}
+            <p className="text-xs font-medium text-muted"><GreenChargeTranslatedText text={"Charging stop"} fallback={"Charging stop "} />{stopNumber}
             </p>
             <h3 id={headingId} className="mt-1 wrap-break-word font-semibold">
               {charger.chargerName}
@@ -226,9 +226,7 @@ function ChargingStopCard({ stop, stopNumber, reservationStatus, matchedReservat
           </div>
         </div>
         {charger.isPreferredOperator && (<span className="inline-flex items-center gap-1 rounded-lg border border-primary bg-primary/10 px-3 py-2 text-xs font-medium text-brand">
-            <Star size={15} aria-hidden="true"/>
-            Preferred operator
-          </span>)}
+            <Star size={15} aria-hidden="true"/><GreenChargeTranslatedText text={"Preferred operator"} fallback={"Preferred operator"} /></span>)}
       </div>
       {/* ACCESS INFORMATION */}
       <div className="flex flex-wrap items-center gap-2">
@@ -239,24 +237,17 @@ function ChargingStopCard({ stop, stopNumber, reservationStatus, matchedReservat
         <span className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-secondary px-3 py-2 text-xs font-medium">
           <Zap size={16} className="text-brand" aria-hidden="true"/>
           {formatPower(charging.effectiveChargingPowerKw, language)}
-          {' effective power'}
+          {<GreenChargeTranslatedText text={"effective power"} fallback={" effective power"} />}
         </span>
       </div>
       {charger.requiresAccessConfirmation && (<div className="status-message status-warning">
           <AlertTriangle size={18} className="shrink-0" aria-hidden="true"/>
-          <p className="text-sm">
-            This station requires access
-            confirmation. Verify that you are
-            authorised to use it before travelling
-            or making a demonstration reservation.
-          </p>
+          <p className="text-sm"><GreenChargeTranslatedText text={"This station requires access confirmation. Verify that you are authorised to use it before travelling or making a demonstration reservation."} fallback={"This station requires access confirmation. Verify that you are authorised to use it before travelling or making a demonstration reservation."} /></p>
         </div>)}
       {/* CHARGING SCHEDULE */}
       <div className="flex flex-col gap-4 rounded-xl border border-line bg-surface-secondary p-4">
         <h4 className="flex items-center gap-2 font-semibold">
-          <Clock size={19} className="text-brand" aria-hidden="true"/>
-          Charging schedule
-        </h4>
+          <Clock size={19} className="text-brand" aria-hidden="true"/><GreenChargeTranslatedText text={"Charging schedule"} fallback={"Charging schedule"} /></h4>
         <dl className={gridClass}>
           <DetailItem label="Estimated arrival" value={dateTime(stop.arrivalAt)}/>
           <DetailItem label="Charging starts" value={dateTime(stop.chargingStartsAt)}/>
@@ -267,25 +258,16 @@ function ChargingStopCard({ stop, stopNumber, reservationStatus, matchedReservat
         </dl>
         {stop.waitingMinutes > 0 && (<div className="status-message status-info">
             <Leaf size={18} className="shrink-0" aria-hidden="true"/>
-            <p className="text-sm">
-              The planner has included waiting
-              time before charging to take
-              advantage of the selected energy
-              optimisation strategy.
-            </p>
+            <p className="text-sm"><GreenChargeTranslatedText text={"The planner has included waiting time before charging to take advantage of the selected energy optimisation strategy."} fallback={"The planner has included waiting time before charging to take advantage of the selected energy optimisation strategy."} /></p>
           </div>)}
       </div>
       {/* BATTERY SIMULATION */}
       <div className="flex flex-col gap-4 rounded-xl border border-line p-4">
         <h4 className="flex items-center gap-2 font-semibold">
-          <BatteryCharging size={20} className="text-brand" aria-hidden="true"/>
-          Battery and energy
-        </h4>
+          <BatteryCharging size={20} className="text-brand" aria-hidden="true"/><GreenChargeTranslatedText text={"Battery and energy"} fallback={"Battery and energy"} /></h4>
         <BatteryLevel label="Battery on arrival" percentage={stop.batteryOnArrival.socPercentage} reserve={reserve} formattedPercentage={percentage(stop.batteryOnArrival.socPercentage)}/>
         <BatteryLevel label="Battery after charging" percentage={stop.batteryOnDeparture.socPercentage} reserve={reserve} formattedPercentage={percentage(stop.batteryOnDeparture.socPercentage)}/>
-        <p className="text-xs text-muted">
-          Dashed marker: minimum battery reserve
-          {' '}
+        <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Dashed marker: minimum battery reserve"} fallback={"Dashed marker: minimum battery reserve"} />{' '}
           ({percentage(reserve)}).
         </p>
         <dl className={gridClass}>
@@ -299,35 +281,24 @@ function ChargingStopCard({ stop, stopNumber, reservationStatus, matchedReservat
         </dl>
         {charging.taperIncluded && (<div className="flex items-start gap-2 text-xs text-muted">
             <Info size={16} className="shrink-0" aria-hidden="true"/>
-            <p>
-              The charging estimate includes
-              reduced charging power at higher
-              battery levels.
-            </p>
+            <p><GreenChargeTranslatedText text={"The charging estimate includes reduced charging power at higher battery levels."} fallback={"The charging estimate includes reduced charging power at higher battery levels."} /></p>
           </div>)}
       </div>
       {/* CLEAN ENERGY FORECAST */}
       <div className="flex flex-col gap-3 rounded-xl border border-line p-4">
         <h4 className="flex items-center gap-2 font-semibold">
-          <Leaf size={20} className="text-brand" aria-hidden="true"/>
-          Clean energy forecast
-        </h4>
+          <Leaf size={20} className="text-brand" aria-hidden="true"/><GreenChargeTranslatedText text={"Clean energy forecast"} fallback={"Clean energy forecast"} /></h4>
         {energyForecast.averageCleanEnergyPercentage !== null ? (<>
             <p className="text-2xl font-bold text-brand tabular-nums">
               {percentage(energyForecast.averageCleanEnergyPercentage)}
             </p>
-            <p className="text-xs text-muted">
-              Forecast share of clean electricity
-              during the planned charging period.
-            </p>
+            <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Forecast share of clean electricity during the planned charging period."} fallback={"Forecast share of clean electricity during the planned charging period."} /></p>
             <div role="img" aria-label={`Forecast clean energy: ${percentage(energyForecast.averageCleanEnergyPercentage)}`} className="h-3 overflow-hidden rounded-full bg-surface-secondary">
               <div className="h-full rounded-full bg-primary" style={{
                 width: `${Math.max(0, Math.min(100, energyForecast.averageCleanEnergyPercentage))}%`,
             }}/>
             </div>
-          </>) : (<p className="font-semibold">
-            Forecast unavailable
-          </p>)}
+          </>) : (<p className="font-semibold"><GreenChargeTranslatedText text={"Forecast unavailable"} fallback={"Forecast unavailable"} /></p>)}
         <div className={`status-message ${forecastClass}`}>
           {energyForecast.status === 'complete' ? (<CheckCircle2 size={18} className="shrink-0" aria-hidden="true"/>) : (<Info size={18} className="shrink-0" aria-hidden="true"/>)}
           <div className="min-w-0">
@@ -338,9 +309,7 @@ function ChargingStopCard({ stop, stopNumber, reservationStatus, matchedReservat
                 ? 'Partial forecast'
                 : 'Energy forecast unavailable'}
             </p>
-            <p className="mt-1 text-xs">
-              Forecast coverage:
-              {' '}
+            <p className="mt-1 text-xs"><GreenChargeTranslatedText text={"Forecast coverage:"} fallback={"Forecast coverage:"} />{' '}
               {percentage(energyForecast.coveragePercentage)}
             </p>
           </div>
@@ -349,33 +318,22 @@ function ChargingStopCard({ stop, stopNumber, reservationStatus, matchedReservat
           <DetailItem label="Forecast period begins" value={dateTime(energyForecast.from)}/>
           <DetailItem label="Forecast period ends" value={dateTime(energyForecast.to)}/>
         </dl>
-        {energyForecast.fetchedAt && (<p className="text-xs text-muted">
-            Forecast retrieved:
-            {' '}
+        {energyForecast.fetchedAt && (<p className="text-xs text-muted"><GreenChargeTranslatedText text={"Forecast retrieved:"} fallback={"Forecast retrieved:"} />{' '}
             {dateTime(energyForecast.fetchedAt)}
           </p>)}
-        <p className="text-xs text-muted">
-          Source: UK Carbon Intensity API.
-          This is a forecast of the national
-          electricity generation mix, not a
-          verified energy supply at this station.
-        </p>
+        <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Source: UK Carbon Intensity API. This is a forecast of the national electricity generation mix, not a verified energy supply at this station."} fallback={"Source: UK Carbon Intensity API. This is a forecast of the national electricity generation mix, not a verified energy supply at this station."} /></p>
       </div>
       {/* COMPATIBLE CONNECTORS */}
       <div className="flex flex-col gap-3 rounded-xl border border-line p-4">
         <h4 className="flex items-center gap-2 font-semibold">
-          <Plug size={19} className="text-brand" aria-hidden="true"/>
-          Compatible connectors
-        </h4>
+          <Plug size={19} className="text-brand" aria-hidden="true"/><GreenChargeTranslatedText text={"Compatible connectors"} fallback={"Compatible connectors"} /></h4>
         <div className="grid grid-cols-1 gap-2">
           {charger.compatibleConnectors.map((connector, index) => (<div key={`${connector.connectorType}-${index}`} className="flex flex-wrap items-start justify-between gap-2 rounded-lg border border-line bg-surface-secondary p-3">
                 <div className="min-w-0">
                   <p className="wrap-break-word text-sm font-semibold">
                     {connector.connectorType}
                   </p>
-                  <p className="mt-1 text-xs text-muted">
-                    Station power:
-                    {' '}
+                  <p className="mt-1 text-xs text-muted"><GreenChargeTranslatedText text={"Station power:"} fallback={"Station power:"} />{' '}
                     {formatPower(connector.stationPowerKw, language)}
                   </p>
                 </div>
@@ -383,9 +341,7 @@ function ChargingStopCard({ stop, stopNumber, reservationStatus, matchedReservat
                   <p className="text-sm font-semibold text-brand">
                     {formatPower(connector.effectivePowerKw, language)}
                   </p>
-                  <p className="text-xs text-muted">
-                    Effective power
-                  </p>
+                  <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Effective power"} fallback={"Effective power"} /></p>
                 </div>
               </div>))}
         </div>
@@ -393,50 +349,33 @@ function ChargingStopCard({ stop, stopNumber, reservationStatus, matchedReservat
       {/* ROUTING INFORMATION */}
       <div className="flex flex-col gap-3 rounded-xl border border-line p-4">
         <h4 className="flex items-center gap-2 font-semibold">
-          <Route size={20} className="text-brand" aria-hidden="true"/>
-          Driving and detour
-        </h4>
+          <Route size={20} className="text-brand" aria-hidden="true"/><GreenChargeTranslatedText text={"Driving and detour"} fallback={"Driving and detour"} /></h4>
         <dl className={gridClass}>
           <DetailItem label="Distance from previous stop" value={distance(stop.distanceFromPreviousStopKm)}/>
           <DetailItem label="Driving time from previous stop" value={duration(stop.drivingMinutesFromPreviousStop)}/>
           <DetailItem label="Additional driving distance" value={distance(stop.detourDistanceKm)}/>
           <DetailItem label="Additional driving time" value={duration(stop.detourMinutes)}/>
         </dl>
-        <p className="text-xs text-muted">
-          Detour estimates may be approximate.
-          Review any routing warnings in the
-          journey summary.
-        </p>
+        <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Detour estimates may be approximate. Review any routing warnings in the journey summary."} fallback={"Detour estimates may be approximate. Review any routing warnings in the journey summary."} /></p>
       </div>
       {/* REPORTED CHARGING PRICE */}
       <div className="flex flex-col gap-2 rounded-xl border border-line bg-surface-secondary p-4">
-        <h4 className="text-sm font-semibold">
-          Reported charging price
-        </h4>
+        <h4 className="text-sm font-semibold"><GreenChargeTranslatedText text={"Reported charging price"} fallback={"Reported charging price"} /></h4>
         {charger.reportedChargingCost ? (<p className="wrap-break-word text-sm">
             {charger.reportedChargingCost}
-          </p>) : (<p className="text-sm text-muted">
-            Price information unavailable.
-          </p>)}
-        <p className="text-xs text-muted">
-          Prices are supplied by the station
-          catalogue and may be outdated.
-          Confirm current tariffs directly
-          with the operator.
-        </p>
+          </p>) : (<p className="text-sm text-muted"><GreenChargeTranslatedText text={"Price information unavailable."} fallback={"Price information unavailable."} /></p>)}
+        <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Prices are supplied by the station catalogue and may be outdated. Confirm current tariffs directly with the operator."} fallback={"Prices are supplied by the station catalogue and may be outdated. Confirm current tariffs directly with the operator."} /></p>
       </div>
       {/* DEMONSTRATION RESERVATION */}
       <div className="flex flex-col gap-3 rounded-xl border border-line p-4">
         <h4 className="flex items-center gap-2 font-semibold">
-          <CalendarCheck size={20} className="text-brand" aria-hidden="true"/>
-          Demonstration reservation
-        </h4>
+          <CalendarCheck size={20} className="text-brand" aria-hidden="true"/><GreenChargeTranslatedText text={"Demonstration reservation"} fallback={"Demonstration reservation"} /></h4>
         <div role="status" className={`status-message ${reservationStatus === 'confirmed' ? 'status-success' : reservationStatus === 'mismatch' ? 'status-warning' : 'status-info'}`}>
           {reservationStatus === 'confirmed' ? <CheckCircle2 size={18} className="shrink-0" aria-hidden="true"/> : <Info size={18} className="shrink-0" aria-hidden="true"/>}
           <div className="flex min-w-0 flex-col gap-2">
             <p className="font-semibold text-sm">{reservationStatus === 'confirmed' ? 'Reservation confirmed' : reservationStatus === 'mismatch' ? 'Reservation time mismatch' : reservationStatus === 'required' ? 'Reservation required' : 'Reservation status unknown'}</p>
             <p className="text-xs">{reservationStatus === 'confirmed' ? 'Your demo reservation covers the planned charging session.' : reservationStatus === 'mismatch' ? 'Your reservation overlaps but does not cover the whole planned session. Review it in My reservations.' : reservationStatus === 'required' ? 'No matching demo reservation was found for this charging session.' : 'Current reservation ownership could not yet be verified.'}</p>
-            {matchedReservation && <p className="text-xs wrap-break-word">Reference: {matchedReservation.bookingReference} · {dateTime(matchedReservation.startsAt)} — {dateTime(matchedReservation.endsAt)}</p>}
+            {matchedReservation && <p className="text-xs wrap-break-word"><GreenChargeTranslatedText text={"Reference:"} fallback={"Reference: "} />{matchedReservation.bookingReference} · {dateTime(matchedReservation.startsAt)} — {dateTime(matchedReservation.endsAt)}</p>}
           </div>
         </div>
         {reservationStatus !== 'confirmed' && <p className="text-xs text-muted">{stop.simulatedReservationAvailable ? 'A demo reservation was available when this plan was calculated. Availability is checked again before booking.' : 'Demo reservation availability was not confirmed when this plan was calculated.'}</p>}
@@ -446,29 +385,10 @@ function ChargingStopCard({ stop, stopNumber, reservationStatus, matchedReservat
                 ? 'hour'
                 : 'hours'}`}/>
           </dl>)}
-        {validReservationDuration && (<p className="text-xs text-muted">
-            Demonstration reservations use
-            whole-hour durations, rounded up
-            from the estimated charging time.
-            The final reservation end time may
-            therefore be later than the planned
-            charging end time.
-          </p>)}
-        {!validReservationDuration && (<p className="text-sm text-muted">
-            This charging session does not fit
-            the supported reservation duration
-            of 1–6 hours.
-          </p>)}
-        {isStale && (<p className="text-sm text-warning">
-            Recalculate the journey before
-            making a reservation.
-          </p>)}
-        <p className="text-xs text-muted">
-          This is an internal GreenChargeUK
-          demonstration reservation. It does
-          not reserve a physical charging point
-          or confirm actual station availability.
-        </p>
+        {validReservationDuration && (<p className="text-xs text-muted"><GreenChargeTranslatedText text={"Demonstration reservations use whole-hour durations, rounded up from the estimated charging time. The final reservation end time may therefore be later than the planned charging end time."} fallback={"Demonstration reservations use whole-hour durations, rounded up from the estimated charging time. The final reservation end time may therefore be later than the planned charging end time."} /></p>)}
+        {!validReservationDuration && (<p className="text-sm text-muted"><GreenChargeTranslatedText text={"This charging session does not fit the supported reservation duration of 1–6 hours."} fallback={"This charging session does not fit the supported reservation duration of 1–6 hours."} /></p>)}
+        {isStale && (<p className="text-sm text-warning"><GreenChargeTranslatedText text={"Recalculate the journey before making a reservation."} fallback={"Recalculate the journey before making a reservation."} /></p>)}
+        <p className="text-xs text-muted"><GreenChargeTranslatedText text={"This is an internal GreenChargeUK demonstration reservation. It does not reserve a physical charging point or confirm actual station availability."} fallback={"This is an internal GreenChargeUK demonstration reservation. It does not reserve a physical charging point or confirm actual station availability."} /></p>
         {onReserve && (<button type="button" className="app-button-primary min-h-11 w-full justify-center" disabled={!canReserve} onClick={handleReserve}>
             <CalendarCheck size={18} aria-hidden="true"/>
             {reservationStatus === 'confirmed' ? 'Already reserved' : 'Create demo reservation'}
@@ -477,13 +397,9 @@ function ChargingStopCard({ stop, stopNumber, reservationStatus, matchedReservat
       {/* STATION ACTIONS */}
       {(onSelectCharger || onShowMap) && (<div className="flex flex-wrap gap-2">
           {onSelectCharger && (<button type="button" className="app-button min-h-11 flex-1 justify-center" onClick={() => onSelectCharger(charger.chargerId)}>
-              <ExternalLink size={17} aria-hidden="true"/>
-              Station details
-            </button>)}
+              <ExternalLink size={17} aria-hidden="true"/><GreenChargeTranslatedText text={"Station details"} fallback={"Station details"} /></button>)}
           {onShowMap && (<button type="button" className="app-button min-h-11 flex-1 justify-center" onClick={() => onShowMap(charger.chargerId)}>
-              <MapPin size={17} aria-hidden="true"/>
-              Show on map
-            </button>)}
+              <MapPin size={17} aria-hidden="true"/><GreenChargeTranslatedText text={"Show on map"} fallback={"Show on map"} /></button>)}
         </div>)}
     </article>);
 }
@@ -512,14 +428,8 @@ export function JourneyChargingStops({ plan, isStale = false, isLoading = false,
             <BatteryCharging size={24} aria-hidden="true"/>
           </div>
           <div className="min-w-0">
-            <h2 id={headingId} className="text-lg font-semibold">
-              Planned charging stops
-            </h2>
-            <p className="mt-1 text-sm text-muted">
-              Compatible charging stations,
-              estimated battery levels and
-              scheduled charging periods.
-            </p>
+            <h2 id={headingId} className="text-lg font-semibold"><GreenChargeTranslatedText text={"Planned charging stops"} fallback={"Planned charging stops"} /></h2>
+            <p className="mt-1 text-sm text-muted"><GreenChargeTranslatedText text={"Compatible charging stations, estimated battery levels and scheduled charging periods."} fallback={"Compatible charging stations, estimated battery levels and scheduled charging periods."} /></p>
           </div>
         </div>
         <span className="rounded-lg bg-surface-secondary px-3 py-2 text-sm font-medium">
@@ -531,28 +441,16 @@ export function JourneyChargingStops({ plan, isStale = false, isLoading = false,
         </span>
       </div>
       {plan.chargingStops.length > 0 && <div className="flex flex-wrap items-center gap-3">
-        <button type="button" className="app-button" onClick={bookingStatus.refresh} disabled={bookingStatus.loading}>Refresh reservation status</button>
-        {bookingStatus.loading && <p role="status" className="text-sm text-muted">Checking your reservations…</p>}
+        <button type="button" className="app-button" onClick={bookingStatus.refresh} disabled={bookingStatus.loading}><GreenChargeTranslatedText text={"Refresh reservation status"} fallback={"Refresh reservation status"} /></button>
+        {bookingStatus.loading && <p role="status" className="text-sm text-muted"><GreenChargeTranslatedText text={"Checking your reservations…"} fallback={"Checking your reservations…"} /></p>}
       </div>}
       {/* INFEASIBLE JOURNEY */}
       {!journeyFeasible && (<div className="status-message status-warning">
           <AlertTriangle size={22} className="shrink-0" aria-hidden="true"/>
           <div>
-            <p className="font-semibold">
-              Complete charging plan unavailable
-            </p>
-            <p className="mt-1 text-sm">
-              The planner could not verify a
-              complete journey. Review your
-              vehicle configuration, charger
-              access preferences or search
-              corridor.
-            </p>
-            <p className="mt-2 text-xs">
-              Any stops shown below belong
-              to an incomplete plan and cannot
-              be reserved from this result.
-            </p>
+            <p className="font-semibold"><GreenChargeTranslatedText text={"Complete charging plan unavailable"} fallback={"Complete charging plan unavailable"} /></p>
+            <p className="mt-1 text-sm"><GreenChargeTranslatedText text={"The planner could not verify a complete journey. Review your vehicle configuration, charger access preferences or search corridor."} fallback={"The planner could not verify a complete journey. Review your vehicle configuration, charger access preferences or search corridor."} /></p>
+            <p className="mt-2 text-xs"><GreenChargeTranslatedText text={"Any stops shown below belong to an incomplete plan and cannot be reserved from this result."} fallback={"Any stops shown below belong to an incomplete plan and cannot be reserved from this result."} /></p>
           </div>
         </div>)}
       {/* DIRECT JOURNEY */}
@@ -560,15 +458,8 @@ export function JourneyChargingStops({ plan, isStale = false, isLoading = false,
             plan.chargingStops.length === 0 && (<div className="status-message status-success">
             <CheckCircle2 size={24} className="shrink-0" aria-hidden="true"/>
             <div>
-              <p className="font-semibold">
-                No charging stops required
-              </p>
-              <p className="mt-1 text-sm">
-                Your vehicle can complete this
-                journey while maintaining the
-                configured minimum battery
-                reserve.
-              </p>
+              <p className="font-semibold"><GreenChargeTranslatedText text={"No charging stops required"} fallback={"No charging stops required"} /></p>
+              <p className="mt-1 text-sm"><GreenChargeTranslatedText text={"Your vehicle can complete this journey while maintaining the configured minimum battery reserve."} fallback={"Your vehicle can complete this journey while maintaining the configured minimum battery reserve."} /></p>
             </div>
           </div>)}
       {/* TOTAL CHARGING TIME */}
@@ -578,27 +469,21 @@ export function JourneyChargingStops({ plan, isStale = false, isLoading = false,
                 : 'grid grid-cols-1 gap-3 sm:grid-cols-3'}>
             <div className="rounded-xl border border-line bg-surface-secondary p-4">
               <p className="flex items-center gap-2 text-xs text-muted">
-                <Timer size={16} aria-hidden="true"/>
-                Total charging time
-              </p>
+                <Timer size={16} aria-hidden="true"/><GreenChargeTranslatedText text={"Total charging time"} fallback={"Total charging time"} /></p>
               <p className="mt-2 text-lg font-bold tabular-nums">
                 {formatTravelDuration(plan.summary.chargingMinutes, language)}
               </p>
             </div>
             <div className="rounded-xl border border-line bg-surface-secondary p-4">
               <p className="flex items-center gap-2 text-xs text-muted">
-                <Clock size={16} aria-hidden="true"/>
-                Total waiting time
-              </p>
+                <Clock size={16} aria-hidden="true"/><GreenChargeTranslatedText text={"Total waiting time"} fallback={"Total waiting time"} /></p>
               <p className="mt-2 text-lg font-bold tabular-nums">
                 {formatTravelDuration(plan.summary.waitingMinutes, language)}
               </p>
             </div>
             <div className="rounded-xl border border-line bg-surface-secondary p-4">
               <p className="flex items-center gap-2 text-xs text-muted">
-                <Zap size={16} aria-hidden="true"/>
-                Total grid energy
-              </p>
+                <Zap size={16} aria-hidden="true"/><GreenChargeTranslatedText text={"Total grid energy"} fallback={"Total grid energy"} /></p>
               <p className="mt-2 text-lg font-bold tabular-nums">
                 {formatNumber(plan.summary.estimatedGridEnergyKwh, language, 2)}
                 {' kWh'}
@@ -616,14 +501,7 @@ export function JourneyChargingStops({ plan, isStale = false, isLoading = false,
       {/* GENERAL DISCLAIMER */}
       <div className="flex items-start gap-2 border-t border-line pt-4 text-xs text-muted">
         <Info size={17} className="shrink-0" aria-hidden="true"/>
-        <p>
-          Charging durations depend on vehicle
-          specifications, battery temperature,
-          charging curves and actual station
-          performance. Station occupancy and
-          operator reservations are not verified
-          in real time.
-        </p>
+        <p><GreenChargeTranslatedText text={"Charging durations depend on vehicle specifications, battery temperature, charging curves and actual station performance. Station occupancy and operator reservations are not verified in real time."} fallback={"Charging durations depend on vehicle specifications, battery temperature, charging curves and actual station performance. Station occupancy and operator reservations are not verified in real time."} /></p>
       </div>
     </section>);
 }

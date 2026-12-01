@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import { useState } from 'react';
 
@@ -175,9 +176,7 @@ export function Header({
             GreenCharge
           </span>
 
-          <span className="text-brand">
-            UK
-          </span>
+          <span className="text-brand"><GreenChargeTranslatedText text={"UK"} fallback={"UK"} /></span>
         </div>
 
         {/* CHARGER SEARCH */}
@@ -191,9 +190,7 @@ export function Header({
           <label
             htmlFor="header-charger-search"
             className="sr-only"
-          >
-            Search stations, locations or operators
-          </label>
+          ><GreenChargeTranslatedText text={"Search stations, locations or operators"} fallback={"Search stations, locations or operators"} /></label>
 
           <input
             id="header-charger-search"
@@ -232,9 +229,7 @@ export function Header({
               aria-hidden="true"
             />
 
-            <span>
-              United Kingdom
-            </span>
+            <span><GreenChargeTranslatedText text={"United Kingdom"} fallback={"United Kingdom"} /></span>
           </div>
 
           {/* LANGUAGE */}
@@ -248,9 +243,7 @@ export function Header({
             <label
               htmlFor="header-language"
               className="sr-only"
-            >
-              Application language
-            </label>
+            ><GreenChargeTranslatedText text={"Application language"} fallback={"Application language"} /></label>
 
             <select
               id="header-language"

@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import { useEffect, useId, useState } from 'react';
 
@@ -117,14 +118,11 @@ useEffect(() => {
           <span
             id={headingId}
             className="block text-lg font-semibold"
-          >
-            Saved journeys
-          </span>
+          ><GreenChargeTranslatedText text={"Saved journeys"} fallback={"Saved journeys"} /></span>
 
           <span className="mt-1 block text-sm text-muted">
-            {journeys.length} of {MAXIMUM_SAVED_JOURNEYS}
-            {' '}journeys saved
-          </span>
+            {journeys.length}<GreenChargeTranslatedText text={"of"} fallback={" of "} />{MAXIMUM_SAVED_JOURNEYS}
+            {' '}<GreenChargeTranslatedText text={"journeys saved"} fallback={"journeys saved"} /></span>
         </span>
 
         {expanded ? (
@@ -146,18 +144,13 @@ useEffect(() => {
           />
 
           <div className="min-w-0">
-            <p className="font-semibold">
-              Journey storage unavailable
-            </p>
+            <p className="font-semibold"><GreenChargeTranslatedText text={"Journey storage unavailable"} fallback={"Journey storage unavailable"} /></p>
 
             <p className="mt-2 text-sm wrap-break-word">
               {storageError}
             </p>
 
-            <p className="mt-2 text-xs">
-              Your current journey may not be restored
-              after leaving this page.
-            </p>
+            <p className="mt-2 text-xs"><GreenChargeTranslatedText text={"Your current journey may not be restored after leaving this page."} fallback={"Your current journey may not be restored after leaving this page."} /></p>
           </div>
         </div>
       )}
@@ -172,14 +165,9 @@ useEffect(() => {
                 aria-hidden="true"
               />
 
-              <h3 className="font-semibold">
-                No saved journeys
-              </h3>
+              <h3 className="font-semibold"><GreenChargeTranslatedText text={"No saved journeys"} fallback={"No saved journeys"} /></h3>
 
-              <p className="text-sm text-muted">
-                Your calculated journeys will be
-                saved automatically on this browser.
-              </p>
+              <p className="text-sm text-muted"><GreenChargeTranslatedText text={"Your calculated journeys will be saved automatically on this browser."} fallback={"Your calculated journeys will be saved automatically on this browser."} /></p>
             </div>
           )}
 
@@ -214,9 +202,7 @@ useEffect(() => {
                           aria-hidden="true"
                         />
 
-                        <span className="font-semibold">
-                          Saved journey
-                        </span>
+                        <span className="font-semibold"><GreenChargeTranslatedText text={"Saved journey"} fallback={"Saved journey"} /></span>
                       </div>
 
                       <div className="flex flex-wrap gap-2">
@@ -225,9 +211,7 @@ useEffect(() => {
                             <CheckCircle2
                               size={14}
                               aria-hidden="true"
-                            />
-                            Active journey
-                          </span>
+                            /><GreenChargeTranslatedText text={"Active journey"} fallback={"Active journey"} /></span>
                         )}
 
                         <span
@@ -251,9 +235,7 @@ useEffect(() => {
                         />
 
                         <div className="min-w-0">
-                          <p className="text-xs text-muted">
-                            Origin
-                          </p>
+                          <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Origin"} fallback={"Origin"} /></p>
 
                           <p className="mt-1 wrap-break-word text-sm font-semibold">
                             {journey.form.origin?.displayName ??
@@ -270,9 +252,7 @@ useEffect(() => {
                         />
 
                         <div className="min-w-0">
-                          <p className="text-xs text-muted">
-                            Destination
-                          </p>
+                          <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Destination"} fallback={"Destination"} /></p>
 
                           <p className="mt-1 wrap-break-word text-sm font-semibold">
                             {journey.form.destination?.displayName ??
@@ -288,9 +268,7 @@ useEffect(() => {
                           <CalendarDays
                             size={15}
                             aria-hidden="true"
-                          />
-                          Departure
-                        </dt>
+                          /><GreenChargeTranslatedText text={"Departure"} fallback={"Departure"} /></dt>
 
                         <dd className="mt-2 wrap-break-word text-sm font-semibold">
                           {formatDateTime(
@@ -305,9 +283,7 @@ useEffect(() => {
                           <Zap
                             size={15}
                             aria-hidden="true"
-                          />
-                          Charging stops
-                        </dt>
+                          /><GreenChargeTranslatedText text={"Charging stops"} fallback={"Charging stops"} /></dt>
 
                         <dd className="mt-2 text-sm font-semibold">
                           {journey.plan.chargingStops.length}
@@ -315,9 +291,7 @@ useEffect(() => {
                       </div>
                     </dl>
 
-                    <p className="text-xs text-muted">
-                      Calculated:
-                      {' '}
+                    <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Calculated:"} fallback={"Calculated:"} />{' '}
                       {formatDateTime(
                         journey.plan.calculatedAt,
                         language,
@@ -332,11 +306,7 @@ useEffect(() => {
                           aria-hidden="true"
                         />
 
-                        <p className="text-sm">
-                          The planned departure time
-                          has passed. Update the departure
-                          and recalculate before travelling.
-                        </p>
+                        <p className="text-sm"><GreenChargeTranslatedText text={"The planned departure time has passed. Update the departure and recalculate before travelling."} fallback={"The planned departure time has passed. Update the departure and recalculate before travelling."} /></p>
                       </div>
                     )}
 
@@ -369,25 +339,15 @@ useEffect(() => {
                           <Trash2
                             size={18}
                             aria-hidden="true"
-                          />
-
-                          Delete
-                        </button>
+                          /><GreenChargeTranslatedText text={"Delete"} fallback={"Delete"} /></button>
                       </div>
                     )}
 
                     {confirming && (
                       <div className="flex flex-col gap-3 rounded-lg border border-danger/40 bg-danger/5 p-4">
-                        <h4 className="font-semibold">
-                          Delete saved journey?
-                        </h4>
+                        <h4 className="font-semibold"><GreenChargeTranslatedText text={"Delete saved journey?"} fallback={"Delete saved journey?"} /></h4>
 
-                        <p className="text-sm text-muted">
-                          The saved route and charging
-                          schedule will be removed.
-                          Existing reservations will
-                          not be cancelled.
-                        </p>
+                        <p className="text-sm text-muted"><GreenChargeTranslatedText text={"The saved route and charging schedule will be removed. Existing reservations will not be cancelled."} fallback={"The saved route and charging schedule will be removed. Existing reservations will not be cancelled."} /></p>
 
                         <div className="flex flex-wrap gap-3">
                           <button
@@ -396,9 +356,7 @@ useEffect(() => {
                             onClick={() =>
                               setPendingDeleteId(null)
                             }
-                          >
-                            Keep journey
-                          </button>
+                          ><GreenChargeTranslatedText text={"Keep journey"} fallback={"Keep journey"} /></button>
 
                           <button
                             type="button"
@@ -407,9 +365,7 @@ useEffect(() => {
                             onClick={() =>
                               confirmDelete(journey.id)
                             }
-                          >
-                            Confirm deletion
-                          </button>
+                          ><GreenChargeTranslatedText text={"Confirm deletion"} fallback={"Confirm deletion"} /></button>
                         </div>
                       </div>
                     )}
@@ -427,24 +383,12 @@ useEffect(() => {
             />
 
             <div className="flex min-w-0 flex-col gap-2">
-              <p>
-                Journeys are stored locally in this
-                browser. Clearing application data
-                will remove saved journeys.
-              </p>
+              <p><GreenChargeTranslatedText text={"Journeys are stored locally in this browser. Clearing application data will remove saved journeys."} fallback={"Journeys are stored locally in this browser. Clearing application data will remove saved journeys."} /></p>
 
-              <p>
-                A maximum of {MAXIMUM_SAVED_JOURNEYS}
-                {' '}journeys is retained. Saving additional
-                journeys replaces the oldest saved plan.
-              </p>
+              <p><GreenChargeTranslatedText text={"A maximum of"} fallback={"A maximum of "} />{MAXIMUM_SAVED_JOURNEYS}
+                {' '}<GreenChargeTranslatedText text={"journeys is retained. Saving additional journeys replaces the oldest saved plan."} fallback={"journeys is retained. Saving additional journeys replaces the oldest saved plan."} /></p>
 
-              <p>
-                Saved energy forecasts and reservation
-                availability reflect the original
-                calculation time. Current availability
-                must be checked before booking.
-              </p>
+              <p><GreenChargeTranslatedText text={"Saved energy forecasts and reservation availability reflect the original calculation time. Current availability must be checked before booking."} fallback={"Saved energy forecasts and reservation availability reflect the original calculation time. Current availability must be checked before booking."} /></p>
             </div>
           </div>
         </div>

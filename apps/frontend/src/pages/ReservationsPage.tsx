@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../i18n/TranslatedText';
 
 import {
   useEffect,
@@ -151,13 +152,9 @@ function StationPicker({
             <h2
               id="reservation-station-picker-heading"
               className="text-lg font-semibold"
-            >
-              Choose charging station
-            </h2>
+            ><GreenChargeTranslatedText text={"Choose charging station"} fallback={"Choose charging station"} /></h2>
 
-            <p className="mt-1 text-sm text-muted">
-              Search by station name, city or operator.
-            </p>
+            <p className="mt-1 text-sm text-muted"><GreenChargeTranslatedText text={"Search by station name, city or operator."} fallback={"Search by station name, city or operator."} /></p>
           </div>
 
           <button
@@ -193,9 +190,7 @@ function StationPicker({
             type="submit"
             className="app-button-primary min-h-11"
           >
-            <Search size={18} aria-hidden="true" />
-            Search
-          </button>
+            <Search size={18} aria-hidden="true" /><GreenChargeTranslatedText text={"Search"} fallback={"Search"} /></button>
         </form>
 
         {catalogue.status === 'loading' && (
@@ -209,9 +204,7 @@ function StationPicker({
               aria-hidden="true"
             />
 
-            <span className="text-sm">
-              Loading charging stations…
-            </span>
+            <span className="text-sm"><GreenChargeTranslatedText text={"Loading charging stations…"} fallback={"Loading charging stations…"} /></span>
           </div>
         )}
 
@@ -220,37 +213,29 @@ function StationPicker({
             <AlertTriangle size={18} aria-hidden="true" />
 
             <div className="space-y-2">
-              <p className="text-sm">
-                Unable to load charging stations.
-              </p>
+              <p className="text-sm"><GreenChargeTranslatedText text={"Unable to load charging stations."} fallback={"Unable to load charging stations."} /></p>
 
               <button
                 type="button"
                 className="app-button"
                 onClick={catalogue.refresh}
-              >
-                Try again
-              </button>
+              ><GreenChargeTranslatedText text={"Try again"} fallback={"Try again"} /></button>
             </div>
           </div>
         )}
 
         {catalogue.status === 'success' &&
           chargers.length === 0 && (
-            <p className="rounded-xl border border-dashed border-line p-6 text-center text-sm text-muted">
-              No matching charging stations found.
-            </p>
+            <p className="rounded-xl border border-dashed border-line p-6 text-center text-sm text-muted"><GreenChargeTranslatedText text={"No matching charging stations found."} fallback={"No matching charging stations found."} /></p>
           )}
 
         {catalogue.status === 'success' &&
           chargers.length > 0 && (
             <>
-              <p role="status" className="text-sm text-muted">
-                Showing {offset + 1}–
+              <p role="status" className="text-sm text-muted"><GreenChargeTranslatedText text={"Showing"} fallback={"Showing "} />{offset + 1}–
                 {Math.min(offset + chargers.length, total)}
-                {' of '}
-                {total} stations
-              </p>
+                {<GreenChargeTranslatedText text={"of"} fallback={" of "} />}
+                {total}<GreenChargeTranslatedText text={"stations"} fallback={" stations"} /></p>
 
               <ul className="space-y-2">
                 {chargers.map((charger) => {
@@ -361,13 +346,10 @@ function StationPicker({
                       )
                     }
                   >
-                    <ChevronLeft size={17} aria-hidden="true" />
-                    Previous
-                  </button>
+                    <ChevronLeft size={17} aria-hidden="true" /><GreenChargeTranslatedText text={"Previous"} fallback={"Previous"} /></button>
 
-                  <span className="text-xs text-muted">
-                    Page {Math.floor(offset / SEARCH_PAGE_SIZE) + 1}
-                    {' of '}
+                  <span className="text-xs text-muted"><GreenChargeTranslatedText text={"Page"} fallback={"Page "} />{Math.floor(offset / SEARCH_PAGE_SIZE) + 1}
+                    {<GreenChargeTranslatedText text={"of"} fallback={" of "} />}
                     {Math.ceil(total / SEARCH_PAGE_SIZE)}
                   </span>
 
@@ -378,9 +360,7 @@ function StationPicker({
                     onClick={() =>
                       setOffset(offset + SEARCH_PAGE_SIZE)
                     }
-                  >
-                    Next
-                    <ChevronRight size={17} aria-hidden="true" />
+                  ><GreenChargeTranslatedText text={"Next"} fallback={"Next"} /><ChevronRight size={17} aria-hidden="true" />
                   </button>
                 </nav>
               )}
@@ -717,15 +697,9 @@ export function ReservationsPage() {
       <section className="app-hero space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0 flex-1">
-            <h1 className="text-2xl font-bold sm:text-3xl">
-              Reservations
-            </h1>
+            <h1 className="text-2xl font-bold sm:text-3xl"><GreenChargeTranslatedText text={"Reservations"} fallback={"Reservations"} /></h1>
 
-            <p className="mt-3 max-w-2xl text-sm text-muted sm:text-base">
-              Plan your charging sessions, check
-              reservation availability and manage
-              your demonstration bookings.
-            </p>
+            <p className="mt-3 max-w-2xl text-sm text-muted sm:text-base"><GreenChargeTranslatedText text={"Plan your charging sessions, check reservation availability and manage your demonstration bookings."} fallback={"Plan your charging sessions, check reservation availability and manage your demonstration bookings."} /></p>
           </div>
 
           <div className="rounded-2xl bg-primary/10 p-5 text-brand">
@@ -734,17 +708,11 @@ export function ReservationsPage() {
         </div>
 
         <div className="flex flex-wrap gap-2 text-xs">
-          <span className="rounded-lg border border-line bg-surface/70 px-3 py-2">
-            No registration required
-          </span>
+          <span className="rounded-lg border border-line bg-surface/70 px-3 py-2"><GreenChargeTranslatedText text={"No registration required"} fallback={"No registration required"} /></span>
 
-          <span className="rounded-lg border border-line bg-surface/70 px-3 py-2">
-            1–6 hour sessions
-          </span>
+          <span className="rounded-lg border border-line bg-surface/70 px-3 py-2"><GreenChargeTranslatedText text={"1–6 hour sessions"} fallback={"1–6 hour sessions"} /></span>
 
-          <span className="rounded-lg border border-line bg-surface/70 px-3 py-2">
-            Demonstration reservations
-          </span>
+          <span className="rounded-lg border border-line bg-surface/70 px-3 py-2"><GreenChargeTranslatedText text={"Demonstration reservations"} fallback={"Demonstration reservations"} /></span>
         </div>
       </section>
 
@@ -766,9 +734,7 @@ export function ReservationsPage() {
           disabled={reservations.isMutating}
           onClick={() => changeTab('create')}
         >
-          <CalendarCheck size={19} aria-hidden="true" />
-          New reservation
-        </button>
+          <CalendarCheck size={19} aria-hidden="true" /><GreenChargeTranslatedText text={"New reservation"} fallback={"New reservation"} /></button>
 
         <button
           type="button"
@@ -782,9 +748,7 @@ export function ReservationsPage() {
           disabled={reservations.isMutating}
           onClick={() => changeTab('list')}
         >
-          <CalendarDays size={19} aria-hidden="true" />
-          My reservations
-        </button>
+          <CalendarDays size={19} aria-hidden="true" /><GreenChargeTranslatedText text={"My reservations"} fallback={"My reservations"} /></button>
 
         <button
           type="button"
@@ -900,23 +864,16 @@ export function ReservationsPage() {
       {tab === 'create' && createSuccess && (
         <section className="app-card flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="font-semibold">
-              Reservation saved
-            </p>
+            <p className="font-semibold"><GreenChargeTranslatedText text={"Reservation saved"} fallback={"Reservation saved"} /></p>
 
-            <p className="mt-1 text-sm text-muted">
-              You can manage or cancel it
-              in My reservations.
-            </p>
+            <p className="mt-1 text-sm text-muted"><GreenChargeTranslatedText text={"You can manage or cancel it in My reservations."} fallback={"You can manage or cancel it in My reservations."} /></p>
           </div>
 
           <button
             type="button"
             className="app-button-primary min-h-11"
             onClick={() => changeTab('list')}
-          >
-            View my reservations
-          </button>
+          ><GreenChargeTranslatedText text={"View my reservations"} fallback={"View my reservations"} /></button>
         </section>
       )}
 
@@ -928,11 +885,7 @@ export function ReservationsPage() {
           <div className="status-message status-info">
             <Info size={18} aria-hidden="true" />
 
-            <p className="text-sm">
-              Your selected charging session continues
-              into the following day. Availability
-              includes both calendar dates.
-            </p>
+            <p className="text-sm"><GreenChargeTranslatedText text={"Your selected charging session continues into the following day. Availability includes both calendar dates."} fallback={"Your selected charging session continues into the following day. Availability includes both calendar dates."} /></p>
           </div>
         )}
 
@@ -944,29 +897,13 @@ export function ReservationsPage() {
             size={20}
             className="text-brand"
             aria-hidden="true"
-          />
+          /><GreenChargeTranslatedText text={"About reservations"} fallback={"About reservations"} /></h2>
 
-          About reservations
-        </h2>
+        <p className="text-sm text-muted"><GreenChargeTranslatedText text={"GreenChargeUK stores demonstration reservations independently of charging network operators. Creating a reservation does not guarantee access to a physical charging point."} fallback={"GreenChargeUK stores demonstration reservations independently of charging network operators. Creating a reservation does not guarantee access to a physical charging point."} /></p>
 
-        <p className="text-sm text-muted">
-          GreenChargeUK stores demonstration reservations
-          independently of charging network operators.
-          Creating a reservation does not guarantee access
-          to a physical charging point.
-        </p>
+        <p className="text-sm text-muted"><GreenChargeTranslatedText text={"Your reservations are linked to this browser profile using a securely generated local token. Clearing application storage may permanently remove access to previous reservations."} fallback={"Your reservations are linked to this browser profile using a securely generated local token. Clearing application storage may permanently remove access to previous reservations."} /></p>
 
-        <p className="text-sm text-muted">
-          Your reservations are linked to this browser
-          profile using a securely generated local token.
-          Clearing application storage may permanently
-          remove access to previous reservations.
-        </p>
-
-        <p className="text-sm text-muted">
-          No payments are collected and no personal
-          registration details are required.
-        </p>
+        <p className="text-sm text-muted"><GreenChargeTranslatedText text={"No payments are collected and no personal registration details are required."} fallback={"No payments are collected and no personal registration details are required."} /></p>
       </section>
 
       {pickerOpen && (

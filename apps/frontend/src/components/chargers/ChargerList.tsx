@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import {
   MapPin,
@@ -116,9 +117,7 @@ export default function ChargerList({
           aria-hidden="true"
         />
 
-        <p className="text-muted">
-          Loading charging stations...
-        </p>
+        <p className="text-muted"><GreenChargeTranslatedText text={"Loading charging stations..."} fallback={"Loading charging stations..."} /></p>
       </div>
     );
   }
@@ -137,14 +136,9 @@ export default function ChargerList({
           aria-hidden="true"
         />
 
-        <h2 className="text-xl font-bold">
-          No charging stations found
-        </h2>
+        <h2 className="text-xl font-bold"><GreenChargeTranslatedText text={"No charging stations found"} fallback={"No charging stations found"} /></h2>
 
-        <p className="text-muted">
-          Try changing your location,
-          search or filters.
-        </p>
+        <p className="text-muted"><GreenChargeTranslatedText text={"Try changing your location, search or filters."} fallback={"Try changing your location, search or filters."} /></p>
       </div>
     );
   }
@@ -313,9 +307,7 @@ export default function ChargerList({
 
               {!compact &&
                 charger.numberOfPoints !== null && (
-                  <p className="text-sm text-muted">
-                    Charging points:
-                    {' '}
+                  <p className="text-sm text-muted"><GreenChargeTranslatedText text={"Charging points:"} fallback={"Charging points:"} />{' '}
 
                     {formatNumber(
                       charger.numberOfPoints,
@@ -345,9 +337,7 @@ export default function ChargerList({
                       )}
                     </span>
 
-                    <span className="text-muted text-sm">
-                      Straight-line distance
-                    </span>
+                    <span className="text-muted text-sm"><GreenChargeTranslatedText text={"Straight-line distance"} fallback={"Straight-line distance"} /></span>
                   </div>
                 )}
 
@@ -355,18 +345,13 @@ export default function ChargerList({
 
               {!compact && charger.usageCost && (
                 <div className="rounded-lg bg-surface-secondary p-3">
-                  <p className="text-sm font-medium">
-                    Reported charging cost
-                  </p>
+                  <p className="text-sm font-medium"><GreenChargeTranslatedText text={"Reported charging cost"} fallback={"Reported charging cost"} /></p>
 
                   <p className="text-sm mt-1 wrap-break-word">
                     {charger.usageCost}
                   </p>
 
-                  <p className="text-muted text-xs mt-2">
-                    Verify current prices
-                    with the operator.
-                  </p>
+                  <p className="text-muted text-xs mt-2"><GreenChargeTranslatedText text={"Verify current prices with the operator."} fallback={"Verify current prices with the operator."} /></p>
                 </div>
               )}
 
@@ -383,10 +368,7 @@ export default function ChargerList({
                     onClick={() =>
                       onSelectCharger(charger)
                     }
-                  >
-                    View details
-
-                    <ChevronRight
+                  ><GreenChargeTranslatedText text={"View details"} fallback={"View details"} /><ChevronRight
                       size={18}
                       aria-hidden="true"
                     />

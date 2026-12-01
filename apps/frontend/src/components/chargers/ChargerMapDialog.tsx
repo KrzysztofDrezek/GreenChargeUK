@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import {
   Suspense,
@@ -117,9 +118,7 @@ export default function ChargerMapDialog({
           <h2
             id={titleId}
             className="text-xl font-bold"
-          >
-            Interactive Charging Map
-          </h2>
+          ><GreenChargeTranslatedText text={"Interactive Charging Map"} fallback={"Interactive Charging Map"} /></h2>
         </div>
 
         <button

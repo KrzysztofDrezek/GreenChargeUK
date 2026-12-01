@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import { useId } from 'react';
 
@@ -216,14 +217,9 @@ export function ReservationForm({
         </div>
 
         <div className="min-w-0">
-          <h2 id={headingId} className="text-lg font-semibold">
-            Create demo reservation
-          </h2>
+          <h2 id={headingId} className="text-lg font-semibold"><GreenChargeTranslatedText text={"Create demo reservation"} fallback={"Create demo reservation"} /></h2>
 
-          <p className="mt-1 text-sm text-muted">
-            Choose a charging station, start time
-            and session duration.
-          </p>
+          <p className="mt-1 text-sm text-muted"><GreenChargeTranslatedText text={"Choose a charging station, start time and session duration."} fallback={"Choose a charging station, start time and session duration."} /></p>
         </div>
       </div>
 
@@ -248,14 +244,9 @@ export function ReservationForm({
           />
 
           <div className="min-w-0 flex-1 space-y-2">
-            <p className="text-sm font-semibold">
-              Local reservation identity unavailable
-            </p>
+            <p className="text-sm font-semibold"><GreenChargeTranslatedText text={"Local reservation identity unavailable"} fallback={"Local reservation identity unavailable"} /></p>
 
-            <p className="text-xs">
-              Enable browser storage to create
-              and manage reservations.
-            </p>
+            <p className="text-xs"><GreenChargeTranslatedText text={"Enable browser storage to create and manage reservations."} fallback={"Enable browser storage to create and manage reservations."} /></p>
 
             {onRetryOwner && (
               <button
@@ -263,9 +254,7 @@ export function ReservationForm({
                 className="app-button min-h-11"
                 disabled={locked}
                 onClick={onRetryOwner}
-              >
-                Retry local storage
-              </button>
+              ><GreenChargeTranslatedText text={"Retry local storage"} fallback={"Retry local storage"} /></button>
             )}
           </div>
         </div>
@@ -278,16 +267,9 @@ export function ReservationForm({
           />
 
           <div>
-            <p className="font-medium">
-              Local reservation identity ready
-            </p>
+            <p className="font-medium"><GreenChargeTranslatedText text={"Local reservation identity ready"} fallback={"Local reservation identity ready"} /></p>
 
-            <p className="mt-1 text-xs text-muted">
-              No registration required. Reservations
-              belong to this browser profile.
-              Clearing browser data may remove access
-              to your reservations.
-            </p>
+            <p className="mt-1 text-xs text-muted"><GreenChargeTranslatedText text={"No registration required. Reservations belong to this browser profile. Clearing browser data may remove access to your reservations."} fallback={"No registration required. Reservations belong to this browser profile. Clearing browser data may remove access to your reservations."} /></p>
           </div>
         </div>
       )}
@@ -311,10 +293,7 @@ export function ReservationForm({
                 size={19}
                 className="text-brand"
                 aria-hidden="true"
-              />
-
-              Charging station
-            </h3>
+              /><GreenChargeTranslatedText text={"Charging station"} fallback={"Charging station"} /></h3>
 
             <button
               type="button"
@@ -334,10 +313,7 @@ export function ReservationForm({
                 size={20}
                 className="animate-spin text-brand motion-reduce:animate-none"
                 aria-hidden="true"
-              />
-
-              Loading charging station…
-            </div>
+              /><GreenChargeTranslatedText text={"Loading charging station…"} fallback={"Loading charging station…"} /></div>
           )}
 
           {chargerError && (
@@ -347,10 +323,7 @@ export function ReservationForm({
           )}
 
           {!confirmedCharger && !chargerLoading && !chargerError && (
-            <p className="text-sm text-muted">
-              Select a charging station before
-              creating a reservation.
-            </p>
+            <p className="text-sm text-muted"><GreenChargeTranslatedText text={"Select a charging station before creating a reservation."} fallback={"Select a charging station before creating a reservation."} /></p>
           )}
 
           {confirmedCharger && (
@@ -388,9 +361,7 @@ export function ReservationForm({
                 </span>
               </div>
 
-              <p className="text-xs text-muted">
-                Reported charging cost:
-                {' '}
+              <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Reported charging cost:"} fallback={"Reported charging cost:"} />{' '}
                 {confirmedCharger.usageCost || 'Not provided'}
               </p>
             </div>
@@ -411,15 +382,10 @@ export function ReservationForm({
               size={19}
               className="text-brand"
               aria-hidden="true"
-            />
-
-            Charging session
-          </h3>
+            /><GreenChargeTranslatedText text={"Charging session"} fallback={"Charging session"} /></h3>
 
           <div className="space-y-2">
-            <label htmlFor={startId} className="block text-sm font-medium">
-              Reservation start
-            </label>
+            <label htmlFor={startId} className="block text-sm font-medium"><GreenChargeTranslatedText text={"Reservation start"} fallback={"Reservation start"} /></label>
 
             <input
               id={startId}
@@ -447,11 +413,7 @@ export function ReservationForm({
               }}
             />
 
-            <p id={`${startId}-help`} className="text-xs text-muted">
-              UK local time (GMT/BST).
-              You can also select a start time
-              using the reservation calendar.
-            </p>
+            <p id={`${startId}-help`} className="text-xs text-muted"><GreenChargeTranslatedText text={"UK local time (GMT/BST). You can also select a start time using the reservation calendar."} fallback={"UK local time (GMT/BST). You can also select a start time using the reservation calendar."} /></p>
 
             {startError && (
               <p role="alert" className="text-sm text-danger">
@@ -463,9 +425,7 @@ export function ReservationForm({
           {/* DURATION */}
 
           <div className="space-y-2">
-            <p id={durationId} className="text-sm font-medium">
-              Charging duration
-            </p>
+            <p id={durationId} className="text-sm font-medium"><GreenChargeTranslatedText text={"Charging duration"} fallback={"Charging duration"} /></p>
 
             <div
               role="group"
@@ -503,10 +463,7 @@ export function ReservationForm({
               </p>
             )}
 
-            <p className="text-xs text-muted">
-              Reservations must last between
-              1 and 6 whole hours.
-            </p>
+            <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Reservations must last between 1 and 6 whole hours."} fallback={"Reservations must last between 1 and 6 whole hours."} /></p>
           </div>
 
           {/* SESSION SUMMARY */}
@@ -514,21 +471,21 @@ export function ReservationForm({
           {endsAt && (
             <dl className="space-y-2 rounded-lg bg-surface-secondary p-3 text-sm">
               <div className="flex flex-wrap justify-between gap-2">
-                <dt className="text-muted">Start</dt>
+                <dt className="text-muted"><GreenChargeTranslatedText text={"Start"} fallback={"Start"} /></dt>
                 <dd className="font-semibold">
                   {formatDateTime(values.startsAt, language)}
                 </dd>
               </div>
 
               <div className="flex flex-wrap justify-between gap-2">
-                <dt className="text-muted">End</dt>
+                <dt className="text-muted"><GreenChargeTranslatedText text={"End"} fallback={"End"} /></dt>
                 <dd className="font-semibold">
                   {formatDateTime(endsAt, language)}
                 </dd>
               </div>
 
               <div className="flex flex-wrap justify-between gap-2">
-                <dt className="text-muted">Duration</dt>
+                <dt className="text-muted"><GreenChargeTranslatedText text={"Duration"} fallback={"Duration"} /></dt>
                 <dd className="font-semibold">
                   {values.durationHours} h
                 </dd>
@@ -543,25 +500,15 @@ export function ReservationForm({
           <div role="alert" className="status-message status-warning">
             <AlertTriangle size={18} aria-hidden="true" />
 
-            <p className="text-sm">
-              Reservations are unavailable for this
-              charging station because its access
-              requirements cannot be verified.
-            </p>
+            <p className="text-sm"><GreenChargeTranslatedText text={"Reservations are unavailable for this charging station because its access requirements cannot be verified."} fallback={"Reservations are unavailable for this charging station because its access requirements cannot be verified."} /></p>
           </div>
         )}
 
         {requiresConfirmation && (
           <div className="space-y-3 rounded-xl border border-warning/40 bg-warning/5 p-4">
-            <h3 className="font-semibold">
-              Station access confirmation
-            </h3>
+            <h3 className="font-semibold"><GreenChargeTranslatedText text={"Station access confirmation"} fallback={"Station access confirmation"} /></h3>
 
-            <p className="text-sm text-muted">
-              This station has additional access
-              requirements. A demonstration
-              reservation does not grant access.
-            </p>
+            <p className="text-sm text-muted"><GreenChargeTranslatedText text={"This station has additional access requirements. A demonstration reservation does not grant access."} fallback={"This station has additional access requirements. A demonstration reservation does not grant access."} /></p>
 
             <label
               htmlFor={accessId}
@@ -580,11 +527,7 @@ export function ReservationForm({
                 }
               />
 
-              <span className="text-sm">
-                I confirm that I meet the membership,
-                prior arrangement or authorisation
-                requirements for this station.
-              </span>
+              <span className="text-sm"><GreenChargeTranslatedText text={"I confirm that I meet the membership, prior arrangement or authorisation requirements for this station."} fallback={"I confirm that I meet the membership, prior arrangement or authorisation requirements for this station."} /></span>
             </label>
 
             {getError('accessConfirmed') && (
@@ -607,9 +550,7 @@ export function ReservationForm({
                   aria-hidden="true"
                 />
 
-                <p className="text-sm">
-                  Checking selected session…
-                </p>
+                <p className="text-sm"><GreenChargeTranslatedText text={"Checking selected session…"} fallback={"Checking selected session…"} /></p>
               </div>
             ) : availabilityError ? (
               <div role="alert" className="status-message status-danger">
@@ -621,36 +562,25 @@ export function ReservationForm({
               <div className="status-message status-warning">
                 <AlertTriangle size={18} aria-hidden="true" />
 
-                <p className="text-sm">
-                  Select a valid future start time.
-                </p>
+                <p className="text-sm"><GreenChargeTranslatedText text={"Select a valid future start time."} fallback={"Select a valid future start time."} /></p>
               </div>
             ) : conflict ? (
               <div role="alert" className="status-message status-danger">
                 <AlertTriangle size={18} aria-hidden="true" />
 
-                <p className="text-sm">
-                  The selected session overlaps
-                  an existing demo reservation.
-                </p>
+                <p className="text-sm"><GreenChargeTranslatedText text={"The selected session overlaps an existing demo reservation."} fallback={"The selected session overlaps an existing demo reservation."} /></p>
               </div>
             ) : availabilityCovered ? (
               <div role="status" className="status-message status-success">
                 <CheckCircle2 size={18} aria-hidden="true" />
 
-                <p className="text-sm">
-                  The entire selected session is
-                  available for a demo reservation.
-                </p>
+                <p className="text-sm"><GreenChargeTranslatedText text={"The entire selected session is available for a demo reservation."} fallback={"The entire selected session is available for a demo reservation."} /></p>
               </div>
             ) : (
               <div className="status-message status-warning">
                 <Info size={18} aria-hidden="true" />
 
-                <p className="text-sm">
-                  Availability has not been verified
-                  for the entire selected session.
-                </p>
+                <p className="text-sm"><GreenChargeTranslatedText text={"Availability has not been verified for the entire selected session."} fallback={"Availability has not been verified for the entire selected session."} /></p>
               </div>
             )}
 
@@ -659,9 +589,7 @@ export function ReservationForm({
               className="app-button min-h-11 w-full"
               disabled={locked || availabilityLoading}
               onClick={onRefreshAvailability}
-            >
-              Refresh availability
-            </button>
+            ><GreenChargeTranslatedText text={"Refresh availability"} fallback={"Refresh availability"} /></button>
           </div>
         )}
 
@@ -676,28 +604,20 @@ export function ReservationForm({
             />
 
             <div className="min-w-0 space-y-2">
-              <p className="font-semibold">
-                Reservation could not be confirmed
-              </p>
+              <p className="font-semibold"><GreenChargeTranslatedText text={"Reservation could not be confirmed"} fallback={"Reservation could not be confirmed"} /></p>
 
               <p className="text-sm wrap-break-word">
                 {error}
               </p>
 
-              <p className="text-xs">
-                Check your reservations before trying
-                again, particularly after a connection
-                failure.
-              </p>
+              <p className="text-xs"><GreenChargeTranslatedText text={"Check your reservations before trying again, particularly after a connection failure."} fallback={"Check your reservations before trying again, particularly after a connection failure."} /></p>
 
               {onDismissMessage && (
                 <button
                   type="button"
                   className="app-button min-h-11"
                   onClick={onDismissMessage}
-                >
-                  Dismiss
-                </button>
+                ><GreenChargeTranslatedText text={"Dismiss"} fallback={"Dismiss"} /></button>
               )}
             </div>
           </div>
@@ -714,16 +634,13 @@ export function ReservationForm({
             />
 
             <div className="min-w-0 space-y-2">
-              <p className="font-semibold">
-                Demo reservation confirmed
-              </p>
+              <p className="font-semibold"><GreenChargeTranslatedText text={"Demo reservation confirmed"} fallback={"Demo reservation confirmed"} /></p>
 
               <p className="text-sm wrap-break-word">
                 {success.chargerName}
               </p>
 
-              <p className="text-sm font-semibold tabular-nums">
-                Reference: {success.bookingReference}
+              <p className="text-sm font-semibold tabular-nums"><GreenChargeTranslatedText text={"Reference:"} fallback={"Reference: "} />{success.bookingReference}
               </p>
 
               <p className="text-xs">
@@ -737,9 +654,7 @@ export function ReservationForm({
                   type="button"
                   className="app-button min-h-11"
                   onClick={onDismissMessage}
-                >
-                  Dismiss
-                </button>
+                ><GreenChargeTranslatedText text={"Dismiss"} fallback={"Dismiss"} /></button>
               )}
             </div>
           </div>
@@ -766,11 +681,7 @@ export function ReservationForm({
         </button>
 
         {!canSubmit && !isSubmitting && !success && (
-          <p className="text-center text-xs text-muted">
-            Confirm the station, future start time,
-            access requirements and session
-            availability to continue.
-          </p>
+          <p className="text-center text-xs text-muted"><GreenChargeTranslatedText text={"Confirm the station, future start time, access requirements and session availability to continue."} fallback={"Confirm the station, future start time, access requirements and session availability to continue."} /></p>
         )}
       </form>
     </section>

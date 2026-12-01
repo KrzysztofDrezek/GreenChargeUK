@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../i18n/TranslatedText';
 
 import { useId, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -182,22 +183,14 @@ export function SmartChargingPage() {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0 flex-1">
             <div className="mb-3 inline-flex items-center gap-2 rounded-lg border border-line bg-surface/70 px-3 py-2 text-xs font-medium">
-              <Leaf size={16} aria-hidden="true" />
-              Intelligent energy optimisation
-            </div>
+              <Leaf size={16} aria-hidden="true" /><GreenChargeTranslatedText text={"Intelligent energy optimisation"} fallback={"Intelligent energy optimisation"} /></div>
 
             <h1
               id={headingId}
               className="text-2xl font-bold sm:text-3xl"
-            >
-              Smart Charging
-            </h1>
+            ><GreenChargeTranslatedText text={"Smart Charging"} fallback={"Smart Charging"} /></h1>
 
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-              Find the best time to charge your electric
-              vehicle using available UK electricity
-              generation forecasts.
-            </p>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base"><GreenChargeTranslatedText text={"Find the best time to charge your electric vehicle using available UK electricity generation forecasts."} fallback={"Find the best time to charge your electric vehicle using available UK electricity generation forecasts."} /></p>
           </div>
 
           <div className="rounded-2xl border border-primary/20 bg-primary/10 p-5 text-brand">
@@ -237,14 +230,9 @@ export function SmartChargingPage() {
             </div>
 
             <div className="min-w-0">
-              <h2 className="text-lg font-semibold">
-                Configure your charging session
-              </h2>
+              <h2 className="text-lg font-semibold"><GreenChargeTranslatedText text={"Configure your charging session"} fallback={"Configure your charging session"} /></h2>
 
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                Select how many consecutive hours you
-                want to charge your vehicle.
-              </p>
+              <p className="mt-2 text-sm leading-relaxed text-muted"><GreenChargeTranslatedText text={"Select how many consecutive hours you want to charge your vehicle."} fallback={"Select how many consecutive hours you want to charge your vehicle."} /></p>
             </div>
           </div>
 
@@ -261,18 +249,11 @@ export function SmartChargingPage() {
               aria-hidden="true"
             />
 
-            <p className="text-sm leading-relaxed">
-              GreenChargeUK compares consecutive
-              half-hour forecast periods across the
-              next two days to identify the window
-              with the highest average clean energy share.
-            </p>
+            <p className="text-sm leading-relaxed"><GreenChargeTranslatedText text={"GreenChargeUK compares consecutive half-hour forecast periods across the next two days to identify the window with the highest average clean energy share."} fallback={"GreenChargeUK compares consecutive half-hour forecast periods across the next two days to identify the window with the highest average clean energy share."} /></p>
           </div>
 
           <div className="flex flex-col gap-3 rounded-xl border border-line bg-surface-secondary p-4">
-            <h3 className="font-semibold">
-              What counts as clean energy?
-            </h3>
+            <h3 className="font-semibold"><GreenChargeTranslatedText text={"What counts as clean energy?"} fallback={"What counts as clean energy?"} /></h3>
 
             <div className="flex flex-wrap gap-2">
               {[
@@ -292,12 +273,7 @@ export function SmartChargingPage() {
               ))}
             </div>
 
-            <p className="text-xs leading-relaxed text-muted">
-              Clean energy categories follow the
-              GreenChargeUK calculation methodology.
-              This is not a guarantee of zero-emission
-              electricity.
-            </p>
+            <p className="text-xs leading-relaxed text-muted"><GreenChargeTranslatedText text={"Clean energy categories follow the GreenChargeUK calculation methodology. This is not a guarantee of zero-emission electricity."} fallback={"Clean energy categories follow the GreenChargeUK calculation methodology. This is not a guarantee of zero-emission electricity."} /></p>
           </div>
         </section>
 
@@ -314,13 +290,9 @@ export function SmartChargingPage() {
             </div>
 
             <div className="min-w-0">
-              <h2 className="text-lg font-semibold">
-                Recommended charging window
-              </h2>
+              <h2 className="text-lg font-semibold"><GreenChargeTranslatedText text={"Recommended charging window"} fallback={"Recommended charging window"} /></h2>
 
-              <p className="mt-2 text-sm text-muted">
-                Optimised for your selected charging duration.
-              </p>
+              <p className="mt-2 text-sm text-muted"><GreenChargeTranslatedText text={"Optimised for your selected charging duration."} fallback={"Optimised for your selected charging duration."} /></p>
             </div>
           </div>
 
@@ -335,9 +307,7 @@ export function SmartChargingPage() {
                 aria-hidden="true"
               />
 
-              <p className="text-sm text-muted">
-                Analysing clean energy forecasts…
-              </p>
+              <p className="text-sm text-muted"><GreenChargeTranslatedText text={"Analysing clean energy forecasts…"} fallback={"Analysing clean energy forecasts…"} /></p>
             </div>
           )}
 
@@ -353,9 +323,7 @@ export function SmartChargingPage() {
               />
 
               <div className="flex min-w-0 flex-col gap-3">
-                <p className="font-semibold">
-                  Unable to update the charging forecast
-                </p>
+                <p className="font-semibold"><GreenChargeTranslatedText text={"Unable to update the charging forecast"} fallback={"Unable to update the charging forecast"} /></p>
 
                 <p className="text-sm">
                   {bestWindow.error?.message ??
@@ -366,9 +334,7 @@ export function SmartChargingPage() {
                   type="button"
                   className="app-button min-h-11"
                   onClick={bestWindow.refresh}
-                >
-                  Try again
-                </button>
+                ><GreenChargeTranslatedText text={"Try again"} fallback={"Try again"} /></button>
               </div>
             </div>
           )}
@@ -376,9 +342,7 @@ export function SmartChargingPage() {
           {window && (
             <div className="flex min-w-0 flex-col gap-5">
               <div className="flex flex-col gap-3 rounded-xl border border-primary/30 bg-primary/5 p-5">
-                <p className="text-sm font-medium text-muted">
-                  Average clean energy
-                </p>
+                <p className="text-sm font-medium text-muted"><GreenChargeTranslatedText text={"Average clean energy"} fallback={"Average clean energy"} /></p>
 
                 <p className="text-4xl font-bold text-brand tabular-nums">
                   {formatPercentage(
@@ -414,9 +378,7 @@ export function SmartChargingPage() {
 
               <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="flex min-w-0 flex-col gap-2 rounded-xl border border-line bg-surface-secondary p-4">
-                  <dt className="text-xs text-muted">
-                    Charging starts
-                  </dt>
+                  <dt className="text-xs text-muted"><GreenChargeTranslatedText text={"Charging starts"} fallback={"Charging starts"} /></dt>
 
                   <dd className="wrap-break-word font-semibold">
                     {formatDateTime(window.from, language)}
@@ -424,9 +386,7 @@ export function SmartChargingPage() {
                 </div>
 
                 <div className="flex min-w-0 flex-col gap-2 rounded-xl border border-line bg-surface-secondary p-4">
-                  <dt className="text-xs text-muted">
-                    Charging ends
-                  </dt>
+                  <dt className="text-xs text-muted"><GreenChargeTranslatedText text={"Charging ends"} fallback={"Charging ends"} /></dt>
 
                   <dd className="wrap-break-word font-semibold">
                     {formatDateTime(window.to, language)}
@@ -434,9 +394,7 @@ export function SmartChargingPage() {
                 </div>
 
                 <div className="flex flex-col gap-2 rounded-xl border border-line p-4">
-                  <dt className="text-xs text-muted">
-                    Charging duration
-                  </dt>
+                  <dt className="text-xs text-muted"><GreenChargeTranslatedText text={"Charging duration"} fallback={"Charging duration"} /></dt>
 
                   <dd className="font-semibold">
                     {window.durationHours}
@@ -448,9 +406,7 @@ export function SmartChargingPage() {
                 </div>
 
                 <div className="flex flex-col gap-2 rounded-xl border border-line p-4">
-                  <dt className="text-xs text-muted">
-                    Evaluated charging windows
-                  </dt>
+                  <dt className="text-xs text-muted"><GreenChargeTranslatedText text={"Evaluated charging windows"} fallback={"Evaluated charging windows"} /></dt>
 
                   <dd className="font-semibold tabular-nums">
                     {formatNumber(
@@ -502,18 +458,12 @@ export function SmartChargingPage() {
                   aria-hidden="true"
                 />
 
-                <p className="text-sm">
-                  No suitable consecutive charging
-                  window could be verified. Try a
-                  shorter duration or refresh forecasts.
-                </p>
+                <p className="text-sm"><GreenChargeTranslatedText text={"No suitable consecutive charging window could be verified. Try a shorter duration or refresh forecasts."} fallback={"No suitable consecutive charging window could be verified. Try a shorter duration or refresh forecasts."} /></p>
               </div>
             )}
 
           {bestWindow.data?.fetchedAt && (
-            <p className="text-xs leading-relaxed text-muted">
-              Forecast retrieved:
-              {' '}
+            <p className="text-xs leading-relaxed text-muted"><GreenChargeTranslatedText text={"Forecast retrieved:"} fallback={"Forecast retrieved:"} />{' '}
               {formatDateTime(
                 bestWindow.data.fetchedAt,
                 language,
@@ -530,15 +480,9 @@ export function SmartChargingPage() {
           </div>
 
           <div className="min-w-0">
-            <h2 className="text-lg font-semibold">
-              Reserve your smart charging session
-            </h2>
+            <h2 className="text-lg font-semibold"><GreenChargeTranslatedText text={"Reserve your smart charging session"} fallback={"Reserve your smart charging session"} /></h2>
 
-            <p className="mt-2 text-sm leading-relaxed text-muted">
-              Select a charging station and transfer
-              the recommended start time and duration
-              directly to the reservation system.
-            </p>
+            <p className="mt-2 text-sm leading-relaxed text-muted"><GreenChargeTranslatedText text={"Select a charging station and transfer the recommended start time and duration directly to the reservation system."} fallback={"Select a charging station and transfer the recommended start time and duration directly to the reservation system."} /></p>
           </div>
         </div>
 
@@ -546,10 +490,7 @@ export function SmartChargingPage() {
           <div className="status-message status-warning">
             <Info size={18} aria-hidden="true" />
 
-            <p className="text-sm">
-              A current, complete charging recommendation
-              is required before continuing.
-            </p>
+            <p className="text-sm"><GreenChargeTranslatedText text={"A current, complete charging recommendation is required before continuing."} fallback={"A current, complete charging recommendation is required before continuing."} /></p>
           </div>
         )}
 
@@ -563,9 +504,7 @@ export function SmartChargingPage() {
           <label
             htmlFor={searchId}
             className="text-sm font-semibold"
-          >
-            Search charging stations
-          </label>
+          ><GreenChargeTranslatedText text={"Search charging stations"} fallback={"Search charging stations"} /></label>
 
           <div className="flex flex-wrap gap-3">
             <input
@@ -584,16 +523,12 @@ export function SmartChargingPage() {
               className="app-button min-h-11"
               disabled={chargers.isLoading}
             >
-              <Search size={18} aria-hidden="true" />
-              Search
-            </button>
+              <Search size={18} aria-hidden="true" /><GreenChargeTranslatedText text={"Search"} fallback={"Search"} /></button>
           </div>
         </form>
 
         {chargers.isLoading && (
-          <p role="status" className="text-sm text-muted">
-            Searching charging stations…
-          </p>
+          <p role="status" className="text-sm text-muted"><GreenChargeTranslatedText text={"Searching charging stations…"} fallback={"Searching charging stations…"} /></p>
         )}
 
         {chargers.status === 'error' && (
@@ -601,17 +536,13 @@ export function SmartChargingPage() {
             <AlertTriangle size={18} aria-hidden="true" />
 
             <div className="flex flex-col gap-3">
-              <p className="text-sm">
-                Charging stations could not be retrieved.
-              </p>
+              <p className="text-sm"><GreenChargeTranslatedText text={"Charging stations could not be retrieved."} fallback={"Charging stations could not be retrieved."} /></p>
 
               <button
                 type="button"
                 className="app-button min-h-11"
                 onClick={chargers.refresh}
-              >
-                Try again
-              </button>
+              ><GreenChargeTranslatedText text={"Try again"} fallback={"Try again"} /></button>
             </div>
           </div>
         )}
@@ -619,10 +550,7 @@ export function SmartChargingPage() {
         {searchQuery &&
           chargers.status === 'success' &&
           stations.length === 0 && (
-            <p className="text-sm text-muted">
-              No matching charging stations found.
-              Try a different location.
-            </p>
+            <p className="text-sm text-muted"><GreenChargeTranslatedText text={"No matching charging stations found. Try a different location."} fallback={"No matching charging stations found. Try a different location."} /></p>
           )}
 
         {stations.length > 0 && (
@@ -630,9 +558,7 @@ export function SmartChargingPage() {
             <label
               htmlFor={chargerId}
               className="text-sm font-semibold"
-            >
-              Select a charging station
-            </label>
+            ><GreenChargeTranslatedText text={"Select a charging station"} fallback={"Select a charging station"} /></label>
 
             <select
               id={chargerId}
@@ -643,9 +569,7 @@ export function SmartChargingPage() {
                 setSelectionError(null);
               }}
             >
-              <option value="">
-                Choose a station…
-              </option>
+              <option value=""><GreenChargeTranslatedText text={"Choose a station…"} fallback={"Choose a station…"} /></option>
 
               {stations.map((station) => (
                 <option
@@ -663,10 +587,7 @@ export function SmartChargingPage() {
               ))}
             </select>
 
-            <p className="text-xs text-muted">
-              Showing {stations.length} matching stations.
-              Refine your search to find a specific charger.
-            </p>
+            <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Showing"} fallback={"Showing "} />{stations.length}<GreenChargeTranslatedText text={"matching stations. Refine your search to find a specific charger."} fallback={" matching stations. Refine your search to find a specific charger."} /></p>
           </div>
         )}
 
@@ -697,10 +618,7 @@ export function SmartChargingPage() {
 
             {selectedCharger.access?.bookingEligibility ===
               'confirmation_required' && (
-                <p className="text-sm text-warning">
-                  Access confirmation will be required
-                  before making a reservation.
-                </p>
+                <p className="text-sm text-warning"><GreenChargeTranslatedText text={"Access confirmation will be required before making a reservation."} fallback={"Access confirmation will be required before making a reservation."} /></p>
               )}
           </div>
         )}
@@ -724,25 +642,17 @@ export function SmartChargingPage() {
             }
             onClick={handleReservation}
           >
-            <CalendarCheck size={19} aria-hidden="true" />
-            Continue to reservation
-          </button>
+            <CalendarCheck size={19} aria-hidden="true" /><GreenChargeTranslatedText text={"Continue to reservation"} fallback={"Continue to reservation"} /></button>
 
           <button
             type="button"
             className="app-button min-h-11"
             onClick={() => navigate('/chargers')}
           >
-            <MapPin size={19} aria-hidden="true" />
-            Explore charging stations
-          </button>
+            <MapPin size={19} aria-hidden="true" /><GreenChargeTranslatedText text={"Explore charging stations"} fallback={"Explore charging stations"} /></button>
         </div>
 
-        <p className="text-xs leading-relaxed text-muted">
-          Current demonstration reservation availability
-          is checked on the next page. GreenChargeUK
-          reservations do not reserve physical charging points.
-        </p>
+        <p className="text-xs leading-relaxed text-muted"><GreenChargeTranslatedText text={"Current demonstration reservation availability is checked on the next page. GreenChargeUK reservations do not reserve physical charging points."} fallback={"Current demonstration reservation availability is checked on the next page. GreenChargeUK reservations do not reserve physical charging points."} /></p>
       </section>
 
       <div
@@ -758,28 +668,13 @@ export function SmartChargingPage() {
 
       <section className="app-card flex min-w-0 flex-col gap-3">
         <h2 className="flex items-center gap-2 font-semibold">
-          <Info size={20} aria-hidden="true" />
-          About smart charging
-        </h2>
+          <Info size={20} aria-hidden="true" /><GreenChargeTranslatedText text={"About smart charging"} fallback={"About smart charging"} /></h2>
 
-        <p className="text-sm leading-relaxed text-muted">
-          Recommendations are calculated using the
-          national UK electricity generation forecast.
-          Actual electricity supply at individual
-          charging stations may differ.
-        </p>
+        <p className="text-sm leading-relaxed text-muted"><GreenChargeTranslatedText text={"Recommendations are calculated using the national UK electricity generation forecast. Actual electricity supply at individual charging stations may differ."} fallback={"Recommendations are calculated using the national UK electricity generation forecast. Actual electricity supply at individual charging stations may differ."} /></p>
 
-        <p className="text-sm leading-relaxed text-muted">
-          The recommended window maximises the forecast
-          share of clean energy. It does not guarantee
-          the lowest charging price or live station
-          availability.
-        </p>
+        <p className="text-sm leading-relaxed text-muted"><GreenChargeTranslatedText text={"The recommended window maximises the forecast share of clean energy. It does not guarantee the lowest charging price or live station availability."} fallback={"The recommended window maximises the forecast share of clean energy. It does not guarantee the lowest charging price or live station availability."} /></p>
 
-        <p className="text-xs text-muted">
-          Data source: UK Carbon Intensity API.
-          All times are displayed using UK local time.
-        </p>
+        <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Data source: UK Carbon Intensity API. All times are displayed using UK local time."} fallback={"Data source: UK Carbon Intensity API. All times are displayed using UK local time."} /></p>
       </section>
     </div>
   );

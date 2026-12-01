@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import { useId } from 'react';
 
@@ -204,14 +205,9 @@ export function ReservationCalendar({
           </div>
 
           <div className="min-w-0">
-            <h2 id={headingId} className="text-lg font-semibold">
-              Reservation calendar
-            </h2>
+            <h2 id={headingId} className="text-lg font-semibold"><GreenChargeTranslatedText text={"Reservation calendar"} fallback={"Reservation calendar"} /></h2>
 
-            <p className="mt-1 text-sm text-muted">
-              Select a start time and check availability
-              for your entire charging session.
-            </p>
+            <p className="mt-1 text-sm text-muted"><GreenChargeTranslatedText text={"Select a start time and check availability for your entire charging session."} fallback={"Select a start time and check availability for your entire charging session."} /></p>
           </div>
         </div>
 
@@ -221,9 +217,7 @@ export function ReservationCalendar({
           disabled={disabled || isLoading || !chargerId}
           onClick={onRefresh}
         >
-          <RefreshCw size={17} aria-hidden="true" />
-          Refresh availability
-        </button>
+          <RefreshCw size={17} aria-hidden="true" /><GreenChargeTranslatedText text={"Refresh availability"} fallback={"Refresh availability"} /></button>
       </div>
 
       {/* DATE CONTROLS */}
@@ -232,9 +226,7 @@ export function ReservationCalendar({
         <label
           htmlFor={dateInputId}
           className="block text-sm font-medium"
-        >
-          Reservation date
-        </label>
+        ><GreenChargeTranslatedText text={"Reservation date"} fallback={"Reservation date"} /></label>
 
         <div className="flex flex-wrap items-center gap-2">
           <button
@@ -311,9 +303,7 @@ export function ReservationCalendar({
           {formatCalendarDate(date, locale)}
         </p>
 
-        <p className="text-xs text-muted">
-          All times use the UK timezone (GMT/BST).
-        </p>
+        <p className="text-xs text-muted"><GreenChargeTranslatedText text={"All times use the UK timezone (GMT/BST)."} fallback={"All times use the UK timezone (GMT/BST)."} /></p>
       </div>
 
       {/* STATION REQUIRED */}
@@ -322,10 +312,7 @@ export function ReservationCalendar({
         <div className="status-message status-info">
           <Info size={18} aria-hidden="true" />
 
-          <p className="text-sm">
-            Select a charging station to view
-            its reservation calendar.
-          </p>
+          <p className="text-sm"><GreenChargeTranslatedText text={"Select a charging station to view its reservation calendar."} fallback={"Select a charging station to view its reservation calendar."} /></p>
         </div>
       )}
 
@@ -342,9 +329,7 @@ export function ReservationCalendar({
             aria-hidden="true"
           />
 
-          <span className="text-sm">
-            Checking reservation availability…
-          </span>
+          <span className="text-sm"><GreenChargeTranslatedText text={"Checking reservation availability…"} fallback={"Checking reservation availability…"} /></span>
         </div>
       )}
 
@@ -364,9 +349,7 @@ export function ReservationCalendar({
               className="app-button"
               disabled={disabled}
               onClick={onRefresh}
-            >
-              Try again
-            </button>
+            ><GreenChargeTranslatedText text={"Try again"} fallback={"Try again"} /></button>
           </div>
         </div>
       )}
@@ -383,9 +366,7 @@ export function ReservationCalendar({
             }
           >
             <div className="rounded-xl border border-line bg-surface-secondary p-3">
-              <p className="text-xs text-muted">
-                Free future intervals
-              </p>
+              <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Free future intervals"} fallback={"Free future intervals"} /></p>
 
               <p className="mt-1 text-2xl font-bold text-success">
                 {calendar.availabilityKnown
@@ -395,9 +376,7 @@ export function ReservationCalendar({
             </div>
 
             <div className="rounded-xl border border-line bg-surface-secondary p-3">
-              <p className="text-xs text-muted">
-                Reserved future intervals
-              </p>
+              <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Reserved future intervals"} fallback={"Reserved future intervals"} /></p>
 
               <p className="mt-1 text-2xl font-bold text-danger">
                 {calendar.availabilityKnown
@@ -411,10 +390,7 @@ export function ReservationCalendar({
             <div className="status-message status-warning">
               <Info size={18} aria-hidden="true" />
 
-              <p className="text-sm">
-                Availability has not been verified
-                for the entire displayed day.
-              </p>
+              <p className="text-sm"><GreenChargeTranslatedText text={"Availability has not been verified for the entire displayed day."} fallback={"Availability has not been verified for the entire displayed day."} /></p>
             </div>
           )}
         </div>
@@ -451,12 +427,9 @@ export function ReservationCalendar({
       {calendar && !isLoading && !error && (
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-sm font-semibold">
-              Select your start time
-            </h3>
+            <h3 className="text-sm font-semibold"><GreenChargeTranslatedText text={"Select your start time"} fallback={"Select your start time"} /></h3>
 
-            <span className="text-xs text-muted">
-              Session duration: {durationHours} h
+            <span className="text-xs text-muted"><GreenChargeTranslatedText text={"Session duration:"} fallback={"Session duration: "} />{durationHours} h
             </span>
           </div>
 
@@ -550,11 +523,8 @@ export function ReservationCalendar({
           </div>
 
           {calendar.slots.length !== 48 && (
-            <p className="text-xs text-muted">
-              This day contains {calendar.slots.length}
-              {' '}half-hour intervals due to the
-              UK clock change.
-            </p>
+            <p className="text-xs text-muted"><GreenChargeTranslatedText text={"This day contains"} fallback={"This day contains "} />{calendar.slots.length}
+              {' '}<GreenChargeTranslatedText text={"half-hour intervals due to the UK clock change."} fallback={"half-hour intervals due to the UK clock change."} /></p>
           )}
         </div>
       )}
@@ -563,13 +533,11 @@ export function ReservationCalendar({
 
       {chargerId && selectedEndsAt && (
         <div className="rounded-xl border border-primary/30 bg-primary/5 p-4">
-          <h3 className="text-sm font-semibold">
-            Selected charging session
-          </h3>
+          <h3 className="text-sm font-semibold"><GreenChargeTranslatedText text={"Selected charging session"} fallback={"Selected charging session"} /></h3>
 
           <dl className="mt-3 space-y-2 text-sm">
             <div className="flex flex-wrap justify-between gap-2">
-              <dt className="text-muted">Starts</dt>
+              <dt className="text-muted"><GreenChargeTranslatedText text={"Starts"} fallback={"Starts"} /></dt>
 
               <dd className="font-semibold">
                 {getLondonDate(startsAt)}
@@ -579,7 +547,7 @@ export function ReservationCalendar({
             </div>
 
             <div className="flex flex-wrap justify-between gap-2">
-              <dt className="text-muted">Ends</dt>
+              <dt className="text-muted"><GreenChargeTranslatedText text={"Ends"} fallback={"Ends"} /></dt>
 
               <dd className="font-semibold">
                 {getLondonDate(selectedEndsAt)}
@@ -589,7 +557,7 @@ export function ReservationCalendar({
             </div>
 
             <div className="flex flex-wrap justify-between gap-2">
-              <dt className="text-muted">Duration</dt>
+              <dt className="text-muted"><GreenChargeTranslatedText text={"Duration"} fallback={"Duration"} /></dt>
 
               <dd className="font-semibold">
                 {durationHours} h
@@ -608,13 +576,7 @@ export function ReservationCalendar({
           aria-hidden="true"
         />
 
-        <p>
-          Calendar availability represents GreenChargeUK
-          demonstration reservations only. It does not
-          reflect live charging point occupancy.
-          Availability is checked again when a reservation
-          is submitted.
-        </p>
+        <p><GreenChargeTranslatedText text={"Calendar availability represents GreenChargeUK demonstration reservations only. It does not reflect live charging point occupancy. Availability is checked again when a reservation is submitted."} fallback={"Calendar availability represents GreenChargeUK demonstration reservations only. It does not reflect live charging point occupancy. Availability is checked again when a reservation is submitted."} /></p>
       </div>
     </section>
   );

@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 import { useId, useState } from 'react';
 
 import {
@@ -174,15 +175,9 @@ export function EmissionsCalculator({
             <h2
               id={`${id}-heading`}
               className="text-lg font-semibold"
-            >
-              EV charging emissions calculator
-            </h2>
+            ><GreenChargeTranslatedText text={"EV charging emissions calculator"} fallback={"EV charging emissions calculator"} /></h2>
 
-            <p className="mt-2 text-sm leading-relaxed text-muted">
-              Estimate electricity-related CO₂ emissions
-              using the daily UK electricity generation
-              forecast and your vehicle charging requirements.
-            </p>
+            <p className="mt-2 text-sm leading-relaxed text-muted"><GreenChargeTranslatedText text={"Estimate electricity-related CO₂ emissions using the daily UK electricity generation forecast and your vehicle charging requirements."} fallback={"Estimate electricity-related CO₂ emissions using the daily UK electricity generation forecast and your vehicle charging requirements."} /></p>
           </div>
         </div>
 
@@ -191,9 +186,7 @@ export function EmissionsCalculator({
           className="app-button min-h-11"
           onClick={reset}
         >
-          <RotateCcw size={17} aria-hidden="true" />
-          Reset calculator
-        </button>
+          <RotateCcw size={17} aria-hidden="true" /><GreenChargeTranslatedText text={"Reset calculator"} fallback={"Reset calculator"} /></button>
       </div>
 
       <div className="status-message status-info">
@@ -203,21 +196,13 @@ export function EmissionsCalculator({
           aria-hidden="true"
         />
 
-        <p className="text-sm leading-relaxed">
-          This calculator uses daily average electricity
-          generation percentages and predefined emission
-          factors. Results are estimates, not measured
-          emissions for a specific charging session.
-        </p>
+        <p className="text-sm leading-relaxed"><GreenChargeTranslatedText text={"This calculator uses daily average electricity generation percentages and predefined emission factors. Results are estimates, not measured emissions for a specific charging session."} fallback={"This calculator uses daily average electricity generation percentages and predefined emission factors. Results are estimates, not measured emissions for a specific charging session."} /></p>
       </div>
 
       {isStale && (
         <div role="alert" className="status-message status-warning">
           <AlertTriangle size={19} aria-hidden="true" />
-          <p className="text-sm">
-            Previously retrieved forecast data is being
-            used. The estimate may be outdated.
-          </p>
+          <p className="text-sm"><GreenChargeTranslatedText text={"Previously retrieved forecast data is being used. The estimate may be outdated."} fallback={"Previously retrieved forecast data is being used. The estimate may be outdated."} /></p>
         </div>
       )}
 
@@ -234,17 +219,13 @@ export function EmissionsCalculator({
               size={21}
               className="text-brand"
               aria-hidden="true"
-            />
-            Charging configuration
-          </h3>
+            /><GreenChargeTranslatedText text={"Charging configuration"} fallback={"Charging configuration"} /></h3>
 
           <div className="flex flex-col gap-2">
             <label
               htmlFor={`${id}-date`}
               className="text-sm font-semibold"
-            >
-              Electricity forecast date
-            </label>
+            ><GreenChargeTranslatedText text={"Electricity forecast date"} fallback={"Electricity forecast date"} /></label>
 
             <select
               id={`${id}-date`}
@@ -281,9 +262,7 @@ export function EmissionsCalculator({
               <label
                 htmlFor={`${id}-capacity`}
                 className="text-sm font-semibold"
-              >
-                Battery capacity (kWh)
-              </label>
+              ><GreenChargeTranslatedText text={"Battery capacity (kWh)"} fallback={"Battery capacity (kWh)"} /></label>
 
               <input
                 id={`${id}-capacity`}
@@ -304,9 +283,7 @@ export function EmissionsCalculator({
               <label
                 htmlFor={`${id}-efficiency`}
                 className="text-sm font-semibold"
-              >
-                Charging efficiency (%)
-              </label>
+              ><GreenChargeTranslatedText text={"Charging efficiency (%)"} fallback={"Charging efficiency (%)"} /></label>
 
               <input
                 id={`${id}-efficiency`}
@@ -327,9 +304,7 @@ export function EmissionsCalculator({
               <label
                 htmlFor={`${id}-starting`}
                 className="text-sm font-semibold"
-              >
-                Starting battery level (%)
-              </label>
+              ><GreenChargeTranslatedText text={"Starting battery level (%)"} fallback={"Starting battery level (%)"} /></label>
 
               <input
                 id={`${id}-starting`}
@@ -350,9 +325,7 @@ export function EmissionsCalculator({
               <label
                 htmlFor={`${id}-target`}
                 className="text-sm font-semibold"
-              >
-                Target battery level (%)
-              </label>
+              ><GreenChargeTranslatedText text={"Target battery level (%)"} fallback={"Target battery level (%)"} /></label>
 
               <input
                 id={`${id}-target`}
@@ -388,19 +361,12 @@ export function EmissionsCalculator({
             </div>
           )}
 
-          <p className="text-xs leading-relaxed text-muted">
-            Charging efficiency accounts for electricity
-            lost during charging. Battery capacity, target level
-            and efficiency are initialised from vehicle preferences.
-            Changes here do not modify your saved vehicle profile.
-          </p>
+          <p className="text-xs leading-relaxed text-muted"><GreenChargeTranslatedText text={"Charging efficiency accounts for electricity lost during charging. Battery capacity, target level and efficiency are initialised from vehicle preferences. Changes here do not modify your saved vehicle profile."} fallback={"Charging efficiency accounts for electricity lost during charging. Battery capacity, target level and efficiency are initialised from vehicle preferences. Changes here do not modify your saved vehicle profile."} /></p>
 
           {energy && (
             <dl className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-4">
               <div className="flex flex-wrap justify-between gap-2">
-                <dt className="text-sm text-muted">
-                  Energy added to battery
-                </dt>
+                <dt className="text-sm text-muted"><GreenChargeTranslatedText text={"Energy added to battery"} fallback={"Energy added to battery"} /></dt>
 
                 <dd className="font-semibold tabular-nums">
                   {number(energy.batteryEnergyKwh)} kWh
@@ -408,9 +374,7 @@ export function EmissionsCalculator({
               </div>
 
               <div className="flex flex-wrap justify-between gap-2">
-                <dt className="text-sm text-muted">
-                  Charging losses
-                </dt>
+                <dt className="text-sm text-muted"><GreenChargeTranslatedText text={"Charging losses"} fallback={"Charging losses"} /></dt>
 
                 <dd className="font-semibold tabular-nums">
                   {number(energy.chargingLossKwh)} kWh
@@ -418,9 +382,7 @@ export function EmissionsCalculator({
               </div>
 
               <div className="flex flex-wrap justify-between gap-2 border-t border-line pt-3">
-                <dt className="font-semibold">
-                  Electricity drawn from grid
-                </dt>
+                <dt className="font-semibold"><GreenChargeTranslatedText text={"Electricity drawn from grid"} fallback={"Electricity drawn from grid"} /></dt>
 
                 <dd className="font-bold text-brand tabular-nums">
                   {number(energy.gridEnergyKwh)} kWh
@@ -440,16 +402,12 @@ export function EmissionsCalculator({
               size={21}
               className="text-brand"
               aria-hidden="true"
-            />
-            Estimated charging emissions
-          </h3>
+            /><GreenChargeTranslatedText text={"Estimated charging emissions"} fallback={"Estimated charging emissions"} /></h3>
 
           {estimate && hasEstimate ? (
             <>
               <div className="flex flex-col gap-3 rounded-xl border border-primary/30 bg-primary/5 p-5">
-                <p className="text-sm font-medium text-muted">
-                  Total estimated emissions
-                </p>
+                <p className="text-sm font-medium text-muted"><GreenChargeTranslatedText text={"Total estimated emissions"} fallback={"Total estimated emissions"} /></p>
 
                 <p className="wrap-break-word text-3xl font-bold text-brand tabular-nums sm:text-4xl">
                   {number(estimate.totalEmissionsKg)}
@@ -457,17 +415,12 @@ export function EmissionsCalculator({
                   <span className="text-lg">kg CO₂</span>
                 </p>
 
-                <p className="text-xs leading-relaxed text-muted">
-                  Based on the daily forecast electricity mix
-                  for the selected date.
-                </p>
+                <p className="text-xs leading-relaxed text-muted"><GreenChargeTranslatedText text={"Based on the daily forecast electricity mix for the selected date."} fallback={"Based on the daily forecast electricity mix for the selected date."} /></p>
               </div>
 
               <dl className={twoColumnClass}>
                 <div className="flex min-w-0 flex-col gap-2 rounded-xl border border-line bg-surface-secondary p-4">
-                  <dt className="text-xs text-muted">
-                    Carbon intensity
-                  </dt>
+                  <dt className="text-xs text-muted"><GreenChargeTranslatedText text={"Carbon intensity"} fallback={"Carbon intensity"} /></dt>
 
                   <dd className="font-semibold tabular-nums">
                     {number(
@@ -477,9 +430,7 @@ export function EmissionsCalculator({
                 </div>
 
                 <div className="flex min-w-0 flex-col gap-2 rounded-xl border border-line bg-surface-secondary p-4">
-                  <dt className="text-xs text-muted">
-                    Forecast coverage
-                  </dt>
+                  <dt className="text-xs text-muted"><GreenChargeTranslatedText text={"Forecast coverage"} fallback={"Forecast coverage"} /></dt>
 
                   <dd className="font-semibold tabular-nums">
                     {percentage(estimate.coveragePercentage)}
@@ -488,9 +439,7 @@ export function EmissionsCalculator({
 
                 <div className="flex min-w-0 flex-col gap-2 rounded-xl border border-primary/20 bg-primary/5 p-4">
                   <dt className="flex items-center gap-2 text-xs text-muted">
-                    <Leaf size={15} aria-hidden="true" />
-                    Clean energy
-                  </dt>
+                    <Leaf size={15} aria-hidden="true" /><GreenChargeTranslatedText text={"Clean energy"} fallback={"Clean energy"} /></dt>
 
                   <dd className="font-semibold tabular-nums">
                     {number(estimate.cleanEnergyKwh)} kWh
@@ -499,9 +448,7 @@ export function EmissionsCalculator({
 
                 <div className="flex min-w-0 flex-col gap-2 rounded-xl border border-line p-4">
                   <dt className="flex items-center gap-2 text-xs text-muted">
-                    <Zap size={15} aria-hidden="true" />
-                    Other energy
-                  </dt>
+                    <Zap size={15} aria-hidden="true" /><GreenChargeTranslatedText text={"Other energy"} fallback={"Other energy"} /></dt>
 
                   <dd className="font-semibold tabular-nums">
                     {number(estimate.otherEnergyKwh)} kWh
@@ -531,9 +478,7 @@ export function EmissionsCalculator({
 
           {estimate && estimate.warnings.length > 0 && (
             <div className="flex flex-col gap-2 rounded-xl border border-line bg-surface-secondary p-4">
-              <p className="text-sm font-semibold">
-                Estimation notes
-              </p>
+              <p className="text-sm font-semibold"><GreenChargeTranslatedText text={"Estimation notes"} fallback={"Estimation notes"} /></p>
 
               {estimate.warnings.map((warning) => (
                 <p
@@ -551,15 +496,9 @@ export function EmissionsCalculator({
       {estimate && hasEstimate && (
         <div className="flex min-w-0 flex-col gap-4">
           <div>
-            <h3 className="font-semibold">
-              Emissions by electricity source
-            </h3>
+            <h3 className="font-semibold"><GreenChargeTranslatedText text={"Emissions by electricity source"} fallback={"Emissions by electricity source"} /></h3>
 
-            <p className="mt-2 text-sm leading-relaxed text-muted">
-              Electricity consumption and estimated
-              emissions allocated proportionally
-              across the selected daily generation mix.
-            </p>
+            <p className="mt-2 text-sm leading-relaxed text-muted"><GreenChargeTranslatedText text={"Electricity consumption and estimated emissions allocated proportionally across the selected daily generation mix."} fallback={"Electricity consumption and estimated emissions allocated proportionally across the selected daily generation mix."} /></p>
           </div>
 
           <div
@@ -571,18 +510,10 @@ export function EmissionsCalculator({
             <table className="w-full border-collapse text-sm">
               <thead className="bg-surface-secondary">
                 <tr>
-                  <th scope="col" className="p-3 text-left">
-                    Source
-                  </th>
-                  <th scope="col" className="p-3 text-right">
-                    Mix (%)
-                  </th>
-                  <th scope="col" className="p-3 text-right">
-                    Energy (kWh)
-                  </th>
-                  <th scope="col" className="p-3 text-right">
-                    Factor (g/kWh)
-                  </th>
+                  <th scope="col" className="p-3 text-left"><GreenChargeTranslatedText text={"Source"} fallback={"Source"} /></th>
+                  <th scope="col" className="p-3 text-right"><GreenChargeTranslatedText text={"Mix (%)"} fallback={"Mix (%)"} /></th>
+                  <th scope="col" className="p-3 text-right"><GreenChargeTranslatedText text={"Energy (kWh)"} fallback={"Energy (kWh)"} /></th>
+                  <th scope="col" className="p-3 text-right"><GreenChargeTranslatedText text={"Factor (g/kWh)"} fallback={"Factor (g/kWh)"} /></th>
                   <th scope="col" className="p-3 text-right">
                     CO₂ (kg)
                   </th>
@@ -632,9 +563,7 @@ export function EmissionsCalculator({
 
               <tfoot className="border-t border-line bg-surface-secondary font-semibold">
                 <tr>
-                  <th scope="row" className="p-3 text-left">
-                    Total
-                  </th>
+                  <th scope="row" className="p-3 text-left"><GreenChargeTranslatedText text={"Total"} fallback={"Total"} /></th>
 
                   <td className="p-3 text-right">
                     100%
@@ -657,15 +586,10 @@ export function EmissionsCalculator({
           </div>
 
           <div className="flex flex-col gap-3">
-            <h4 className="text-sm font-semibold">
-              Contribution to total emissions
-            </h4>
+            <h4 className="text-sm font-semibold"><GreenChargeTranslatedText text={"Contribution to total emissions"} fallback={"Contribution to total emissions"} /></h4>
 
             {estimate.totalEmissionsGrams === 0 && (
-              <p className="text-sm text-muted">
-                The selected mix produces zero estimated
-                operational emissions under this model.
-              </p>
+              <p className="text-sm text-muted"><GreenChargeTranslatedText text={"The selected mix produces zero estimated operational emissions under this model."} fallback={"The selected mix produces zero estimated operational emissions under this model."} /></p>
             )}
 
             {estimate.breakdown
@@ -714,15 +638,9 @@ export function EmissionsCalculator({
                 size={20}
                 className="text-brand"
                 aria-hidden="true"
-              />
-              Compare forecast days
-            </h3>
+              /><GreenChargeTranslatedText text={"Compare forecast days"} fallback={"Compare forecast days"} /></h3>
 
-            <p className="mt-2 text-sm leading-relaxed text-muted">
-              Compare estimated emissions for the
-              same electricity consumption on each day.
-              Complete forecasts are prioritised.
-            </p>
+            <p className="mt-2 text-sm leading-relaxed text-muted"><GreenChargeTranslatedText text={"Compare estimated emissions for the same electricity consumption on each day. Complete forecasts are prioritised."} fallback={"Compare estimated emissions for the same electricity consumption on each day. Complete forecasts are prioritised."} /></p>
           </div>
 
           <div
@@ -779,15 +697,11 @@ export function EmissionsCalculator({
 
                   {isLowest && (
                     <span className="flex items-center gap-2 text-xs font-semibold text-brand">
-                      <Leaf size={15} aria-hidden="true" />
-                      Lowest estimate among preferred forecasts
-                    </span>
+                      <Leaf size={15} aria-hidden="true" /><GreenChargeTranslatedText text={"Lowest estimate among preferred forecasts"} fallback={"Lowest estimate among preferred forecasts"} /></span>
                   )}
 
                   {isSelected && (
-                    <span className="text-xs font-semibold">
-                      Selected day
-                    </span>
+                    <span className="text-xs font-semibold"><GreenChargeTranslatedText text={"Selected day"} fallback={"Selected day"} /></span>
                   )}
                 </button>
               );
@@ -816,15 +730,9 @@ export function EmissionsCalculator({
           className="rounded-xl border border-line bg-surface-secondary p-4"
         >
           <div className="flex flex-col gap-4">
-            <h3 className="font-semibold">
-              Fixed emission factors
-            </h3>
+            <h3 className="font-semibold"><GreenChargeTranslatedText text={"Fixed emission factors"} fallback={"Fixed emission factors"} /></h3>
 
-            <p className="text-sm leading-relaxed text-muted">
-              Each electricity source is assigned a fixed
-              carbon emission factor in grams of CO₂
-              per kilowatt-hour of electricity.
-            </p>
+            <p className="text-sm leading-relaxed text-muted"><GreenChargeTranslatedText text={"Each electricity source is assigned a fixed carbon emission factor in grams of CO₂ per kilowatt-hour of electricity."} fallback={"Each electricity source is assigned a fixed carbon emission factor in grams of CO₂ per kilowatt-hour of electricity."} /></p>
 
             <dl className="flex flex-col gap-3">
               {Object.entries(EMISSION_FACTORS).map(
@@ -847,35 +755,21 @@ export function EmissionsCalculator({
               )}
             </dl>
 
-            <p className="text-sm leading-relaxed text-muted">
-              Imported electricity and other generation
-              sources use a simplified fixed factor
-              of 300 gCO₂/kWh.
-            </p>
+            <p className="text-sm leading-relaxed text-muted"><GreenChargeTranslatedText text={"Imported electricity and other generation sources use a simplified fixed factor of 300 gCO₂/kWh."} fallback={"Imported electricity and other generation sources use a simplified fixed factor of 300 gCO₂/kWh."} /></p>
 
-            <p className="text-sm leading-relaxed text-muted">
-              Zero-valued factors represent the operational
-              generation assumptions of this model,
-              not zero lifecycle emissions.
-            </p>
+            <p className="text-sm leading-relaxed text-muted"><GreenChargeTranslatedText text={"Zero-valued factors represent the operational generation assumptions of this model, not zero lifecycle emissions."} fallback={"Zero-valued factors represent the operational generation assumptions of this model, not zero lifecycle emissions."} /></p>
 
             <div className="rounded-lg border border-line bg-surface p-3">
-              <p className="text-sm font-semibold">
-                Calculation formula
-              </p>
+              <p className="text-sm font-semibold"><GreenChargeTranslatedText text={"Calculation formula"} fallback={"Calculation formula"} /></p>
 
-              <p className="mt-2 wrap-break-word text-sm">
-                CO₂ (kg) = Σ (grid energy × source share
-                ÷ 100 × emission factor) ÷ 1000
-              </p>
+              <p className="mt-2 wrap-break-word text-sm"><GreenChargeTranslatedText text={"CO₂ (kg) = Σ (grid energy × source share ÷ 100 × emission factor) ÷ 1000"} fallback={"CO₂ (kg) = Σ (grid energy × source share ÷ 100 × emission factor) ÷ 1000"} /></p>
             </div>
 
             <p className="text-xs leading-relaxed text-muted">
               {EMISSIONS_METHODOLOGY.disclaimer}
             </p>
 
-            <p className="text-xs text-muted">
-              Model version: {EMISSIONS_METHODOLOGY.version}
+            <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Model version:"} fallback={"Model version: "} />{EMISSIONS_METHODOLOGY.version}
             </p>
 
             <a
@@ -883,9 +777,7 @@ export function EmissionsCalculator({
               target="_blank"
               rel="noopener noreferrer"
               className="self-start text-sm font-medium text-brand underline"
-            >
-              UK Carbon Intensity methodology
-            </a>
+            ><GreenChargeTranslatedText text={"UK Carbon Intensity methodology"} fallback={"UK Carbon Intensity methodology"} /></a>
           </div>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import {
   useCallback,
@@ -119,9 +120,7 @@ export function AppLayout() {
       <a
         href="#main-content"
         className="skip-link"
-      >
-        Skip to main content
-      </a>
+      ><GreenChargeTranslatedText text={"Skip to main content"} fallback={"Skip to main content"} /></a>
 
       <div className="app-layout">
 

@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import { useId, useState } from 'react';
 
@@ -170,9 +171,7 @@ function ReservationCard({
         }
       >
         <div className="rounded-lg bg-surface-secondary p-3">
-          <dt className="text-xs text-muted">
-            Session starts
-          </dt>
+          <dt className="text-xs text-muted"><GreenChargeTranslatedText text={"Session starts"} fallback={"Session starts"} /></dt>
 
           <dd className="mt-1 wrap-break-word text-sm font-semibold">
             {formatDateTime(
@@ -183,9 +182,7 @@ function ReservationCard({
         </div>
 
         <div className="rounded-lg bg-surface-secondary p-3">
-          <dt className="text-xs text-muted">
-            Session ends
-          </dt>
+          <dt className="text-xs text-muted"><GreenChargeTranslatedText text={"Session ends"} fallback={"Session ends"} /></dt>
 
           <dd className="mt-1 wrap-break-word text-sm font-semibold">
             {formatDateTime(
@@ -197,9 +194,7 @@ function ReservationCard({
 
         <div className="rounded-lg bg-surface-secondary p-3">
           <dt className="flex items-center gap-2 text-xs text-muted">
-            <Clock size={15} aria-hidden="true" />
-            Duration
-          </dt>
+            <Clock size={15} aria-hidden="true" /><GreenChargeTranslatedText text={"Duration"} fallback={"Duration"} /></dt>
 
           <dd className="mt-1 text-sm font-semibold">
             {reservation.durationHours}
@@ -211,9 +206,7 @@ function ReservationCard({
         </div>
 
         <div className="rounded-lg bg-surface-secondary p-3">
-          <dt className="text-xs text-muted">
-            Reservation created
-          </dt>
+          <dt className="text-xs text-muted"><GreenChargeTranslatedText text={"Reservation created"} fallback={"Reservation created"} /></dt>
 
           <dd className="mt-1 wrap-break-word text-sm font-semibold">
             {formatDateTime(
@@ -225,9 +218,7 @@ function ReservationCard({
       </dl>
 
       {reservation.cancelledAt && (
-        <p className="text-xs text-muted">
-          Cancelled:
-          {' '}
+        <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Cancelled:"} fallback={"Cancelled:"} />{' '}
           {formatDateTime(
             reservation.cancelledAt,
             language,
@@ -242,10 +233,7 @@ function ReservationCard({
           aria-hidden="true"
         />
 
-        <p>
-          Demonstration reservation only.
-          No physical charging point is reserved.
-        </p>
+        <p><GreenChargeTranslatedText text={"Demonstration reservation only. No physical charging point is reserved."} fallback={"Demonstration reservation only. No physical charging point is reserved."} /></p>
       </div>
 
       {/* RESERVATION ACTIONS */}
@@ -260,9 +248,7 @@ function ReservationCard({
               onViewStation(reservation.chargerId)
             }
           >
-            <MapPin size={17} aria-hidden="true" />
-            View station
-          </button>
+            <MapPin size={17} aria-hidden="true" /><GreenChargeTranslatedText text={"View station"} fallback={"View station"} /></button>
         )}
 
         {cancellable && !confirming && (
@@ -273,9 +259,7 @@ function ReservationCard({
             aria-expanded={false}
             onClick={onRequestCancel}
           >
-            <X size={17} aria-hidden="true" />
-            Cancel reservation
-          </button>
+            <X size={17} aria-hidden="true" /><GreenChargeTranslatedText text={"Cancel reservation"} fallback={"Cancel reservation"} /></button>
         )}
       </div>
 
@@ -297,23 +281,14 @@ function ReservationCard({
               <h4
                 id={confirmationId}
                 className="font-semibold"
-              >
-                Cancel this reservation?
-              </h4>
+              ><GreenChargeTranslatedText text={"Cancel this reservation?"} fallback={"Cancel this reservation?"} /></h4>
 
-              <p className="mt-1 text-sm text-muted">
-                This will release the reserved time
-                in GreenChargeUK. The reservation
-                will remain in your history.
-              </p>
+              <p className="mt-1 text-sm text-muted"><GreenChargeTranslatedText text={"This will release the reserved time in GreenChargeUK. The reservation will remain in your history."} fallback={"This will release the reserved time in GreenChargeUK. The reservation will remain in your history."} /></p>
             </div>
           </div>
 
           {!cancellable && (
-            <p role="alert" className="text-sm text-danger">
-              This reservation has already started
-              and can no longer be cancelled.
-            </p>
+            <p role="alert" className="text-sm text-danger"><GreenChargeTranslatedText text={"This reservation has already started and can no longer be cancelled."} fallback={"This reservation has already started and can no longer be cancelled."} /></p>
           )}
 
           <div className="flex flex-wrap gap-2">
@@ -322,9 +297,7 @@ function ReservationCard({
               className="app-button min-h-11 flex-1"
               disabled={isCancelling}
               onClick={onKeepReservation}
-            >
-              Keep reservation
-            </button>
+            ><GreenChargeTranslatedText text={"Keep reservation"} fallback={"Keep reservation"} /></button>
 
             <button
               type="button"
@@ -354,10 +327,7 @@ function ReservationCard({
 
       {!cancellable &&
         reservation.status === 'confirmed' && (
-          <p className="text-xs text-muted">
-            Started or completed reservations
-            cannot be cancelled.
-          </p>
+          <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Started or completed reservations cannot be cancelled."} fallback={"Started or completed reservations cannot be cancelled."} /></p>
         )}
     </article>
   );
@@ -452,14 +422,9 @@ export function ReservationList({
           </div>
 
           <div className="min-w-0">
-            <h2 id={headingId} className="text-lg font-semibold">
-              My reservations
-            </h2>
+            <h2 id={headingId} className="text-lg font-semibold"><GreenChargeTranslatedText text={"My reservations"} fallback={"My reservations"} /></h2>
 
-            <p className="mt-1 text-sm text-muted">
-              Manage reservations associated
-              with this browser profile.
-            </p>
+            <p className="mt-1 text-sm text-muted"><GreenChargeTranslatedText text={"Manage reservations associated with this browser profile."} fallback={"Manage reservations associated with this browser profile."} /></p>
           </div>
         </div>
 
@@ -473,20 +438,14 @@ export function ReservationList({
           }
           onClick={onRefresh}
         >
-          <RefreshCw size={17} aria-hidden="true" />
-          Refresh
-        </button>
+          <RefreshCw size={17} aria-hidden="true" /><GreenChargeTranslatedText text={"Refresh"} fallback={"Refresh"} /></button>
       </div>
 
       {!ownerAvailable && (
         <div role="alert" className="status-message status-warning">
           <AlertTriangle size={18} aria-hidden="true" />
 
-          <p className="text-sm">
-            Local reservation identity is unavailable.
-            Enable browser storage to access
-            your reservations.
-          </p>
+          <p className="text-sm"><GreenChargeTranslatedText text={"Local reservation identity is unavailable. Enable browser storage to access your reservations."} fallback={"Local reservation identity is unavailable. Enable browser storage to access your reservations."} /></p>
         </div>
       )}
 
@@ -528,28 +487,20 @@ export function ReservationList({
           />
 
           <div className="min-w-0 flex-1 space-y-2">
-            <p className="font-semibold">
-              Reservation cancelled
-            </p>
+            <p className="font-semibold"><GreenChargeTranslatedText text={"Reservation cancelled"} fallback={"Reservation cancelled"} /></p>
 
-            <p className="text-sm">
-              Reference:
-              {' '}
+            <p className="text-sm"><GreenChargeTranslatedText text={"Reference:"} fallback={"Reference:"} />{' '}
               {cancellationSuccess.bookingReference}
             </p>
 
-            <p className="text-xs">
-              The reserved period has been released.
-            </p>
+            <p className="text-xs"><GreenChargeTranslatedText text={"The reserved period has been released."} fallback={"The reserved period has been released."} /></p>
 
             {onDismissMessage && (
               <button
                 type="button"
                 className="app-button min-h-11"
                 onClick={onDismissMessage}
-              >
-                Dismiss
-              </button>
+              ><GreenChargeTranslatedText text={"Dismiss"} fallback={"Dismiss"} /></button>
             )}
           </div>
         </div>
@@ -560,27 +511,20 @@ export function ReservationList({
           <AlertTriangle size={20} aria-hidden="true" />
 
           <div className="min-w-0 flex-1 space-y-2">
-            <p className="font-semibold">
-              Cancellation could not be confirmed
-            </p>
+            <p className="font-semibold"><GreenChargeTranslatedText text={"Cancellation could not be confirmed"} fallback={"Cancellation could not be confirmed"} /></p>
 
             <p className="wrap-break-word text-sm">
               {cancellationError}
             </p>
 
-            <p className="text-xs">
-              Refresh your reservations to verify
-              their current status before retrying.
-            </p>
+            <p className="text-xs"><GreenChargeTranslatedText text={"Refresh your reservations to verify their current status before retrying."} fallback={"Refresh your reservations to verify their current status before retrying."} /></p>
 
             {onDismissMessage && (
               <button
                 type="button"
                 className="app-button min-h-11"
                 onClick={onDismissMessage}
-              >
-                Dismiss
-              </button>
+              ><GreenChargeTranslatedText text={"Dismiss"} fallback={"Dismiss"} /></button>
             )}
           </div>
         </div>
@@ -599,9 +543,7 @@ export function ReservationList({
             aria-hidden="true"
           />
 
-          <p className="text-sm">
-            Loading your reservations…
-          </p>
+          <p className="text-sm"><GreenChargeTranslatedText text={"Loading your reservations…"} fallback={"Loading your reservations…"} /></p>
         </div>
       )}
 
@@ -619,9 +561,7 @@ export function ReservationList({
               className="app-button min-h-11"
               disabled={locked}
               onClick={onRefresh}
-            >
-              Try again
-            </button>
+            ><GreenChargeTranslatedText text={"Try again"} fallback={"Try again"} /></button>
           </div>
         </div>
       )}
@@ -639,9 +579,7 @@ export function ReservationList({
               aria-hidden="true"
             />
 
-            <h3 className="font-semibold">
-              No reservations found
-            </h3>
+            <h3 className="font-semibold"><GreenChargeTranslatedText text={"No reservations found"} fallback={"No reservations found"} /></h3>
 
             <p className="text-sm text-muted">
               {filter === 'all'
@@ -654,9 +592,7 @@ export function ReservationList({
                 type="button"
                 className="app-button min-h-11"
                 onClick={() => changeFilter('all')}
-              >
-                Show all reservations
-              </button>
+              ><GreenChargeTranslatedText text={"Show all reservations"} fallback={"Show all reservations"} /></button>
             )}
           </div>
         )}
@@ -668,11 +604,8 @@ export function ReservationList({
         !error &&
         reservations.length > 0 && (
           <div className="space-y-3">
-            <p role="status" className="text-xs text-muted">
-              Showing {firstResult}–{lastResult} of {total}
-              {' '}
-              reservations
-            </p>
+            <p role="status" className="text-xs text-muted"><GreenChargeTranslatedText text={"Showing"} fallback={"Showing "} />{firstResult}–{lastResult}<GreenChargeTranslatedText text={"of"} fallback={" of "} />{total}
+              {' '}<GreenChargeTranslatedText text={"reservations"} fallback={"reservations"} /></p>
 
             <ul className="space-y-3">
               {reservations.map((reservation) => (
@@ -724,12 +657,9 @@ export function ReservationList({
                 changePage(offset - limit)
               }
             >
-              <ChevronLeft size={18} aria-hidden="true" />
-              Previous
-            </button>
+              <ChevronLeft size={18} aria-hidden="true" /><GreenChargeTranslatedText text={"Previous"} fallback={"Previous"} /></button>
 
-            <span className="text-sm text-muted">
-              Page {currentPage} of {totalPages}
+            <span className="text-sm text-muted"><GreenChargeTranslatedText text={"Page"} fallback={"Page "} />{currentPage}<GreenChargeTranslatedText text={"of"} fallback={" of "} />{totalPages}
             </span>
 
             <button
@@ -742,9 +672,7 @@ export function ReservationList({
               onClick={() =>
                 changePage(offset + limit)
               }
-            >
-              Next
-              <ChevronRight size={18} aria-hidden="true" />
+            ><GreenChargeTranslatedText text={"Next"} fallback={"Next"} /><ChevronRight size={18} aria-hidden="true" />
             </button>
           </nav>
         )}
@@ -756,12 +684,7 @@ export function ReservationList({
           aria-hidden="true"
         />
 
-        <p>
-          All reservation times are displayed in
-          UK local time. Reservations are stored
-          on the server and linked to your local
-          browser identity.
-        </p>
+        <p><GreenChargeTranslatedText text={"All reservation times are displayed in UK local time. Reservations are stored on the server and linked to your local browser identity."} fallback={"All reservation times are displayed in UK local time. Reservations are stored on the server and linked to your local browser identity."} /></p>
       </div>
     </section>
   );

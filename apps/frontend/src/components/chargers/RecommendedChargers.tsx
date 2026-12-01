@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import {
   AlertCircle,
@@ -228,14 +229,9 @@ export default function RecommendedChargers({
           />
 
           <div className="min-w-0">
-            <h2 className="text-lg font-semibold">
-              Recommended chargers
-            </h2>
+            <h2 className="text-lg font-semibold"><GreenChargeTranslatedText text={"Recommended chargers"} fallback={"Recommended chargers"} /></h2>
 
-            <p className="text-sm text-muted">
-              Find charging stations based on
-              estimated driving time and distance.
-            </p>
+            <p className="text-sm text-muted"><GreenChargeTranslatedText text={"Find charging stations based on estimated driving time and distance."} fallback={"Find charging stations based on estimated driving time and distance."} /></p>
           </div>
         </div>
 
@@ -248,10 +244,7 @@ export default function RecommendedChargers({
             <RefreshCw
               size={18}
               aria-hidden="true"
-            />
-
-            Refresh
-          </button>
+            /><GreenChargeTranslatedText text={"Refresh"} fallback={"Refresh"} /></button>
         )}
       </div>
 
@@ -270,14 +263,9 @@ export default function RecommendedChargers({
             />
 
             <div className="min-w-0">
-              <p className="font-semibold">
-                Calculating driving routes...
-              </p>
+              <p className="font-semibold"><GreenChargeTranslatedText text={"Calculating driving routes..."} fallback={"Calculating driving routes..."} /></p>
 
-              <p className="text-sm">
-                Comparing nearby charging
-                stations using the road network.
-              </p>
+              <p className="text-sm"><GreenChargeTranslatedText text={"Comparing nearby charging stations using the road network."} fallback={"Comparing nearby charging stations using the road network."} /></p>
             </div>
           </div>
 
@@ -286,9 +274,7 @@ export default function RecommendedChargers({
               type="button"
               className="app-button min-h-11 self-start"
               onClick={onCancel}
-            >
-              Cancel
-            </button>
+            ><GreenChargeTranslatedText text={"Cancel"} fallback={"Cancel"} /></button>
           )}
         </div>
       )}
@@ -321,10 +307,7 @@ export default function RecommendedChargers({
               <RefreshCw
                 size={18}
                 aria-hidden="true"
-              />
-
-              Try again
-            </button>
+              /><GreenChargeTranslatedText text={"Try again"} fallback={"Try again"} /></button>
           )}
         </div>
       )}
@@ -339,15 +322,9 @@ export default function RecommendedChargers({
             aria-hidden="true"
           />
 
-          <p className="font-medium">
-            Choose a starting location
-          </p>
+          <p className="font-medium"><GreenChargeTranslatedText text={"Choose a starting location"} fallback={"Choose a starting location"} /></p>
 
-          <p className="mt-1 text-sm text-muted">
-            Search for an address or use your
-            current location to discover
-            recommended charging stations.
-          </p>
+          <p className="mt-1 text-sm text-muted"><GreenChargeTranslatedText text={"Search for an address or use your current location to discover recommended charging stations."} fallback={"Search for an address or use your current location to discover recommended charging stations."} /></p>
         </div>
       )}
 
@@ -357,9 +334,7 @@ export default function RecommendedChargers({
         <>
           <div className="grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-3">
             <div className="rounded-xl border border-line bg-surface-secondary p-3">
-              <p className="text-sm text-muted">
-                Matching stations
-              </p>
+              <p className="text-sm text-muted"><GreenChargeTranslatedText text={"Matching stations"} fallback={"Matching stations"} /></p>
 
               <p className="text-xl font-semibold tabular-nums">
                 {formatNumber(
@@ -370,9 +345,7 @@ export default function RecommendedChargers({
             </div>
 
             <div className="rounded-xl border border-line bg-surface-secondary p-3">
-              <p className="text-sm text-muted">
-                Road routes calculated
-              </p>
+              <p className="text-sm text-muted"><GreenChargeTranslatedText text={"Road routes calculated"} fallback={"Road routes calculated"} /></p>
 
               <p className="text-xl font-semibold tabular-nums">
                 {formatNumber(
@@ -383,9 +356,7 @@ export default function RecommendedChargers({
             </div>
 
             <div className="rounded-xl border border-line bg-surface-secondary p-3">
-              <p className="text-sm text-muted">
-                Search radius
-              </p>
+              <p className="text-sm text-muted"><GreenChargeTranslatedText text={"Search radius"} fallback={"Search radius"} /></p>
 
               <p className="text-xl font-semibold">
                 {formatDistance(
@@ -434,11 +405,7 @@ export default function RecommendedChargers({
 
               {data.distanceType ===
                 'straight_line' && (
-                  <p className="mt-1 text-sm">
-                    Straight-line distances
-                    are estimates, not actual
-                    driving distances.
-                  </p>
+                  <p className="mt-1 text-sm"><GreenChargeTranslatedText text={"Straight-line distances are estimates, not actual driving distances."} fallback={"Straight-line distances are estimates, not actual driving distances."} /></p>
                 )}
             </div>
           </div>
@@ -454,10 +421,7 @@ export default function RecommendedChargers({
                   aria-hidden="true"
                 />
 
-                <p className="text-sm">
-                  Your preferred operators
-                  are displayed first.
-                </p>
+                <p className="text-sm"><GreenChargeTranslatedText text={"Your preferred operators are displayed first."} fallback={"Your preferred operators are displayed first."} /></p>
               </div>
             )}
 
@@ -471,15 +435,9 @@ export default function RecommendedChargers({
                 aria-hidden="true"
               />
 
-              <p className="font-medium">
-                No matching chargers found
-              </p>
+              <p className="font-medium"><GreenChargeTranslatedText text={"No matching chargers found"} fallback={"No matching chargers found"} /></p>
 
-              <p className="mt-1 text-sm text-muted">
-                Try increasing the search
-                radius or adjusting your
-                charger filters.
-              </p>
+              <p className="mt-1 text-sm text-muted"><GreenChargeTranslatedText text={"Try increasing the search radius or adjusting your charger filters."} fallback={"Try increasing the search radius or adjusting your charger filters."} /></p>
             </div>
           )}
 
@@ -598,9 +556,7 @@ export default function RecommendedChargers({
                         </span>
 
                         {preferred && (
-                          <span className="text-sm text-muted">
-                            Preferred operator
-                          </span>
+                          <span className="text-sm text-muted"><GreenChargeTranslatedText text={"Preferred operator"} fallback={"Preferred operator"} /></span>
                         )}
                       </div>
 
@@ -612,10 +568,7 @@ export default function RecommendedChargers({
                             <Clock
                               size={16}
                               aria-hidden="true"
-                            />
-
-                            Driving time
-                          </div>
+                            /><GreenChargeTranslatedText text={"Driving time"} fallback={"Driving time"} /></div>
 
                           <p className="mt-1 font-semibold">
                             {hasRoadRoute &&
@@ -666,10 +619,7 @@ export default function RecommendedChargers({
                             <Zap
                               size={16}
                               aria-hidden="true"
-                            />
-
-                            Maximum power
-                          </div>
+                            /><GreenChargeTranslatedText text={"Maximum power"} fallback={"Maximum power"} /></div>
 
                           <p className="mt-1 font-semibold">
                             {maximumPower !== null
@@ -711,9 +661,7 @@ export default function RecommendedChargers({
 
                       {!compact && (
                         <p className="text-sm text-muted wrap-break-word">
-                          <span className="font-medium">
-                            Reported charging cost:
-                          </span>{' '}
+                          <span className="font-medium"><GreenChargeTranslatedText text={"Reported charging cost:"} fallback={"Reported charging cost:"} /></span>{' '}
 
                           {charger.usageCost ??
                             'Not provided'}
@@ -735,10 +683,7 @@ export default function RecommendedChargers({
                                     charger.id,
                                   )
                                 }
-                              >
-                                View details
-
-                                <ArrowRight
+                              ><GreenChargeTranslatedText text={"View details"} fallback={"View details"} /><ArrowRight
                                   size={17}
                                   aria-hidden="true"
                                 />
@@ -758,10 +703,7 @@ export default function RecommendedChargers({
                                 <CarFront
                                   size={18}
                                   aria-hidden="true"
-                                />
-
-                                Calculate route
-                              </button>
+                                /><GreenChargeTranslatedText text={"Calculate route"} fallback={"Calculate route"} /></button>
                             )}
                           </div>
                         )}
@@ -776,26 +718,17 @@ export default function RecommendedChargers({
 
           {visibleChargers.length <
             chargers.length && (
-              <p className="text-sm text-muted">
-                Showing{' '}
-                {visibleChargers.length} of{' '}
-                {chargers.length} recommended
-                charging stations.
-              </p>
+              <p className="text-sm text-muted"><GreenChargeTranslatedText text={"Showing"} fallback={"Showing"} />{' '}
+                {visibleChargers.length}<GreenChargeTranslatedText text={"of"} fallback={" of"} />{' '}
+                {chargers.length}<GreenChargeTranslatedText text={"recommended charging stations."} fallback={" recommended charging stations."} /></p>
             )}
 
           {/* PROVIDER AND LIMITATIONS */}
 
           <footer className="flex min-w-0 flex-col gap-2 border-t border-line pt-3 text-xs text-muted">
-            <p>
-              Driving times are estimates
-              and do not include live traffic.
-              Charger availability and reported
-              prices are not verified in real time.
-            </p>
+            <p><GreenChargeTranslatedText text={"Driving times are estimates and do not include live traffic. Charger availability and reported prices are not verified in real time."} fallback={"Driving times are estimates and do not include live traffic. Charger availability and reported prices are not verified in real time."} /></p>
 
-            <p>
-              Calculated:{' '}
+            <p><GreenChargeTranslatedText text={"Calculated:"} fallback={"Calculated:"} />{' '}
               {formatDateTime(
                 data.calculatedAt,
                 language,
@@ -803,8 +736,7 @@ export default function RecommendedChargers({
             </p>
 
             {data.provider === 'osrm' && (
-              <p>
-                Routing by{' '}
+              <p><GreenChargeTranslatedText text={"Routing by"} fallback={"Routing by"} />{' '}
                 <a
                   href={
                     ROUTING_PROVIDER_ATTRIBUTION.website
@@ -814,8 +746,7 @@ export default function RecommendedChargers({
                   className="underline"
                 >
                   OSRM
-                </a>
-                . Map data ©{' '}
+                </a><GreenChargeTranslatedText text={". Map data ©"} fallback={". Map data ©"} />{' '}
                 <a
                   href={
                     ROUTING_PROVIDER_ATTRIBUTION.mapDataWebsite

@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import { useId } from 'react';
 
@@ -328,15 +329,9 @@ export function JourneySummary({
           <h2
             id={headingId}
             className="text-lg font-semibold"
-          >
-            Journey summary
-          </h2>
+          ><GreenChargeTranslatedText text={"Journey summary"} fallback={"Journey summary"} /></h2>
 
-          <p className="mt-1 text-sm text-muted">
-            Estimated journey performance based on
-            your vehicle configuration and available
-            charging stations.
-          </p>
+          <p className="mt-1 text-sm text-muted"><GreenChargeTranslatedText text={"Estimated journey performance based on your vehicle configuration and available charging stations."} fallback={"Estimated journey performance based on your vehicle configuration and available charging stations."} /></p>
         </div>
       </div>
 
@@ -354,15 +349,9 @@ export function JourneySummary({
           />
 
           <div>
-            <p className="font-semibold">
-              Journey configuration has changed
-            </p>
+            <p className="font-semibold"><GreenChargeTranslatedText text={"Journey configuration has changed"} fallback={"Journey configuration has changed"} /></p>
 
-            <p className="mt-1 text-sm">
-              This result belongs to the previous
-              configuration. Recalculate the journey
-              before relying on these estimates.
-            </p>
+            <p className="mt-1 text-sm"><GreenChargeTranslatedText text={"This result belongs to the previous configuration. Recalculate the journey before relying on these estimates."} fallback={"This result belongs to the previous configuration. Recalculate the journey before relying on these estimates."} /></p>
           </div>
         </div>
       )}
@@ -402,9 +391,7 @@ export function JourneySummary({
             />
 
             <div className="min-w-0">
-              <p className="text-xs text-muted">
-                Departure
-              </p>
+              <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Departure"} fallback={"Departure"} /></p>
 
               <p className="mt-1 wrap-break-word font-semibold">
                 {plan.origin.displayName}
@@ -424,9 +411,7 @@ export function JourneySummary({
             />
 
             <div className="min-w-0">
-              <p className="text-xs text-muted">
-                Estimated arrival
-              </p>
+              <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Estimated arrival"} fallback={"Estimated arrival"} /></p>
 
               <p className="mt-1 wrap-break-word font-semibold">
                 {plan.destination.displayName}
@@ -443,9 +428,7 @@ export function JourneySummary({
 
         {plan.waypoints.length > 0 && (
           <div className="border-t border-line pt-3">
-            <p className="text-xs text-muted">
-              Intermediate locations
-            </p>
+            <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Intermediate locations"} fallback={"Intermediate locations"} /></p>
 
             <ol className="mt-2 space-y-2">
               {plan.waypoints.map(
@@ -467,7 +450,7 @@ export function JourneySummary({
                           {duration(
                             waypoint.stopDurationMinutes ?? 0,
                           )}
-                          {' stop'}
+                          {<GreenChargeTranslatedText text={"stop"} fallback={" stop"} />}
                         </span>
                       )}
                     </span>
@@ -609,10 +592,7 @@ export function JourneySummary({
                 size={20}
                 className="shrink-0 text-brand"
                 aria-hidden="true"
-              />
-
-              Journey time breakdown
-            </h3>
+              /><GreenChargeTranslatedText text={"Journey time breakdown"} fallback={"Journey time breakdown"} /></h3>
 
             <dl className="mt-2">
               <DetailRow
@@ -653,10 +633,7 @@ export function JourneySummary({
                 size={20}
                 className="shrink-0 text-brand"
                 aria-hidden="true"
-              />
-
-              Estimated energy consumption
-            </h3>
+              /><GreenChargeTranslatedText text={"Estimated energy consumption"} fallback={"Estimated energy consumption"} /></h3>
 
             <dl className="mt-2">
               <DetailRow
@@ -709,16 +686,11 @@ export function JourneySummary({
             size={19}
             className="shrink-0 text-brand"
             aria-hidden="true"
-          />
-
-          Planning strategy
-        </h3>
+          /><GreenChargeTranslatedText text={"Planning strategy"} fallback={"Planning strategy"} /></h3>
 
         <dl className={detailGridClass}>
           <div>
-            <dt className="text-xs text-muted">
-              Requested optimisation
-            </dt>
+            <dt className="text-xs text-muted"><GreenChargeTranslatedText text={"Requested optimisation"} fallback={"Requested optimisation"} /></dt>
 
             <dd className="mt-1 wrap-break-word font-semibold">
               {
@@ -730,9 +702,7 @@ export function JourneySummary({
           </div>
 
           <div>
-            <dt className="text-xs text-muted">
-              Applied optimisation
-            </dt>
+            <dt className="text-xs text-muted"><GreenChargeTranslatedText text={"Applied optimisation"} fallback={"Applied optimisation"} /></dt>
 
             <dd className="mt-1 wrap-break-word font-semibold">
               {
@@ -744,9 +714,7 @@ export function JourneySummary({
           </div>
 
           <div>
-            <dt className="text-xs text-muted">
-              Compatible charging candidates
-            </dt>
+            <dt className="text-xs text-muted"><GreenChargeTranslatedText text={"Compatible charging candidates"} fallback={"Compatible charging candidates"} /></dt>
 
             <dd className="mt-1 font-semibold tabular-nums">
               {
@@ -759,9 +727,7 @@ export function JourneySummary({
           </div>
 
           <div>
-            <dt className="text-xs text-muted">
-              Preferred operator stops
-            </dt>
+            <dt className="text-xs text-muted"><GreenChargeTranslatedText text={"Preferred operator stops"} fallback={"Preferred operator stops"} /></dt>
 
             <dd className="mt-1 font-semibold tabular-nums">
               {isFeasible
@@ -782,11 +748,7 @@ export function JourneySummary({
               aria-hidden="true"
             />
 
-            <p className="text-sm">
-              The requested optimisation strategy
-              could not be fully applied. The planner
-              used an alternative strategy.
-            </p>
+            <p className="text-sm"><GreenChargeTranslatedText text={"The requested optimisation strategy could not be fully applied. The planner used an alternative strategy."} fallback={"The requested optimisation strategy could not be fully applied. The planner used an alternative strategy."} /></p>
           </div>
         )}
       </div>
@@ -795,9 +757,7 @@ export function JourneySummary({
 
       {plan.warnings.length > 0 && (
         <div className="min-w-0 space-y-3">
-          <h3 className="font-semibold">
-            Journey information and warnings
-          </h3>
+          <h3 className="font-semibold"><GreenChargeTranslatedText text={"Journey information and warnings"} fallback={"Journey information and warnings"} /></h3>
 
           {plan.warnings.map(
             (warning, index) => {
@@ -854,9 +814,7 @@ export function JourneySummary({
             aria-hidden="true"
           />
 
-          <p>
-            Calculated at:
-            {' '}
+          <p><GreenChargeTranslatedText text={"Calculated at:"} fallback={"Calculated at:"} />{' '}
             {dateTime(plan.calculatedAt)}
           </p>
         </div>
@@ -870,9 +828,7 @@ export function JourneySummary({
                 aria-hidden="true"
               />
 
-              <p>
-                Request completed in
-                {' '}
+              <p><GreenChargeTranslatedText text={"Request completed in"} fallback={"Request completed in"} />{' '}
                 {
                   formatNumber(
                     executionTimeMs / 1000,
@@ -880,24 +836,13 @@ export function JourneySummary({
                     2,
                   )
                 }
-                {' '}
-                seconds.
-              </p>
+                {' '}<GreenChargeTranslatedText text={"seconds."} fallback={"seconds."} /></p>
             </div>
           )}
 
-        <p className="text-xs text-muted">
-          Road routing: OSRM. Charging station data:
-          Open Charge Map. UK energy forecasts:
-          Carbon Intensity API.
-        </p>
+        <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Road routing: OSRM. Charging station data: Open Charge Map. UK energy forecasts: Carbon Intensity API."} fallback={"Road routing: OSRM. Charging station data: Open Charge Map. UK energy forecasts: Carbon Intensity API."} /></p>
 
-        <p className="text-xs text-muted">
-          All travel, battery and charging estimates
-          are indicative. Live traffic, actual charging
-          station occupancy and real operator
-          reservations are not included.
-        </p>
+        <p className="text-xs text-muted"><GreenChargeTranslatedText text={"All travel, battery and charging estimates are indicative. Live traffic, actual charging station occupancy and real operator reservations are not included."} fallback={"All travel, battery and charging estimates are indicative. Live traffic, actual charging station occupancy and real operator reservations are not included."} /></p>
       </div>
     </section>
   );

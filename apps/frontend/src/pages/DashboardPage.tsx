@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../i18n/TranslatedText';
 
 import { Link } from 'react-router-dom';
 
@@ -101,14 +102,9 @@ export default function DashboardPage() {
 
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold">
-            Dashboard
-          </h1>
+          <h1 className="text-3xl font-bold"><GreenChargeTranslatedText text={"Dashboard"} fallback={"Dashboard"} /></h1>
 
-          <p className="text-muted mt-2">
-            Your guide to smarter and cleaner
-            EV charging.
-          </p>
+          <p className="text-muted mt-2"><GreenChargeTranslatedText text={"Your guide to smarter and cleaner EV charging."} fallback={"Your guide to smarter and cleaner EV charging."} /></p>
         </div>
 
         <button
@@ -140,16 +136,9 @@ export default function DashboardPage() {
         <div className="dashboard-hero-content">
 
           <div className="dashboard-hero-copy">
-            <h2 className="text-2xl font-bold">
-              Charge smarter. Drive greener.
-            </h2>
+            <h2 className="text-2xl font-bold"><GreenChargeTranslatedText text={"Charge smarter. Drive greener."} fallback={"Charge smarter. Drive greener."} /></h2>
 
-            <p className="mt-3 max-w-2xl">
-              Discover EV charging stations across
-              the United Kingdom and plan your next
-              charge using the national electricity
-              generation forecast.
-            </p>
+            <p className="mt-3 max-w-2xl"><GreenChargeTranslatedText text={"Discover EV charging stations across the United Kingdom and plan your next charge using the national electricity generation forecast."} fallback={"Discover EV charging stations across the United Kingdom and plan your next charge using the national electricity generation forecast."} /></p>
 
             <div className="flex flex-wrap gap-3 mt-5">
               <Link
@@ -159,10 +148,7 @@ export default function DashboardPage() {
                 <MapPin
                   size={19}
                   aria-hidden="true"
-                />
-
-                Find chargers
-              </Link>
+                /><GreenChargeTranslatedText text={"Find chargers"} fallback={"Find chargers"} /></Link>
 
               <Link
                 to="/smart-charging"
@@ -171,10 +157,7 @@ export default function DashboardPage() {
                 <Zap
                   size={19}
                   aria-hidden="true"
-                />
-
-                Smart charging
-              </Link>
+                /><GreenChargeTranslatedText text={"Smart charging"} fallback={"Smart charging"} /></Link>
             </div>
           </div>
 
@@ -206,47 +189,34 @@ export default function DashboardPage() {
           />
 
           <div className="min-w-0">
-            <p className="font-semibold">
-              Some dashboard data could not be loaded.
-            </p>
+            <p className="font-semibold"><GreenChargeTranslatedText text={"Some dashboard data could not be loaded."} fallback={"Some dashboard data could not be loaded."} /></p>
 
             {mix.error && (
-              <p className="mt-1">
-                Energy forecast:
-                {' '}
+              <p className="mt-1"><GreenChargeTranslatedText text={"Energy forecast:"} fallback={"Energy forecast:"} />{' '}
                 {mix.error.message}
               </p>
             )}
 
             {bestWindow.error && (
-              <p className="mt-1">
-                Charging recommendation:
-                {' '}
+              <p className="mt-1"><GreenChargeTranslatedText text={"Charging recommendation:"} fallback={"Charging recommendation:"} />{' '}
                 {bestWindow.error.message}
               </p>
             )}
 
             {chargerFilters.error && (
-              <p className="mt-1">
-                Charging station catalogue:
-                {' '}
+              <p className="mt-1"><GreenChargeTranslatedText text={"Charging station catalogue:"} fallback={"Charging station catalogue:"} />{' '}
                 {chargerFilters.error.message}
               </p>
             )}
 
-            <p className="mt-2">
-              Previously loaded results may still
-              be displayed. Please try refreshing.
-            </p>
+            <p className="mt-2"><GreenChargeTranslatedText text={"Previously loaded results may still be displayed. Please try refreshing."} fallback={"Previously loaded results may still be displayed. Please try refreshing."} /></p>
 
             <button
               type="button"
               className="app-button mt-3"
               onClick={handleRefresh}
               disabled={isFetching}
-            >
-              Try again
-            </button>
+            ><GreenChargeTranslatedText text={"Try again"} fallback={"Try again"} /></button>
           </div>
         </div>
       )}
@@ -308,9 +278,7 @@ export default function DashboardPage() {
       {/* DATA ATTRIBUTION */}
 
       <footer className="dashboard-attribution">
-        <p>
-          Energy data:
-          {' '}
+        <p><GreenChargeTranslatedText text={"Energy data:"} fallback={"Energy data:"} />{' '}
           <a
             href="https://carbonintensity.org.uk/"
             target="_blank"
@@ -321,9 +289,7 @@ export default function DashboardPage() {
           .
         </p>
 
-        <p>
-          Charging station data:
-          {' '}
+        <p><GreenChargeTranslatedText text={"Charging station data:"} fallback={"Charging station data:"} />{' '}
           <a
             href="https://openchargemap.org/"
             target="_blank"
@@ -332,22 +298,12 @@ export default function DashboardPage() {
             Open Charge Map
           </a>
           .
-          {' '}
-          Station information does not represent
-          real-time charger availability.
-        </p>
+          {' '}<GreenChargeTranslatedText text={"Station information does not represent real-time charger availability."} fallback={"Station information does not represent real-time charger availability."} /></p>
 
-        <p>
-          Charging recommendations are based
-          on available electricity generation
-          forecasts and may change as new
-          forecast data becomes available.
-        </p>
+        <p><GreenChargeTranslatedText text={"Charging recommendations are based on available electricity generation forecasts and may change as new forecast data becomes available."} fallback={"Charging recommendations are based on available electricity generation forecasts and may change as new forecast data becomes available."} /></p>
 
         {mix.data && (
-          <p>
-            Energy data fetched:
-            {' '}
+          <p><GreenChargeTranslatedText text={"Energy data fetched:"} fallback={"Energy data fetched:"} />{' '}
             <time dateTime={mix.data.fetchedAt}>
               {formatDateTime(
                 mix.data.fetchedAt,
@@ -358,9 +314,7 @@ export default function DashboardPage() {
         )}
 
         {bestWindow.data && (
-          <p>
-            Charging recommendation fetched:
-            {' '}
+          <p><GreenChargeTranslatedText text={"Charging recommendation fetched:"} fallback={"Charging recommendation fetched:"} />{' '}
             <time dateTime={bestWindow.data.fetchedAt}>
               {formatDateTime(
                 bestWindow.data.fetchedAt,

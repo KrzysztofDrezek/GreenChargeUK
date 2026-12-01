@@ -1,3 +1,4 @@
+import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import {
   useEffect,
@@ -254,10 +255,7 @@ function MapControls({
         <Crosshair
           size={18}
           aria-hidden="true"
-        />
-
-        Select map centre
-      </button>
+        /><GreenChargeTranslatedText text={"Select map centre"} fallback={"Select map centre"} /></button>
     </div>
   );
 }
@@ -370,15 +368,9 @@ export default function LocationPickerMap({
         />
 
         <div className="min-w-0">
-          <h3 className="font-semibold">
-            Select a location on the map
-          </h3>
+          <h3 className="font-semibold"><GreenChargeTranslatedText text={"Select a location on the map"} fallback={"Select a location on the map"} /></h3>
 
-          <p className="text-sm text-muted">
-            Click or tap the map to place
-            a marker. You can move the map
-            and zoom in for greater accuracy.
-          </p>
+          <p className="text-sm text-muted"><GreenChargeTranslatedText text={"Click or tap the map to place a marker. You can move the map and zoom in for greater accuracy."} fallback={"Click or tap the map to place a marker. You can move the map and zoom in for greater accuracy."} /></p>
         </div>
       </div>
 
@@ -469,12 +461,7 @@ export default function LocationPickerMap({
         </MapContainer>
       </div>
 
-      <p className="text-xs text-muted">
-        Keyboard users can focus the map,
-        move it using the arrow keys,
-        and use Select map centre to
-        choose a location.
-      </p>
+      <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Keyboard users can focus the map, move it using the arrow keys, and use Select map centre to choose a location."} fallback={"Keyboard users can focus the map, move it using the arrow keys, and use Select map centre to choose a location."} /></p>
 
       {selectedPosition ? (
         <div
@@ -488,20 +475,16 @@ export default function LocationPickerMap({
           />
 
           <div className="flex min-w-0 flex-col gap-1">
-            <span className="font-semibold">
-              Map location selected
-            </span>
+            <span className="font-semibold"><GreenChargeTranslatedText text={"Map location selected"} fallback={"Map location selected"} /></span>
 
-            <span className="text-sm">
-              Latitude:{' '}
+            <span className="text-sm"><GreenChargeTranslatedText text={"Latitude:"} fallback={"Latitude:"} />{' '}
               {
                 selectedPosition.latitude
                   .toFixed(6)
               }
             </span>
 
-            <span className="text-sm">
-              Longitude:{' '}
+            <span className="text-sm"><GreenChargeTranslatedText text={"Longitude:"} fallback={"Longitude:"} />{' '}
               {
                 selectedPosition.longitude
                   .toFixed(6)
@@ -513,10 +496,7 @@ export default function LocationPickerMap({
         <div
           className="status-message status-info"
           role="status"
-        >
-          Select a point on the map
-          before confirming.
-        </div>
+        ><GreenChargeTranslatedText text={"Select a point on the map before confirming."} fallback={"Select a point on the map before confirming."} /></div>
       )}
 
       <div className="flex flex-wrap justify-end gap-2">
@@ -525,9 +505,7 @@ export default function LocationPickerMap({
             type="button"
             className="app-button min-h-11"
             onClick={onCancel}
-          >
-            Cancel
-          </button>
+          ><GreenChargeTranslatedText text={"Cancel"} fallback={"Cancel"} /></button>
         )}
 
         <button
@@ -542,10 +520,7 @@ export default function LocationPickerMap({
           <Check
             size={18}
             aria-hidden="true"
-          />
-
-          Confirm location
-        </button>
+          /><GreenChargeTranslatedText text={"Confirm location"} fallback={"Confirm location"} /></button>
       </div>
     </section>
   );
