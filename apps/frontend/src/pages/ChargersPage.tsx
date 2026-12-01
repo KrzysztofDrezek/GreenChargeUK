@@ -4,7 +4,7 @@ import {
   useRef,
   useState,
 } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   Map as MapIcon,
   List,
@@ -50,6 +50,7 @@ import type {
   ChargerSearchItem,
 } from '../types/charger.types';
 import { formatNumber } from '../utils/formatters';
+import { parseReservationHandoff } from '../utils/reservation.utils';
 import '../styles/chargers.css';
 // CONFIGURATION
 const PAGE_SIZE = CHARGER_PAGINATION.defaultPageSize;
@@ -96,6 +97,7 @@ export default function ChargersPage() {
     updateChargerPreferences,
   } = useSettings();
   const language = settings.language;
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] =
     useSearchParams();
   const search = searchParams.get('search') ?? '';
@@ -125,7 +127,7 @@ export default function ChargersPage() {
     useState<SavedViewport | null>(null);
 
   const [selectedChargerId, setSelectedChargerId] =
-    useState<string | null>(null);
+    useState<string | null>(() => parseReservationHandoff(searchParams)?.chargerId ?? null);
 
   const [pagination, setPagination] = useState({
     key: '',
@@ -293,6 +295,7 @@ export default function ChargersPage() {
     const nextParams =
       new URLSearchParams(searchParams);
 
+    nextParams.delete('chargerId');
     const value = searchInput.trim();
 
     if (value) {
@@ -315,7 +318,7 @@ export default function ChargersPage() {
       new URLSearchParams(searchParams);
 
     nextParams.delete('search');
-
+    nextParams.delete('chargerId');
     setSearchDraft({
       source: '',
       value: '',
@@ -367,6 +370,10 @@ export default function ChargersPage() {
     setSelectedChargerId(charger.id);
   }
 
+  function reserveCharger(charger: string | { id: string }): void {
+    const id = typeof charger === 'string' ? charger : charger.id;
+    navigate(`/reservations?chargerId=${encodeURIComponent(id)}`);
+  }
   function openMap(): void {
     updateChargerPreferences({
       defaultView: 'map',
@@ -494,6 +501,7 @@ export default function ChargersPage() {
             connectorType={filterValues.connectorType}
             minPowerKw={filterValues.minPowerKw}
             onSelectCharger={(id) => setSelectedChargerId(id)}
+            onReserve={reserveCharger}
             onLocationChange={setNearbyLocation}
             onRecommendationsChange={setRecommendations}
             onRouteChange={handleNearbyRoute}
@@ -954,16 +962,13 @@ export default function ChargersPage() {
         isOpen={mapDialogOpen}
         onClose={() => setMapDialogOpen(false)}
       />
-
       {/* STATION DETAILS */}
-
       <ChargerDetails
         chargerId={selectedChargerId}
         onClose={() => setSelectedChargerId(null)}
+        onReserve={reserveCharger}
       />
-
       {/* ATTRIBUTION */}
-
       <footer className="text-muted text-sm">
         <p>
           Charging station data provided by
@@ -978,7 +983,6 @@ export default function ChargersPage() {
           </a>
           .
         </p>
-
         <p className="mt-2">
           Station access categories do not indicate
           real-time availability. Charging prices

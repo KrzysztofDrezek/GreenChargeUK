@@ -21,13 +21,11 @@ import { useSettings } from './hooks/useSettings';
 import './styles/layout.css';
 import './styles/accessibility.css';
 import './styles/journey.css';
+import './styles/reservations.css';
 
 // ============================================
-// GREENCHARGE UK
-// Protected Application Routing
-// ============================================
-
 // LAZY-LOADED PAGES
+// ============================================
 
 const ChargersPage = lazy(
   () => import('./pages/ChargersPage'),
@@ -35,6 +33,10 @@ const ChargersPage = lazy(
 
 const JourneyPlannerPage = lazy(
   () => import('./pages/JourneyPlannerPage'),
+);
+
+const ReservationsPage = lazy(
+  () => import('./pages/ReservationsPage'),
 );
 
 // ============================================
@@ -196,10 +198,7 @@ export default function App() {
           path="reservations"
           element={
             <ProtectedPage sectionName="Reservations">
-              <PagePlaceholder
-                title="Reservations"
-                description="Create and manage your demonstration charging reservations."
-              />
+              <ReservationsPage />
             </ProtectedPage>
           }
         />
