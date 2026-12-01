@@ -1,4 +1,3 @@
-
 import { useId, useState } from 'react';
 
 import {
@@ -14,6 +13,7 @@ import {
 } from 'lucide-react';
 
 import { useSettings } from '../../hooks/useSettings';
+import { loadVehiclePreferences } from '../../utils/vehicle.storage';
 
 import {
   calculateChargingEnergy,
@@ -41,12 +41,15 @@ interface EmissionsCalculatorProps {
   isStale?: boolean;
 }
 
-const DEFAULT_VALUES = {
-  capacity: '75',
-  startingSoc: '20',
-  targetSoc: '80',
-  efficiency: '90',
-};
+function getInitialValues() {
+  const vehicle = loadVehiclePreferences();
+  return {
+    capacity: String(vehicle.batteryCapacityKwh),
+    startingSoc: '20',
+    targetSoc: String(vehicle.targetChargingSocPercentage),
+    efficiency: String(vehicle.chargingEfficiencyPercentage),
+  };
+}
 
 const FUEL_LABELS = {
   biomass: 'Biomass',
@@ -69,18 +72,19 @@ export function EmissionsCalculator({
   const { settings } = useSettings();
   const language = settings.language;
 
+  const [initialValues] = useState(getInitialValues);
   const [selectedDate, setSelectedDate] = useState('');
   const [capacity, setCapacity] = useState(
-    DEFAULT_VALUES.capacity,
+    initialValues.capacity,
   );
   const [startingSoc, setStartingSoc] = useState(
-    DEFAULT_VALUES.startingSoc,
+    initialValues.startingSoc,
   );
   const [targetSoc, setTargetSoc] = useState(
-    DEFAULT_VALUES.targetSoc,
+    initialValues.targetSoc,
   );
   const [efficiency, setEfficiency] = useState(
-    DEFAULT_VALUES.efficiency,
+    initialValues.efficiency,
   );
 
   const [showFactors, setShowFactors] = useState(false);
@@ -146,10 +150,11 @@ export function EmissionsCalculator({
   }
 
   function reset(): void {
-    setCapacity(DEFAULT_VALUES.capacity);
-    setStartingSoc(DEFAULT_VALUES.startingSoc);
-    setTargetSoc(DEFAULT_VALUES.targetSoc);
-    setEfficiency(DEFAULT_VALUES.efficiency);
+    const defaults = getInitialValues();
+    setCapacity(defaults.capacity);
+    setStartingSoc(defaults.startingSoc);
+    setTargetSoc(defaults.targetSoc);
+    setEfficiency(defaults.efficiency);
     setSelectedDate('');
   }
 
@@ -385,8 +390,9 @@ export function EmissionsCalculator({
 
           <p className="text-xs leading-relaxed text-muted">
             Charging efficiency accounts for electricity
-            lost during charging. The default 90% value
-            is a configurable demonstration assumption.
+            lost during charging. Battery capacity, target level
+            and efficiency are initialised from vehicle preferences.
+            Changes here do not modify your saved vehicle profile.
           </p>
 
           {energy && (

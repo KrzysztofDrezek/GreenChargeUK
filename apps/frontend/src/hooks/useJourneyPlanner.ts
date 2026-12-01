@@ -26,6 +26,7 @@ import type {
   JourneyValidationIssue,
   JourneyWaypointInput,
 } from '../types/journey.types';
+import { hasSavedVehiclePreferences, loadVehiclePreferences } from '../utils/vehicle.storage';
 import { journeyStorage } from '../services/journey.storage';
 import type { SavedJourney, JourneyStorageData, JourneyStorageResult } from '../services/journey.storage';
 import type {
@@ -182,6 +183,44 @@ function cloneForm(
     },
   };
 }
+function createJourneyFormWithVehiclePreferences(
+  operators?: readonly string[],
+): JourneyFormValues {
+  const form = createDefaultJourneyForm(operators);
+  if (!hasSavedVehiclePreferences()) {
+    return form;
+  }
+  const saved = loadVehiclePreferences();
+  const clamp = (value: number, min: number, max: number): number =>
+    Math.min(max, Math.max(min, value));
+  const vehicle: JourneyVehicle = {
+    ...form.vehicle,
+    batteryCapacityKwh: clamp(saved.batteryCapacityKwh,
+      JOURNEY_LIMITS.minimumBatteryCapacityKwh, JOURNEY_LIMITS.maximumBatteryCapacityKwh),
+    estimatedRangeKm: clamp(saved.batteryCapacityKwh / saved.consumptionKwhPer100Km * 100,
+      JOURNEY_LIMITS.minimumEstimatedRangeKm, JOURNEY_LIMITS.maximumEstimatedRangeKm),
+    maximumChargingPowerKw: clamp(saved.maximumChargingPowerKw,
+      JOURNEY_LIMITS.minimumVehicleChargingPowerKw, JOURNEY_LIMITS.maximumVehicleChargingPowerKw),
+    chargingEfficiencyPercentage: clamp(saved.chargingEfficiencyPercentage,
+      JOURNEY_LIMITS.minimumChargingEfficiencyPercentage, JOURNEY_LIMITS.maximumChargingEfficiencyPercentage),
+    minimumSocPercentage: clamp(saved.minimumArrivalSocPercentage,
+      JOURNEY_LIMITS.minimumReservePercentage, JOURNEY_LIMITS.maximumReservePercentage),
+    targetSocPercentage: clamp(saved.targetChargingSocPercentage,
+      JOURNEY_LIMITS.minimumTargetSocPercentage, JOURNEY_LIMITS.maximumTargetSocPercentage),
+  };
+  return {
+    ...form,
+    vehicle,
+    preferences: {
+      ...form.preferences,
+      minimumChargingPowerKw: Math.min(
+        form.preferences.minimumChargingPowerKw ?? JOURNEY_DEFAULTS.minimumChargingPowerKw,
+        vehicle.maximumChargingPowerKw,
+      ),
+    },
+  };
+}
+
 function normaliseOperators(
   operators: readonly string[],
 ): string[] {
@@ -237,7 +276,7 @@ export function useJourneyPlanner(
   const [form, setForm] = useState<JourneyFormValues>(() =>
     initial.active ? cloneForm(initial.active.form) :
       options.initialForm ? cloneForm(options.initialForm) :
-        createDefaultJourneyForm(options.preferredOperators),
+        createJourneyFormWithVehiclePreferences(options.preferredOperators),
   );
   const [state, setState] = useState<JourneyPlannerState>(() =>
     initial.active ? stateFromSavedJourney(initial.active) : createInitialState(),
@@ -787,7 +826,7 @@ export function useJourneyPlanner(
       waypointIdRef.current = 0;
       commitForm(
         () =>
-          createDefaultJourneyForm(
+          createJourneyFormWithVehiclePreferences(
             preferredOperatorsRef.current,
           ),
       );

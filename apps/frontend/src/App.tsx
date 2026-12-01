@@ -47,6 +47,10 @@ const SmartChargingPage = lazy(
   () => import('./pages/SmartChargingPage'),
 );
 
+const SettingsPage = lazy(
+  () => import('./pages/SettingsPage'),
+);
+
 // ============================================
 // PAGE LOADING FALLBACK
 // ============================================
@@ -102,45 +106,6 @@ function ProtectedPage({
         {children}
       </Suspense>
     </ErrorBoundary>
-  );
-}
-
-// ============================================
-// TEMPORARY PAGE PLACEHOLDER
-// ============================================
-
-interface PagePlaceholderProps {
-  title: string;
-  description: string;
-}
-
-function PagePlaceholder({
-  title,
-  description,
-}: PagePlaceholderProps) {
-  return (
-    <section className="flex flex-col gap-5">
-      <header>
-        <h1 className="text-3xl font-bold">
-          {title}
-        </h1>
-
-        <p className="text-muted mt-2">
-          {description}
-        </p>
-      </header>
-
-      <div className="app-card p-6">
-        <p className="font-semibold">
-          This section is under development.
-        </p>
-
-        <p className="text-muted mt-2">
-          Additional functionality will be
-          available in a future update.
-        </p>
-      </div>
-    </section>
   );
 }
 
@@ -222,13 +187,10 @@ export default function App() {
         {/* APPLICATION SETTINGS */}
 
         <Route
-          path="settings"
+          path="/settings"
           element={
             <ProtectedPage sectionName="Settings">
-              <PagePlaceholder
-                title="Settings"
-                description="Manage your application preferences, charging operators and accessibility options."
-              />
+              <SettingsPage />
             </ProtectedPage>
           }
         />
