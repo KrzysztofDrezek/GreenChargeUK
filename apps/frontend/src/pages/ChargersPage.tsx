@@ -1,14 +1,12 @@
-
 import {
   Suspense,
   useMemo,
+  useRef,
   useState,
 } from 'react';
-
 import { useSearchParams } from 'react-router-dom';
-
 import {
-  Map,
+  Map as MapIcon,
   List,
   Search,
   SlidersHorizontal,
@@ -20,138 +18,106 @@ import {
   LoaderCircle,
   Expand,
 } from 'lucide-react';
-
 import { useSettings } from '../hooks/useSettings';
-
 import ChargerMap from '../components/chargers/ProtectedChargerMap';
-
 import {
   useChargers,
   useChargerFilters,
   useFullChargerCatalogue,
 } from '../hooks/useChargers';
-
 import ChargerList from '../components/chargers/ChargerList';
 import ChargerFilters from '../components/chargers/ChargerFilters';
 import ChargerDetails from '../components/chargers/ChargerDetails';
 import ChargerMapDialog from '../components/chargers/ChargerMapDialog';
-
+import NearbyChargersPanel from '../components/chargers/NearbyChargersPanel';
+import type { ChargerRouteResponse, RoutedCharger } from '../types/routing.types';
+import type { SelectedLocation } from '../types/geocoding.types';
 import type {
   MapViewport,
 } from '../components/chargers/ChargerMap';
-
 import {
   createDefaultChargerFilters,
   countActiveChargerFilters,
 } from '../utils/chargerFilters.utils';
-
 import type {
   ChargerFilterValues,
 } from '../utils/chargerFilters.utils';
-
 import {
   CHARGER_PAGINATION,
 } from '../types/charger.types';
-
 import type {
   ChargerSearchQuery,
   ChargerSearchItem,
 } from '../types/charger.types';
-
 import { formatNumber } from '../utils/formatters';
-
 import '../styles/chargers.css';
-
-// ============================================
 // CONFIGURATION
-// ============================================
-
 const PAGE_SIZE = CHARGER_PAGINATION.defaultPageSize;
-
 const EMPTY_CHARGERS: ChargerSearchItem[] = [];
-
 interface SavedViewport {
   queryKey: string;
   viewport: MapViewport;
 }
-
-// ============================================
 // SPATIAL FILTERING
-// ============================================
-
 function isChargerInsideViewport(
   charger: ChargerSearchItem,
   viewport: MapViewport,
 ): boolean {
   const latitude = charger.latitude;
   const longitude = charger.longitude;
-
   if (
     !Number.isFinite(latitude) ||
     !Number.isFinite(longitude)
   ) {
     return false;
   }
-
   if (
     latitude < viewport.south ||
     latitude > viewport.north
   ) {
     return false;
   }
-
   // Support wrapped Leaflet longitudes.
-
   const centre =
     (viewport.west + viewport.east) / 2;
-
   const adjustedLongitude =
     longitude +
     Math.round((centre - longitude) / 360) * 360;
-
   return (
     adjustedLongitude >= viewport.west &&
     adjustedLongitude <= viewport.east
   );
 }
-
-// ============================================
 // CHARGERS PAGE
-// ============================================
-
 export default function ChargersPage() {
   const {
     settings,
     reducedMotion,
     updateChargerPreferences,
   } = useSettings();
-
   const language = settings.language;
-
   const [searchParams, setSearchParams] =
     useSearchParams();
-
   const search = searchParams.get('search') ?? '';
-
   const [searchDraft, setSearchDraft] = useState({
     source: search,
     value: search,
   });
-
   const searchInput =
     searchDraft.source === search
       ? searchDraft.value
       : search;
-
   const [filterValues, setFilterValues] =
     useState(createDefaultChargerFilters);
-
   const [filtersOpen, setFiltersOpen] =
     useState(false);
-
   const [mapDialogOpen, setMapDialogOpen] =
     useState(false);
-
+  const [nearbyOpen, setNearbyOpen] = useState(false);
+  const [routeMap, setRouteMap] = useState<ChargerRouteResponse | null>(null);
+  const [nearbyLocation, setNearbyLocation] = useState<SelectedLocation | null>(null);
+  const [recommendations, setRecommendations] = useState<RoutedCharger[]>([]);
+  const mapSectionRef = useRef<HTMLDivElement>(null);
   const [searchVisibleArea, setSearchVisibleArea] =
     useState(true);
 
@@ -166,9 +132,7 @@ export default function ChargersPage() {
     page: 0,
   });
 
-  // ==========================================
   // ACCESSIBLE MAP DISPLAY
-  // ==========================================
 
   const preferSeparateMap =
     settings.accessibility.simplifiedInterface ||
@@ -185,9 +149,7 @@ export default function ChargersPage() {
   const mapContextActive =
     mapViewSelected || mapDialogOpen;
 
-  // ==========================================
   // BASE SEARCH QUERY
-  // ==========================================
 
   const baseQuery: ChargerSearchQuery = {
     countryCode: settings.country,
@@ -223,9 +185,7 @@ export default function ChargersPage() {
   const useSpatialFiltering =
     mapContextActive && searchVisibleArea;
 
-  // ==========================================
   // DATA HOOKS
-  // ==========================================
 
   const filters =
     useChargerFilters(settings.country);
@@ -238,10 +198,15 @@ export default function ChargersPage() {
 
   const mapChargers =
     mapCatalogue.data ?? EMPTY_CHARGERS;
+  // Preserve catalogue markers and include recommendations outside the text search.
+  const displayedMapChargers = useMemo(() => {
+    const stations = new Map<string, ChargerSearchItem>();
+    for (const charger of mapChargers) stations.set(charger.id, charger);
+    for (const charger of recommendations) stations.set(charger.id, charger);
+    return [...stations.values()];
+  }, [mapChargers, recommendations]);
 
-  // ==========================================
   // VISIBLE CHARGERS
-  // ==========================================
 
   const visibleChargers = useMemo(() => {
     if (!viewport || !useSpatialFiltering) {
@@ -318,9 +283,7 @@ export default function ChargersPage() {
     mapCatalogue.isLoading ||
     mapCatalogue.isRefreshing;
 
-  // ==========================================
   // PAGE ACTIONS
-  // ==========================================
 
   function resetPagination(): void {
     setPagination({ key: '', page: 0 });
@@ -432,26 +395,53 @@ export default function ChargersPage() {
     resetPagination();
   }
 
-  // ==========================================
+  function toggleNearby(): void {
+    if (nearbyOpen) {
+      setRouteMap(null);
+      setNearbyLocation(null);
+      setRecommendations([]);
+    }
+    setNearbyOpen(!nearbyOpen);
+  }
+
+  function handleNearbyRoute(route: ChargerRouteResponse | null): void {
+    setRouteMap(route);
+    if (route) updateChargerPreferences({ defaultView: 'map' });
+  }
+
+  function handleShowRoute(route: ChargerRouteResponse): void {
+    handleNearbyRoute(route);
+    if (preferSeparateMap) {
+      setMapDialogOpen(true);
+      return;
+    }
+    setMapDialogOpen(false);
+    window.requestAnimationFrame(() => {
+      mapSectionRef.current?.scrollIntoView({
+        behavior: reducedMotion ? 'instant' : 'smooth', block: 'start',
+      });
+    });
+  }
+
   // SHARED MAP PROPERTIES
-  // ==========================================
 
   const mapProps = {
-    chargers: mapChargers,
-    selectedChargerId,
-    initialViewport: viewport,
+    chargers: displayedMapChargers,
+    selectedChargerId: selectedChargerId ?? routeMap?.chargerId ?? null,
+    initialViewport: routeMap ? null : viewport,
+    userLocation: routeMap?.origin ?? nearbyLocation ?? undefined,
+    routeCoordinates: routeMap?.geometry.coordinates ?? [],
     onSelectCharger: selectCharger,
     onViewportChange: handleViewportChange,
-    fitKey: queryKey,
+    autoFit: true,
+    fitKey: routeMap ? `route:${routeMap.chargerId}:${routeMap.calculatedAt}` : queryKey,
 
     isLoading:
       mapCatalogue.isLoading ||
       mapCatalogue.isRefreshing,
   };
 
-  // ==========================================
   // PAGE RENDER
-  // ==========================================
 
   return (
     <section className="chargers-page flex flex-col gap-6">
@@ -489,6 +479,28 @@ export default function ChargersPage() {
           {isFetching ? 'Updating...' : 'Refresh data'}
         </button>
       </header>
+
+      {/* NEARBY SEARCH */}
+      <div className="app-card flex flex-col gap-3 p-5">
+        <button type="button" className="app-button" aria-expanded={nearbyOpen}
+          aria-controls="nearby-chargers-panel" onClick={toggleNearby}>
+          <MapIcon size={18} aria-hidden="true" />
+          {nearbyOpen ? 'Hide nearby charger search' : 'Find chargers near a location'}
+        </button>
+        <div id="nearby-chargers-panel" hidden={!nearbyOpen}>
+          {nearbyOpen && <NearbyChargersPanel
+            operators={filterValues.operators}
+            accessCategories={filterValues.accessCategories}
+            connectorType={filterValues.connectorType}
+            minPowerKw={filterValues.minPowerKw}
+            onSelectCharger={(id) => setSelectedChargerId(id)}
+            onLocationChange={setNearbyLocation}
+            onRecommendationsChange={setRecommendations}
+            onRouteChange={handleNearbyRoute}
+            onShowRoute={handleShowRoute}
+          />}
+        </div>
+      </div>
 
       {/* SEARCH */}
 
@@ -584,7 +596,7 @@ export default function ChargersPage() {
               aria-pressed={mapViewSelected}
               onClick={selectMapView}
             >
-              <Map size={18} aria-hidden="true" />
+              <MapIcon size={18} aria-hidden="true" />
               Map
             </button>
 
@@ -828,7 +840,7 @@ export default function ChargersPage() {
         }
       >
         {showInlineMap && (
-          <div className="chargers-map-column">
+          <div ref={mapSectionRef} className="chargers-map-column scroll-mt-48">
             <Suspense
               fallback={
                 <div

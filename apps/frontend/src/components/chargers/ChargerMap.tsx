@@ -1,13 +1,10 @@
-
 import {
   useEffect,
   useMemo,
   useRef,
   useState,
 } from 'react';
-
 import L from 'leaflet';
-
 import {
   MapContainer,
   TileLayer,
@@ -17,7 +14,6 @@ import {
   useMap,
   useMapEvents,
 } from 'react-leaflet';
-
 import {
   MapPin,
   Zap,
@@ -25,54 +21,42 @@ import {
   Maximize,
   Expand,
 } from 'lucide-react';
-
 import { useSettings } from '../../hooks/useSettings';
-
 import {
   CHARGER_ACCESS_CATEGORIES,
   CHARGER_ACCESS_LABELS,
   CHARGER_ACCESS_SYMBOLS,
 } from '../../types/charger.types';
-
 import type {
   ChargerSearchItem,
   ChargerAccessCategory,
   Coordinates,
 } from '../../types/charger.types';
-
 import {
   formatPower,
   formatDistance,
   formatNumber,
 } from '../../utils/formatters';
-
 import 'leaflet/dist/leaflet.css';
-
 // ============================================
 // GREENCHARGE UK
 // Interactive Charger Map
 // ============================================
-
 const UK_CENTRE: L.LatLngTuple = [
   54.5,
   -3.2,
 ];
-
 const DEFAULT_ZOOM = 6;
-
 const TILE_URL =
   'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
-
 const TILE_ATTRIBUTION =
   '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
-
+const EMPTY_FOCUS_CHARGERS: readonly ChargerSearchItem[] = [];
 const EMPTY_ROUTE:
   readonly (readonly [number, number])[] = [];
-
 // ============================================
 // MAP VIEWPORT TYPES
 // ============================================
-
 export interface MapViewport {
   north: number;
   south: number;
@@ -81,24 +65,20 @@ export interface MapViewport {
   zoom: number;
   centre: Coordinates;
 }
-
 export interface ChargerMapProps {
   chargers: readonly ChargerSearchItem[];
   selectedChargerId?: string | null;
+  focusChargers?: readonly ChargerSearchItem[];
   userLocation?: Coordinates | null;
   routeCoordinates?:
     readonly (readonly [number, number])[];
-
   onSelectCharger?: (
     charger: ChargerSearchItem,
   ) => void;
-
   onViewportChange?: (
     viewport: MapViewport,
   ) => void;
-
   onExpand?: () => void;
-
   initialViewport?: MapViewport | null;
 
   isLoading?: boolean;
@@ -329,6 +309,7 @@ function createMapBounds(
 
 interface MapControlsProps {
   chargers: readonly ChargerSearchItem[];
+  focusChargers: readonly ChargerSearchItem[];
   userLocation: Coordinates | null;
   route: L.LatLngTuple[];
   reducedMotion: boolean;
@@ -340,6 +321,7 @@ interface MapControlsProps {
 
 function MapControls({
   chargers,
+  focusChargers,
   userLocation,
   route,
   reducedMotion,
@@ -349,171 +331,108 @@ function MapControls({
   preserveInitialViewport,
 }: MapControlsProps) {
   const map = useMap();
-
-  const previousFitKey =
-    useRef<string | null>(
-      preserveInitialViewport
-        ? fitKey
-        : null,
-    );
-
-  const bounds = useMemo(
-    () =>
-      createMapBounds(
-        chargers,
-        userLocation,
-        route,
-      ),
-
+  const hasRoute = route.length >= 2;
+  const hasRecommendations = focusChargers.length > 0;
+  const focusKey = hasRoute
+    ? JSON.stringify(['route', fitKey, route, userLocation])
+    : hasRecommendations
+      ? JSON.stringify(['nearby', userLocation, focusChargers.map(
+          (charger) => [charger.id, charger.latitude, charger.longitude],
+        )])
+      : userLocation
+        ? JSON.stringify(['location', userLocation.latitude, userLocation.longitude])
+        : `catalogue:${fitKey}`;
+  const previousFitKey = useRef<string | null>(
+    preserveInitialViewport && !hasRoute && !userLocation && !hasRecommendations
+      ? focusKey
+      : null,
+  );
+  const allBounds = useMemo(
+    () => createMapBounds(chargers, userLocation, route),
     [chargers, userLocation, route],
   );
-
-  // ==========================================
-  // MANUAL FIT
-  // ==========================================
-
-  function fitResults(): void {
+  const focusBounds = useMemo(() => {
+    if (hasRoute) {
+      return createMapBounds([], userLocation, route);
+    }
+    if (hasRecommendations) {
+      return createMapBounds(focusChargers, userLocation, []);
+    }
+    if (userLocation) {
+      return createMapBounds([], userLocation, []);
+    }
+    return allBounds;
+  }, [hasRoute, hasRecommendations, focusChargers, userLocation, route, allBounds]);
+  const focusZoom = hasRoute ? 16 : hasRecommendations ? 14 : userLocation ? 13 : 15;
+  function fitBounds(bounds: L.LatLngBounds, maxZoom: number): void {
+    map.stop();
+    map.invalidateSize({ animate: false, pan: false });
     if (!bounds.isValid()) {
-      map.setView(
-        UK_CENTRE,
-        DEFAULT_ZOOM,
-        { animate: !reducedMotion },
-      );
-
+      map.setView(UK_CENTRE, DEFAULT_ZOOM, { animate: !reducedMotion });
       return;
     }
-
-    map.fitBounds(
-      bounds,
-      {
-        padding: [40, 40],
-        maxZoom: 15,
-        animate: !reducedMotion,
-      },
-    );
-  }
-
-  // ==========================================
-  // AUTOMATIC FIT AFTER SEARCH
-  // ==========================================
-
-  useEffect(() => {
-    if (
-      !autoFit ||
-      isLoading ||
-      !bounds.isValid()
-    ) {
-      return;
-    }
-
-    if (
-      previousFitKey.current === fitKey
-    ) {
-      return;
-    }
-
-    previousFitKey.current = fitKey;
-
-    map.invalidateSize({
-      animate: false,
-      pan: false,
+    map.fitBounds(bounds, {
+      padding: [40, 40], maxZoom, animate: !reducedMotion,
     });
-
-    map.fitBounds(
-      bounds,
-      {
-        padding: [40, 40],
-        maxZoom: 15,
-        animate: !reducedMotion,
-      },
-    );
-  }, [
-    map,
-    bounds,
-    autoFit,
-    fitKey,
-    isLoading,
-    reducedMotion,
-  ]);
-
-  // ==========================================
-  // CENTRE ON USER
-  // ==========================================
-
-  function centreOnUser(): void {
-    if (!userLocation) {
+  }
+  useEffect(() => {
+    // Route and location fitting must not wait for the full catalogue.
+    if (!autoFit || (!hasRoute && !hasRecommendations && !userLocation && isLoading) ||
+        !focusBounds.isValid() || previousFitKey.current === focusKey) {
       return;
     }
-
-    map.setView(
-      [
-        userLocation.latitude,
-        userLocation.longitude,
-      ],
-      13,
-      { animate: !reducedMotion },
-    );
-  }
-
-  // ==========================================
-  // RESPONSIVE MAP SIZE
-  // ==========================================
-
+    previousFitKey.current = focusKey;
+    map.stop();
+    map.invalidateSize({ animate: false, pan: false });
+    map.fitBounds(focusBounds, {
+      padding: [40, 40],
+      maxZoom: focusZoom,
+      animate: !reducedMotion,
+    });
+  }, [map, autoFit, hasRoute, hasRecommendations, userLocation, isLoading,
+    focusBounds, focusKey, focusZoom, reducedMotion]);
   useEffect(() => {
-    const container =
-      map.getContainer();
-
-    const observer = new ResizeObserver(
-      () => {
-        map.invalidateSize({
-          animate: false,
-          pan: false,
-          debounceMoveend: true,
-        });
-      },
-    );
-
-    observer.observe(container);
-
+    const observer = new ResizeObserver(() => {
+      map.invalidateSize({ animate: false, pan: false, debounceMoveend: true });
+    });
+    observer.observe(map.getContainer());
     return () => observer.disconnect();
   }, [map]);
-
   return (
     <div
-      className="absolute top-3 right-3 flex flex-col gap-2"
-      style={{ zIndex: 500 }}
-      onPointerDown={(event) =>
-        event.stopPropagation()
-      }
-      onDoubleClick={(event) =>
-        event.stopPropagation()
-      }
+      className="absolute top-3 right-3 flex flex-col items-end gap-2"
+      style={{ zIndex: 1000 }}
+      onPointerDown={(event) => event.stopPropagation()}
+      onDoubleClick={(event) => event.stopPropagation()}
     >
-      <button
-        type="button"
-        className="app-icon-button bg-surface"
-        aria-label="Fit all map results"
-        title="Fit all results"
-        onClick={fitResults}
-      >
-        <Maximize
-          size={20}
-          aria-hidden="true"
-        />
+      {hasRoute && (
+        <button type="button" className="app-button bg-surface min-h-11"
+          onClick={() => fitBounds(focusBounds, focusZoom)}>
+          <Maximize size={18} aria-hidden="true" />
+          Fit route
+        </button>
+      )}
+      {!hasRoute && hasRecommendations && (
+        <button type="button" className="app-button bg-surface min-h-11"
+          onClick={() => fitBounds(focusBounds, focusZoom)}>
+          <Maximize size={18} aria-hidden="true" />
+          Fit recommendations
+        </button>
+      )}
+      <button type="button" className="app-icon-button bg-surface min-h-11 min-w-11"
+        aria-label="Fit all map results" title="Fit all results"
+        onClick={() => fitBounds(allBounds, 15)}>
+        <Maximize size={20} aria-hidden="true" />
       </button>
-
       {userLocation && (
-        <button
-          type="button"
-          className="app-icon-button bg-surface"
-          aria-label="Centre map on your location"
-          title="Your location"
-          onClick={centreOnUser}
-        >
-          <LocateFixed
-            size={20}
-            aria-hidden="true"
-          />
+        <button type="button" className="app-icon-button bg-surface min-h-11 min-w-11"
+          aria-label="Centre map on your location" title="Your location"
+          onClick={() => {
+            map.stop();
+            map.setView([userLocation.latitude, userLocation.longitude], 13,
+              { animate: !reducedMotion });
+          }}>
+          <LocateFixed size={20} aria-hidden="true" />
         </button>
       )}
     </div>
@@ -612,6 +531,7 @@ function getMarkerAppearance(
 export default function ChargerMap({
   chargers,
   selectedChargerId = null,
+  focusChargers = EMPTY_FOCUS_CHARGERS,
   userLocation = null,
   routeCoordinates = EMPTY_ROUTE,
   onSelectCharger,
@@ -643,6 +563,12 @@ export default function ChargerMap({
       ),
 
     [chargers],
+  );
+
+  const validFocusChargers = useMemo(
+    () => focusChargers.filter((charger) =>
+      isValidPosition(charger.latitude, charger.longitude)),
+    [focusChargers],
   );
 
   const validUserLocation =
@@ -1012,6 +938,7 @@ export default function ChargerMap({
 
           <MapControls
             chargers={validChargers}
+            focusChargers={validFocusChargers}
             userLocation={validUserLocation}
             route={route}
             reducedMotion={reducedMotion}
