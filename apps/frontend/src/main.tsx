@@ -11,6 +11,8 @@ import App from './App';
 
 import './index.css';
 
+import { LanguageProvider } from './i18n/LanguageProvider';
+
 // ============================================
 // GREENCHARGE UK
 // Application Entry Point
@@ -27,10 +29,12 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <SettingsProvider>
+  <SettingsProvider>
+    <LanguageProvider>
       <BrowserRouter>
         <App />
       </BrowserRouter>
-    </SettingsProvider>
-  </StrictMode>,
+    </LanguageProvider>
+  </SettingsProvider>
+</StrictMode>,
 );
