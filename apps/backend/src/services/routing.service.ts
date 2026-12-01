@@ -4,6 +4,11 @@ import { z } from 'zod';
 import { env } from '../config/env.js';
 
 import {
+  osrmRateLimiter,
+  OsrmRateLimitError,
+} from './osrm-rate-limiter.js';
+
+import {
   areValidCoordinates,
 } from './charger-quality.service.js';
 
@@ -15,8 +20,6 @@ const DEFAULT_OSRM_API_URL =
   'https://router.project-osrm.org';
 
 const MAX_ROUTING_DESTINATIONS = 50;
-
-const MIN_REQUEST_INTERVAL_MS = 1100;
 
 const DEFAULT_DEPARTURE_BUFFER_MINUTES = 5;
 
@@ -188,35 +191,20 @@ const osrmErrorSchema = z.object({
 // REQUEST RATE LIMITING
 // ============================================
 
-let lastRequestStartedAt =
-  Number.NEGATIVE_INFINITY;
+function acquireRoutingRequest(): () => void {
+  try {
+    return osrmRateLimiter.acquireImmediate();
+  } catch (error: unknown) {
+    if (error instanceof OsrmRateLimitError) {
+      throw new RoutingError(
+        'ROUTING_BUSY',
+        'The routing service is temporarily busy.',
+        429,
+      );
+    }
 
-let requestInProgress = false;
-
-function acquireRoutingRequest(): void {
-  const now = performance.now();
-
-  if (
-    requestInProgress ||
-    now - lastRequestStartedAt <
-      MIN_REQUEST_INTERVAL_MS
-  ) {
-    throw new RoutingError(
-      'ROUTING_BUSY',
-
-      'The routing service is temporarily busy.',
-
-      429,
-    );
+    throw error;
   }
-
-  requestInProgress = true;
-
-  lastRequestStartedAt = now;
-}
-
-function releaseRoutingRequest(): void {
-  requestInProgress = false;
 }
 
 // ============================================
@@ -284,7 +272,7 @@ function getRoutingBaseUrl(): string {
 async function requestOsrm(
   url: URL,
 ): Promise<unknown> {
-  acquireRoutingRequest();
+  const release = acquireRoutingRequest();
 
   try {
     const response = await fetch(url, {
@@ -387,7 +375,7 @@ async function requestOsrm(
       503,
     );
   } finally {
-    releaseRoutingRequest();
+    release();
   }
 }
 

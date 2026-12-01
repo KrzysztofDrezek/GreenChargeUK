@@ -21,6 +21,14 @@ import reservationRouter from './routes/reservation.routes.js';
 
 import geocodingRoutes from './routes/geocoding.routes.js';
 
+import {
+  createJourneyRouter,
+} from './routes/journey.routes.js';
+
+import {
+  journeyIntegrationDependencies,
+} from './services/journey-integration.service.js';
+
 const app = express();
 
 // ============================================
@@ -131,7 +139,15 @@ app.use(
 
 app.use(
   '/api/geocoding',
-   geocodingRoutes);
+  geocodingRoutes,
+);
+
+app.use(
+  '/api/journey',
+  createJourneyRouter(
+    journeyIntegrationDependencies,
+  ),
+);
 
 // ============================================
 // ROUTE NOT FOUND
