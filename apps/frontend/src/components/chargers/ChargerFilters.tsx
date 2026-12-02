@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import { useState } from 'react';
@@ -60,6 +61,8 @@ export default function ChargerFilters({
   disabled = false,
   allowDistanceSorting = false,
 }: ChargerFiltersProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
   const { settings } = useSettings();
 
   const [operatorSearch, setOperatorSearch] =
@@ -333,7 +336,7 @@ export default function ChargerFilters({
             <input
               type="search"
               className="app-input w-full"
-              placeholder="Search operators..."
+              placeholder={greenChargeT("Search operators...")}
               value={operatorSearch}
               onChange={(event) =>
                 setOperatorSearch(
@@ -349,7 +352,7 @@ export default function ChargerFilters({
               maxHeight: '16rem',
             }}
             role="group"
-            aria-label="Available charging operators"
+            aria-label={greenChargeT("Available charging operators")}
           >
             {visibleOperators.map((item) => (
               <label
@@ -382,7 +385,7 @@ export default function ChargerFilters({
                     size={15}
                     className="text-brand shrink-0"
                     fill="currentColor"
-                    aria-label="Preferred operator"
+                    aria-label={greenChargeT("Preferred operator")}
                   />
                 )}
 
@@ -395,8 +398,8 @@ export default function ChargerFilters({
             {visibleOperators.length === 0 && (
               <p className="text-muted text-sm p-3">
                 {isLoading
-                  ? 'Loading operators...'
-                  : 'No matching operators.'}
+                  ? greenChargeT("Loading operators...")
+                  : greenChargeT("No matching operators.")}
               </p>
             )}
           </div>
@@ -406,7 +409,7 @@ export default function ChargerFilters({
             role="status"
           >
             {values.operators.length === 0
-              ? 'All operators included'
+              ? greenChargeT("All operators included")
               : `${values.operators.length} operators selected`}
           </p>
 

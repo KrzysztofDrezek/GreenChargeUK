@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 import {
   useEffect,
@@ -331,6 +332,8 @@ function MapControls({
   isLoading,
   preserveInitialViewport,
 }: MapControlsProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
   const map = useMap();
   const hasRoute = route.length >= 2;
   const hasRecommendations = focusChargers.length > 0;
@@ -417,13 +420,13 @@ function MapControls({
           <Maximize size={18} aria-hidden="true" /><GreenChargeTranslatedText text={"Fit recommendations"} fallback={"Fit recommendations"} /></button>
       )}
       <button type="button" className="app-icon-button bg-surface min-h-11 min-w-11"
-        aria-label="Fit all map results" title="Fit all results"
+        aria-label={greenChargeT("Fit all map results")} title={greenChargeT("Fit all results")}
         onClick={() => fitBounds(allBounds, 15)}>
         <Maximize size={20} aria-hidden="true" />
       </button>
       {userLocation && (
         <button type="button" className="app-icon-button bg-surface min-h-11 min-w-11"
-          aria-label="Centre map on your location" title="Your location"
+          aria-label={greenChargeT("Centre map on your location")} title={greenChargeT("Your location")}
           onClick={() => {
             map.stop();
             map.setView([userLocation.latitude, userLocation.longitude], 13,
@@ -540,6 +543,8 @@ export default function ChargerMap({
   autoFit = true,
   fitKey,
 }: ChargerMapProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
   const {
     settings,
     resolvedDistanceUnit,
@@ -677,7 +682,7 @@ export default function ChargerMap({
             role="status"
           >
             {isLoading
-              ? 'Loading charging stations...'
+              ? greenChargeT("Loading charging stations...")
               : `${formatNumber(
                   markers.length,
                   language,
@@ -735,7 +740,7 @@ export default function ChargerMap({
 
       <div
         className="relative isolate w-full"
-        aria-label="Interactive charging station map"
+        aria-label={greenChargeT("Interactive charging station map")}
         role="region"
         aria-busy={isLoading}
       >
@@ -823,7 +828,7 @@ export default function ChargerMap({
 
                     <span>
                       {charger.operator ??
-                        'Unknown operator'}
+                        greenChargeT("Unknown operator")}
                     </span>
 
                     <span className="wrap-break-word">
@@ -832,7 +837,7 @@ export default function ChargerMap({
                         charger.city,
                         charger.postcode,
                       ].filter(Boolean).join(', ') ||
-                        'Address unavailable'}
+                        greenChargeT("Address unavailable")}
                     </span>
 
                     <span className="flex items-center gap-2">
@@ -859,7 +864,7 @@ export default function ChargerMap({
                       />
 
                       {maximumPower === null
-                        ? 'Power unknown'
+                        ? greenChargeT("Power unknown")
                         : formatPower(
                             maximumPower,
                             language,

@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../i18n/TranslatedText';
 
 import { useId, useState } from 'react';
@@ -36,6 +37,8 @@ import type {
 } from '../types/settings.types';
 
 export function SmartChargingPage() {
+  const greenChargeT = useGreenChargeTranslation();
+
   const headingId = useId();
   const searchId = useId();
   const chargerId = useId();
@@ -212,7 +215,7 @@ export function SmartChargingPage() {
             className={busy ? 'animate-spin' : ''}
             aria-hidden="true"
           />
-          {busy ? 'Updating forecasts…' : 'Refresh forecasts'}
+          {busy ? greenChargeT("Updating forecasts…") : greenChargeT("Refresh forecasts")}
         </button>
       </section>
 
@@ -327,7 +330,7 @@ export function SmartChargingPage() {
 
                 <p className="text-sm">
                   {bestWindow.error?.message ??
-                    'The energy forecast service is unavailable.'}
+                    greenChargeT("The energy forecast service is unavailable.")}
                 </p>
 
                 <button
@@ -400,8 +403,8 @@ export function SmartChargingPage() {
                     {window.durationHours}
                     {' '}
                     {window.durationHours === 1
-                      ? 'hour'
-                      : 'hours'}
+                      ? greenChargeT("hour")
+                      : greenChargeT("hours")}
                   </dd>
                 </div>
 
@@ -441,8 +444,8 @@ export function SmartChargingPage() {
 
                 <p className="text-sm">
                   {usableWindow
-                    ? 'Complete forecast data is available for the recommendation.'
-                    : 'This recommendation may be incomplete or outdated. Refresh forecasts before booking.'}
+                    ? greenChargeT("Complete forecast data is available for the recommendation.")
+                    : greenChargeT("This recommendation may be incomplete or outdated. Refresh forecasts before booking.")}
                 </p>
               </div>
             </div>
@@ -512,7 +515,7 @@ export function SmartChargingPage() {
               type="search"
               className="app-input min-w-0 flex-1"
               value={searchInput}
-              placeholder="Station, town or postcode"
+              placeholder={greenChargeT("Station, town or postcode")}
               onChange={(event) => {
                 setSearchInput(event.target.value);
               }}
@@ -611,7 +614,7 @@ export function SmartChargingPage() {
                     selectedCharger.city,
                     selectedCharger.postcode,
                   ].filter(Boolean).join(', ') ||
-                    'Address unavailable'}
+                    greenChargeT("Address unavailable")}
                 </p>
               </div>
             </div>

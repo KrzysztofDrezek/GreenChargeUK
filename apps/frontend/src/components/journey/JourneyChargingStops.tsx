@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 import { useEffect, useId, useState } from 'react';
 import { useReservationOwner } from '../../hooks/useReservations';
@@ -152,6 +153,8 @@ interface ChargingStopCardProps {
     onReserve?: (stop: JourneyChargingStop) => void;
 }
 function ChargingStopCard({ stop, stopNumber, reservationStatus, matchedReservation, now, reserve, isStale, isLoading, journeyFeasible, selected, singleColumn, onSelectCharger, onShowMap, onReserve, }: ChargingStopCardProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
     const headingId = useId();
     const { settings, resolvedDistanceUnit, } = useSettings();
     const language = settings.language;
@@ -215,7 +218,7 @@ function ChargingStopCard({ stop, stopNumber, reservationStatus, matchedReservat
               {charger.chargerName}
             </h3>
             <p className="mt-1 wrap-break-word text-sm text-muted">
-              {charger.operator ?? 'Unknown operator'}
+              {charger.operator ?? greenChargeT("Unknown operator")}
             </p>
             {address && (<p className="mt-2 flex items-start gap-2 text-xs text-muted">
                 <MapPin size={15} className="shrink-0" aria-hidden="true"/>
@@ -249,12 +252,12 @@ function ChargingStopCard({ stop, stopNumber, reservationStatus, matchedReservat
         <h4 className="flex items-center gap-2 font-semibold">
           <Clock size={19} className="text-brand" aria-hidden="true"/><GreenChargeTranslatedText text={"Charging schedule"} fallback={"Charging schedule"} /></h4>
         <dl className={gridClass}>
-          <DetailItem label="Estimated arrival" value={dateTime(stop.arrivalAt)}/>
-          <DetailItem label="Charging starts" value={dateTime(stop.chargingStartsAt)}/>
-          <DetailItem label="Charging ends" value={dateTime(stop.chargingEndsAt)}/>
-          <DetailItem label="Estimated departure" value={dateTime(stop.departureAt)}/>
-          <DetailItem label="Charging duration" value={duration(charging.estimatedChargingMinutes)}/>
-          <DetailItem label="Optional energy waiting time" value={duration(stop.waitingMinutes)}/>
+          <DetailItem label={greenChargeT("Estimated arrival")} value={dateTime(stop.arrivalAt)}/>
+          <DetailItem label={greenChargeT("Charging starts")} value={dateTime(stop.chargingStartsAt)}/>
+          <DetailItem label={greenChargeT("Charging ends")} value={dateTime(stop.chargingEndsAt)}/>
+          <DetailItem label={greenChargeT("Estimated departure")} value={dateTime(stop.departureAt)}/>
+          <DetailItem label={greenChargeT("Charging duration")} value={duration(charging.estimatedChargingMinutes)}/>
+          <DetailItem label={greenChargeT("Optional energy waiting time")} value={duration(stop.waitingMinutes)}/>
         </dl>
         {stop.waitingMinutes > 0 && (<div className="status-message status-info">
             <Leaf size={18} className="shrink-0" aria-hidden="true"/>
@@ -265,18 +268,18 @@ function ChargingStopCard({ stop, stopNumber, reservationStatus, matchedReservat
       <div className="flex flex-col gap-4 rounded-xl border border-line p-4">
         <h4 className="flex items-center gap-2 font-semibold">
           <BatteryCharging size={20} className="text-brand" aria-hidden="true"/><GreenChargeTranslatedText text={"Battery and energy"} fallback={"Battery and energy"} /></h4>
-        <BatteryLevel label="Battery on arrival" percentage={stop.batteryOnArrival.socPercentage} reserve={reserve} formattedPercentage={percentage(stop.batteryOnArrival.socPercentage)}/>
-        <BatteryLevel label="Battery after charging" percentage={stop.batteryOnDeparture.socPercentage} reserve={reserve} formattedPercentage={percentage(stop.batteryOnDeparture.socPercentage)}/>
+        <BatteryLevel label={greenChargeT("Battery on arrival")} percentage={stop.batteryOnArrival.socPercentage} reserve={reserve} formattedPercentage={percentage(stop.batteryOnArrival.socPercentage)}/>
+        <BatteryLevel label={greenChargeT("Battery after charging")} percentage={stop.batteryOnDeparture.socPercentage} reserve={reserve} formattedPercentage={percentage(stop.batteryOnDeparture.socPercentage)}/>
         <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Dashed marker: minimum battery reserve"} fallback={"Dashed marker: minimum battery reserve"} />{' '}
           ({percentage(reserve)}).
         </p>
         <dl className={gridClass}>
-          <DetailItem label="Energy added to battery" value={energy(charging.energyAddedToBatteryKwh)}/>
-          <DetailItem label="Energy drawn from charger" value={energy(charging.estimatedGridEnergyKwh)}/>
-          <DetailItem label="Station charging power" value={formatPower(charging.chargerPowerKw, language)}/>
-          <DetailItem label="Vehicle charging power limit" value={formatPower(charging.vehiclePowerLimitKw, language)}/>
-          <DetailItem label="Charging efficiency" value={percentage(charging.chargingEfficiencyPercentage)}/>
-          <DetailItem label="Estimated remaining range" value={distance(stop.batteryOnDeparture
+          <DetailItem label={greenChargeT("Energy added to battery")} value={energy(charging.energyAddedToBatteryKwh)}/>
+          <DetailItem label={greenChargeT("Energy drawn from charger")} value={energy(charging.estimatedGridEnergyKwh)}/>
+          <DetailItem label={greenChargeT("Station charging power")} value={formatPower(charging.chargerPowerKw, language)}/>
+          <DetailItem label={greenChargeT("Vehicle charging power limit")} value={formatPower(charging.vehiclePowerLimitKw, language)}/>
+          <DetailItem label={greenChargeT("Charging efficiency")} value={percentage(charging.chargingEfficiencyPercentage)}/>
+          <DetailItem label={greenChargeT("Estimated remaining range")} value={distance(stop.batteryOnDeparture
             .estimatedRemainingRangeKm)}/>
         </dl>
         {charging.taperIncluded && (<div className="flex items-start gap-2 text-xs text-muted">
@@ -304,10 +307,10 @@ function ChargingStopCard({ stop, stopNumber, reservationStatus, matchedReservat
           <div className="min-w-0">
             <p className="text-sm font-medium">
               {energyForecast.status === 'complete'
-            ? 'Complete forecast'
+            ? greenChargeT("Complete forecast")
             : energyForecast.status === 'partial'
-                ? 'Partial forecast'
-                : 'Energy forecast unavailable'}
+                ? greenChargeT("Partial forecast")
+                : greenChargeT("Energy forecast unavailable")}
             </p>
             <p className="mt-1 text-xs"><GreenChargeTranslatedText text={"Forecast coverage:"} fallback={"Forecast coverage:"} />{' '}
               {percentage(energyForecast.coveragePercentage)}
@@ -315,8 +318,8 @@ function ChargingStopCard({ stop, stopNumber, reservationStatus, matchedReservat
           </div>
         </div>
         <dl className={gridClass}>
-          <DetailItem label="Forecast period begins" value={dateTime(energyForecast.from)}/>
-          <DetailItem label="Forecast period ends" value={dateTime(energyForecast.to)}/>
+          <DetailItem label={greenChargeT("Forecast period begins")} value={dateTime(energyForecast.from)}/>
+          <DetailItem label={greenChargeT("Forecast period ends")} value={dateTime(energyForecast.to)}/>
         </dl>
         {energyForecast.fetchedAt && (<p className="text-xs text-muted"><GreenChargeTranslatedText text={"Forecast retrieved:"} fallback={"Forecast retrieved:"} />{' '}
             {dateTime(energyForecast.fetchedAt)}
@@ -351,10 +354,10 @@ function ChargingStopCard({ stop, stopNumber, reservationStatus, matchedReservat
         <h4 className="flex items-center gap-2 font-semibold">
           <Route size={20} className="text-brand" aria-hidden="true"/><GreenChargeTranslatedText text={"Driving and detour"} fallback={"Driving and detour"} /></h4>
         <dl className={gridClass}>
-          <DetailItem label="Distance from previous stop" value={distance(stop.distanceFromPreviousStopKm)}/>
-          <DetailItem label="Driving time from previous stop" value={duration(stop.drivingMinutesFromPreviousStop)}/>
-          <DetailItem label="Additional driving distance" value={distance(stop.detourDistanceKm)}/>
-          <DetailItem label="Additional driving time" value={duration(stop.detourMinutes)}/>
+          <DetailItem label={greenChargeT("Distance from previous stop")} value={distance(stop.distanceFromPreviousStopKm)}/>
+          <DetailItem label={greenChargeT("Driving time from previous stop")} value={duration(stop.drivingMinutesFromPreviousStop)}/>
+          <DetailItem label={greenChargeT("Additional driving distance")} value={distance(stop.detourDistanceKm)}/>
+          <DetailItem label={greenChargeT("Additional driving time")} value={duration(stop.detourMinutes)}/>
         </dl>
         <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Detour estimates may be approximate. Review any routing warnings in the journey summary."} fallback={"Detour estimates may be approximate. Review any routing warnings in the journey summary."} /></p>
       </div>
@@ -373,15 +376,15 @@ function ChargingStopCard({ stop, stopNumber, reservationStatus, matchedReservat
         <div role="status" className={`status-message ${reservationStatus === 'confirmed' ? 'status-success' : reservationStatus === 'mismatch' ? 'status-warning' : 'status-info'}`}>
           {reservationStatus === 'confirmed' ? <CheckCircle2 size={18} className="shrink-0" aria-hidden="true"/> : <Info size={18} className="shrink-0" aria-hidden="true"/>}
           <div className="flex min-w-0 flex-col gap-2">
-            <p className="font-semibold text-sm">{reservationStatus === 'confirmed' ? 'Reservation confirmed' : reservationStatus === 'mismatch' ? 'Reservation time mismatch' : reservationStatus === 'required' ? 'Reservation required' : 'Reservation status unknown'}</p>
-            <p className="text-xs">{reservationStatus === 'confirmed' ? 'Your demo reservation covers the planned charging session.' : reservationStatus === 'mismatch' ? 'Your reservation overlaps but does not cover the whole planned session. Review it in My reservations.' : reservationStatus === 'required' ? 'No matching demo reservation was found for this charging session.' : 'Current reservation ownership could not yet be verified.'}</p>
+            <p className="font-semibold text-sm">{reservationStatus === 'confirmed' ? greenChargeT("Reservation confirmed") : reservationStatus === 'mismatch' ? greenChargeT("Reservation time mismatch") : reservationStatus === 'required' ? greenChargeT("Reservation required") : greenChargeT("Reservation status unknown")}</p>
+            <p className="text-xs">{reservationStatus === 'confirmed' ? greenChargeT("Your demo reservation covers the planned charging session.") : reservationStatus === 'mismatch' ? greenChargeT("Your reservation overlaps but does not cover the whole planned session. Review it in My reservations.") : reservationStatus === 'required' ? greenChargeT("No matching demo reservation was found for this charging session.") : greenChargeT("Current reservation ownership could not yet be verified.")}</p>
             {matchedReservation && <p className="text-xs wrap-break-word"><GreenChargeTranslatedText text={"Reference:"} fallback={"Reference: "} />{matchedReservation.bookingReference} · {dateTime(matchedReservation.startsAt)} — {dateTime(matchedReservation.endsAt)}</p>}
           </div>
         </div>
-        {reservationStatus !== 'confirmed' && <p className="text-xs text-muted">{stop.simulatedReservationAvailable ? 'A demo reservation was available when this plan was calculated. Availability is checked again before booking.' : 'Demo reservation availability was not confirmed when this plan was calculated.'}</p>}
+        {reservationStatus !== 'confirmed' && <p className="text-xs text-muted">{stop.simulatedReservationAvailable ? greenChargeT("A demo reservation was available when this plan was calculated. Availability is checked again before booking.") : greenChargeT("Demo reservation availability was not confirmed when this plan was calculated.")}</p>}
         {validReservationDuration && (<dl className={gridClass}>
-            <DetailItem label="Reservation start" value={dateTime(stop.chargingStartsAt)}/>
-            <DetailItem label="Reservation duration" value={`${reservationDuration} ${reservationDuration === 1
+            <DetailItem label={greenChargeT("Reservation start")} value={dateTime(stop.chargingStartsAt)}/>
+            <DetailItem label={greenChargeT("Reservation duration")} value={`${reservationDuration} ${reservationDuration === 1
                 ? 'hour'
                 : 'hours'}`}/>
           </dl>)}
@@ -391,7 +394,7 @@ function ChargingStopCard({ stop, stopNumber, reservationStatus, matchedReservat
         <p className="text-xs text-muted"><GreenChargeTranslatedText text={"This is an internal GreenChargeUK demonstration reservation. It does not reserve a physical charging point or confirm actual station availability."} fallback={"This is an internal GreenChargeUK demonstration reservation. It does not reserve a physical charging point or confirm actual station availability."} /></p>
         {onReserve && (<button type="button" className="app-button-primary min-h-11 w-full justify-center" disabled={!canReserve} onClick={handleReserve}>
             <CalendarCheck size={18} aria-hidden="true"/>
-            {reservationStatus === 'confirmed' ? 'Already reserved' : 'Create demo reservation'}
+            {reservationStatus === 'confirmed' ? greenChargeT("Already reserved") : greenChargeT("Create demo reservation")}
           </button>)}
       </div>
       {/* STATION ACTIONS */}
@@ -404,6 +407,8 @@ function ChargingStopCard({ stop, stopNumber, reservationStatus, matchedReservat
     </article>);
 }
 export function JourneyChargingStops({ plan, isStale = false, isLoading = false, compact = false, selectedChargerId = null, onSelectCharger, onShowMap, onReserve, }: JourneyChargingStopsProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
     const headingId = useId();
     const bookingStatus = useStopReservations(plan);
     const [now, setNow] = useState(() => Date.now());
@@ -436,8 +441,8 @@ export function JourneyChargingStops({ plan, isStale = false, isLoading = false,
           {formatNumber(plan.chargingStops.length, language)}
           {' '}
           {plan.chargingStops.length === 1
-            ? 'stop'
-            : 'stops'}
+            ? greenChargeT("stop")
+            : greenChargeT("stops")}
         </span>
       </div>
       {plan.chargingStops.length > 0 && <div className="flex flex-wrap items-center gap-3">

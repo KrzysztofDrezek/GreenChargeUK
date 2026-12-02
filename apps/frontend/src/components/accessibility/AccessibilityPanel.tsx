@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import {
@@ -72,6 +73,8 @@ export function AccessibilityPanel({
   isOpen,
   onClose,
 }: AccessibilityPanelProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
   const dialogRef =
     useRef<HTMLDialogElement>(null);
 
@@ -137,7 +140,7 @@ export function AccessibilityPanel({
           <button
             type="button"
             className="app-icon-button"
-            aria-label="Close accessibility settings"
+            aria-label={greenChargeT("Close accessibility settings")}
             onClick={onClose}
             autoFocus
           >
@@ -201,7 +204,7 @@ export function AccessibilityPanel({
 
             <div
               className="accessibility-colour-preview"
-              aria-label="Charger access colour preview"
+              aria-label={greenChargeT("Charger access colour preview")}
             >
               {[
                 ['public', 'Public'],

@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import { useEffect, useId, useState } from 'react';
@@ -60,6 +61,8 @@ export function SavedJourneys({
   onOpen,
   onDelete,
 }: SavedJourneysProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
   const headingId = useId();
   const contentId = useId();
 
@@ -239,7 +242,7 @@ useEffect(() => {
 
                           <p className="mt-1 wrap-break-word text-sm font-semibold">
                             {journey.form.origin?.displayName ??
-                              'Unknown origin'}
+                              greenChargeT("Unknown origin")}
                           </p>
                         </div>
                       </div>
@@ -256,7 +259,7 @@ useEffect(() => {
 
                           <p className="mt-1 wrap-break-word text-sm font-semibold">
                             {journey.form.destination?.displayName ??
-                              'Unknown destination'}
+                              greenChargeT("Unknown destination")}
                           </p>
                         </div>
                       </div>
@@ -324,8 +327,8 @@ useEffect(() => {
                           />
 
                           {active
-                            ? 'Resume journey'
-                            : 'Open journey'}
+                            ? greenChargeT("Resume journey")
+                            : greenChargeT("Open journey")}
                         </button>
 
                         <button

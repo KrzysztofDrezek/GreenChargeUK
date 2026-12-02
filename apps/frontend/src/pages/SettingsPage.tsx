@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../i18n/TranslatedText';
 
 import { useId, useState } from 'react';
@@ -273,6 +274,8 @@ const FONT_OPTIONS: readonly FontScale[] = [
 ];
 
 export function SettingsPage() {
+  const greenChargeT = useGreenChargeTranslation();
+
   const headingId = useId();
 
   const {
@@ -417,8 +420,8 @@ export function SettingsPage() {
           )}
           <p className="text-sm leading-relaxed">
             {storageStatus === 'available'
-              ? 'Preferences are saved automatically in this browser.'
-              : 'Local storage is unavailable. Preferences may be lost when you close the application.'}
+              ? greenChargeT("Preferences are saved automatically in this browser.")
+              : greenChargeT("Local storage is unavailable. Preferences may be lost when you close the application.")}
           </p>
         </div>
       </section>
@@ -445,12 +448,12 @@ export function SettingsPage() {
         }
       >
         <SettingsSection
-          title="Appearance"
-          description="Choose how GreenChargeUK looks on your device."
+          title={greenChargeT("Appearance")}
+          description={greenChargeT("Choose how GreenChargeUK looks on your device.")}
           icon={Palette}
         >
           <SettingSelect
-            label="Application theme"
+            label={greenChargeT("Application theme")}
             value={settings.theme}
             options={THEME_OPTIONS}
             onChange={setTheme}
@@ -465,14 +468,14 @@ export function SettingsPage() {
               <p className="text-sm font-semibold"><GreenChargeTranslatedText text={"Active theme"} fallback={"Active theme"} /></p>
               <p className="text-sm text-muted">
                 {resolvedTheme === 'dark'
-                  ? 'Dark mode'
-                  : 'Light mode'}
+                  ? greenChargeT("Dark mode")
+                  : greenChargeT("Light mode")}
               </p>
             </div>
           </div>
           <SettingSelect
-            label="Motion preference"
-            description="Reduce animations and interface transitions."
+            label={greenChargeT("Motion preference")}
+            description={greenChargeT("Reduce animations and interface transitions.")}
             value={accessibility.motionPreference}
             options={MOTION_OPTIONS}
             onChange={(motionPreference) => {
@@ -482,46 +485,46 @@ export function SettingsPage() {
         </SettingsSection>
 
         <SettingsSection
-          title="Language and region"
-          description="Configure language and regional display preferences."
+          title={greenChargeT("Language and region")}
+          description={greenChargeT("Configure language and regional display preferences.")}
           icon={Globe2}
         >
           <SettingSelect
-            label="Application language"
+            label={greenChargeT("Application language")}
             value={settings.language}
             options={languageOptions}
             onChange={setLanguage}
           />
           <SettingField
-            label="Supported country"
-            description="The demonstration currently provides UK charging station and electricity forecast data."
+            label={greenChargeT("Supported country")}
+            description={greenChargeT("The demonstration currently provides UK charging station and electricity forecast data.")}
           >
             <div className="rounded-lg border border-line bg-surface-secondary p-3 text-sm font-semibold">
-              {country?.name ?? 'United Kingdom'}
+              {country?.name ?? greenChargeT("United Kingdom")}
             </div>
           </SettingField>
           <SettingSelect
-            label="Distance units"
-            description="Choose how road distances are displayed."
+            label={greenChargeT("Distance units")}
+            description={greenChargeT("Choose how road distances are displayed.")}
             value={settings.distanceUnit}
             options={DISTANCE_OPTIONS}
             onChange={setDistanceUnit}
           />
           <p className="text-xs leading-relaxed text-muted"><GreenChargeTranslatedText text={"Active distance unit:"} fallback={"Active distance unit:"} />{' '}
             {resolvedDistanceUnit === 'mi'
-              ? 'Miles'
-              : 'Kilometres'}
+              ? greenChargeT("Miles")
+              : greenChargeT("Kilometres")}
             {' · '}<GreenChargeTranslatedText text={"Time zone: Europe/London"} fallback={"Time zone: Europe/London"} />{' · '}<GreenChargeTranslatedText text={"Currency: GBP"} fallback={"Currency: GBP"} /></p>
         </SettingsSection>
 
         <SettingsSection
-          title="Visual accessibility"
-          description="Adjust colours, contrast and text size."
+          title={greenChargeT("Visual accessibility")}
+          description={greenChargeT("Adjust colours, contrast and text size.")}
           icon={Accessibility}
         >
           <SettingSelect
-            label="Colour vision preference"
-            description="Adapt interface colours to your visual needs."
+            label={greenChargeT("Colour vision preference")}
+            description={greenChargeT("Adapt interface colours to your visual needs.")}
             value={accessibility.colourVision}
             options={COLOUR_VISION_OPTIONS}
             onChange={(colourVision) => {
@@ -529,12 +532,12 @@ export function SettingsPage() {
             }}
           />
           <SettingField
-            label="Text size"
-            description="Increase application text size without removing essential functionality."
+            label={greenChargeT("Text size")}
+            description={greenChargeT("Increase application text size without removing essential functionality.")}
           >
             <div
               role="group"
-              aria-label="Text size"
+              aria-label={greenChargeT("Text size")}
               className="flex flex-wrap gap-2"
             >
               {FONT_OPTIONS.map((fontScale) => (
@@ -559,32 +562,32 @@ export function SettingsPage() {
             </div>
           </SettingField>
           <SettingToggle
-            label="High contrast"
-            description="Increase the contrast of interface elements and boundaries."
+            label={greenChargeT("High contrast")}
+            description={greenChargeT("Increase the contrast of interface elements and boundaries.")}
             checked={accessibility.highContrast}
             onChange={(highContrast) => {
               updateAccessibility({ highContrast });
             }}
           />
           <SettingToggle
-            label="Enhanced text spacing"
-            description="Increase spacing to improve readability."
+            label={greenChargeT("Enhanced text spacing")}
+            description={greenChargeT("Increase spacing to improve readability.")}
             checked={accessibility.enhancedTextSpacing}
             onChange={(enhancedTextSpacing) => {
               updateAccessibility({ enhancedTextSpacing });
             }}
           />
           <SettingToggle
-            label="Additional text labels"
-            description="Show supplementary text labels where available."
+            label={greenChargeT("Additional text labels")}
+            description={greenChargeT("Show supplementary text labels where available.")}
             checked={accessibility.showTextLabels}
             onChange={(showTextLabels) => {
               updateAccessibility({ showTextLabels });
             }}
           />
           <SettingToggle
-            label="Simplified interface"
-            description="Reduce decorative elements and prioritise simpler layouts."
+            label={greenChargeT("Simplified interface")}
+            description={greenChargeT("Reduce decorative elements and prioritise simpler layouts.")}
             checked={accessibility.simplifiedInterface}
             onChange={(simplifiedInterface) => {
               updateAccessibility({ simplifiedInterface });
@@ -624,17 +627,17 @@ export function SettingsPage() {
         </SettingsSection>
 
         <SettingsSection
-          title="Charging preferences"
-          description="Set your preferred charging duration and data presentation."
+          title={greenChargeT("Charging preferences")}
+          description={greenChargeT("Set your preferred charging duration and data presentation.")}
           icon={Zap}
         >
           <SettingField
-            label="Default charging duration"
-            description="Used when opening energy optimisation tools."
+            label={greenChargeT("Default charging duration")}
+            description={greenChargeT("Used when opening energy optimisation tools.")}
           >
             <div
               role="group"
-              aria-label="Default charging duration"
+              aria-label={greenChargeT("Default charging duration")}
               className="grid grid-cols-2 gap-2 sm:grid-cols-3"
             >
               {CHARGING_DURATIONS.map(
@@ -659,14 +662,14 @@ export function SettingsPage() {
                     <Clock size={16} aria-hidden="true" />
                     {duration}
                     {' '}
-                    {duration === 1 ? 'hour' : 'hours'}
+                    {duration === 1 ? greenChargeT("hour") : greenChargeT("hours")}
                   </button>
                 ),
               )}
             </div>
           </SettingField>
           <SettingSelect
-            label="Energy data presentation"
+            label={greenChargeT("Energy data presentation")}
             value={energyPreferences.defaultView}
             options={ENERGY_VIEW_OPTIONS}
             onChange={(defaultView) => {
@@ -674,7 +677,7 @@ export function SettingsPage() {
             }}
           />
           <SettingSelect
-            label="Default charging station view"
+            label={greenChargeT("Default charging station view")}
             value={chargerPreferences.defaultView}
             options={CHARGER_VIEW_OPTIONS}
             onChange={(defaultView) => {
@@ -690,8 +693,8 @@ export function SettingsPage() {
         <VehiclePreferences />
 
       <SettingsSection
-        title="Preferred charging operators"
-        description="Manage preferred charging networks and membership-related preferences."
+        title={greenChargeT("Preferred charging operators")}
+        description={greenChargeT("Manage preferred charging networks and membership-related preferences.")}
         icon={MapPin}
       >
         <form
@@ -711,7 +714,7 @@ export function SettingsPage() {
               className="app-input min-w-0 flex-1"
               type="text"
               maxLength={100}
-              placeholder="e.g. bp pulse"
+              placeholder={greenChargeT("e.g. bp pulse")}
               value={operatorInput}
               onChange={(event) => {
                 setOperatorInput(event.target.value);
@@ -755,8 +758,8 @@ export function SettingsPage() {
         )}
 
         <SettingToggle
-          label="Prioritise preferred operators"
-          description="Use your saved operator preferences in supported charging station searches."
+          label={greenChargeT("Prioritise preferred operators")}
+          description={greenChargeT("Use your saved operator preferences in supported charging station searches.")}
           checked={
             chargerPreferences.prioritisePreferredOperators
           }
@@ -771,8 +774,8 @@ export function SettingsPage() {
       </SettingsSection>
 
       <SettingsSection
-        title="Privacy and local storage"
-        description="Understand how your application data is stored."
+        title={greenChargeT("Privacy and local storage")}
+        description={greenChargeT("Understand how your application data is stored.")}
         icon={Shield}
       >
         <div className="flex items-start gap-3 rounded-xl border border-line bg-surface-secondary p-4">
@@ -796,8 +799,8 @@ export function SettingsPage() {
       </SettingsSection>
 
       <SettingsSection
-        title="Restore default settings"
-        description="Reset appearance, language, accessibility and charging preferences."
+        title={greenChargeT("Restore default settings")}
+        description={greenChargeT("Reset appearance, language, accessibility and charging preferences.")}
         icon={RotateCcw}
       >
         {confirmReset ? (

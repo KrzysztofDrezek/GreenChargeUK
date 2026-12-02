@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import { useId } from 'react';
@@ -143,6 +144,8 @@ export function JourneySummary({
   executionTimeMs = null,
   compact = false,
 }: JourneySummaryProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
   const headingId = useId();
 
   const {
@@ -420,7 +423,7 @@ export function JourneySummary({
               <p className="mt-1 text-sm text-muted">
                 {isFeasible
                   ? dateTime(summary.estimatedArrivalAt)
-                  : 'Arrival could not be verified'}
+                  : greenChargeT("Arrival could not be verified")}
               </p>
             </div>
           </div>
@@ -469,8 +472,8 @@ export function JourneySummary({
           icon={Route}
           label={
             isFeasible
-              ? 'Planned journey distance'
-              : 'Original road distance'
+              ? greenChargeT("Planned journey distance")
+              : greenChargeT("Original road distance")
           }
           value={
             isFeasible
@@ -480,13 +483,13 @@ export function JourneySummary({
           description={
             isFeasible
               ? `Original route: ${distance(summary.originalDistanceKm)}`
-              : 'A feasible charging route was not verified.'
+              : greenChargeT("A feasible charging route was not verified.")
           }
         />
 
         <MetricCard
           icon={Clock}
-          label="Total journey time"
+          label={greenChargeT("Total journey time")}
           value={
             isFeasible
               ? duration(summary.totalJourneyMinutes)
@@ -495,13 +498,13 @@ export function JourneySummary({
           description={
             isFeasible
               ? `Driving: ${duration(summary.drivingMinutes)}`
-              : 'A complete journey time cannot be estimated.'
+              : greenChargeT("A complete journey time cannot be estimated.")
           }
         />
 
         <MetricCard
           icon={BatteryCharging}
-          label="Charging stops"
+          label={greenChargeT("Charging stops")}
           value={
             isFeasible
               ? formatNumber(
@@ -512,16 +515,16 @@ export function JourneySummary({
           }
           description={
             !isFeasible
-              ? 'A complete charging plan is unavailable.'
+              ? greenChargeT("A complete charging plan is unavailable.")
               : hasChargingStops
                 ? `Charging time: ${duration(summary.chargingMinutes)}`
-                : 'No charging stops required.'
+                : greenChargeT("No charging stops required.")
           }
         />
 
         <MetricCard
           icon={Battery}
-          label="Battery at destination"
+          label={greenChargeT("Battery at destination")}
           value={
             isFeasible
               ? percentage(summary.arrivalSocPercentage)
@@ -539,7 +542,7 @@ export function JourneySummary({
 
         <MetricCard
           icon={Leaf}
-          label="Forecast clean energy during charging"
+          label={greenChargeT("Forecast clean energy during charging")}
           value={
             isFeasible
               ? cleanEnergyValue
@@ -555,13 +558,13 @@ export function JourneySummary({
           description={
             isFeasible
               ? forecastDescription
-              : 'No verified charging schedule.'
+              : greenChargeT("No verified charging schedule.")
           }
         />
 
         <MetricCard
           icon={ShieldCheck}
-          label="Lowest battery level"
+          label={greenChargeT("Lowest battery level")}
           value={
             isFeasible
               ? percentage(
@@ -577,7 +580,7 @@ export function JourneySummary({
           description={
             isFeasible
               ? `${formatNumber(reserveMargin, language, 2)} percentage points above reserve`
-              : 'Battery reserve could not be verified for the complete journey.'
+              : greenChargeT("Battery reserve could not be verified for the complete journey.")
           }
         />
       </div>
@@ -596,32 +599,32 @@ export function JourneySummary({
 
             <dl className="mt-2">
               <DetailRow
-                label="Driving time"
+                label={greenChargeT("Driving time")}
                 value={duration(summary.drivingMinutes)}
               />
 
               <DetailRow
-                label="Charging time"
+                label={greenChargeT("Charging time")}
                 value={duration(summary.chargingMinutes)}
               />
 
               <DetailRow
-                label="Waiting for cleaner energy"
+                label={greenChargeT("Waiting for cleaner energy")}
                 value={duration(summary.waitingMinutes)}
               />
 
               <DetailRow
-                label="Intermediate stops"
+                label={greenChargeT("Intermediate stops")}
                 value={duration(summary.waypointMinutes)}
               />
 
               <DetailRow
-                label="Total journey time"
+                label={greenChargeT("Total journey time")}
                 value={duration(summary.totalJourneyMinutes)}
               />
 
               <DetailRow
-                label="Additional journey distance"
+                label={greenChargeT("Additional journey distance")}
                 value={distance(summary.additionalDistanceKm)}
               />
             </dl>
@@ -637,32 +640,32 @@ export function JourneySummary({
 
             <dl className="mt-2">
               <DetailRow
-                label="Usable battery capacity"
+                label={greenChargeT("Usable battery capacity")}
                 value={energy(vehicle.batteryCapacityKwh)}
               />
 
               <DetailRow
-                label="Starting battery energy"
+                label={greenChargeT("Starting battery energy")}
                 value={energy(batteryModel.startingEnergyKwh)}
               />
 
               <DetailRow
-                label="Energy used for driving"
+                label={greenChargeT("Energy used for driving")}
                 value={energy(summary.estimatedDrivingEnergyKwh)}
               />
 
               <DetailRow
-                label="Energy added to battery"
+                label={greenChargeT("Energy added to battery")}
                 value={energy(summary.estimatedChargingEnergyKwh)}
               />
 
               <DetailRow
-                label="Energy drawn from chargers"
+                label={greenChargeT("Energy drawn from chargers")}
                 value={energy(summary.estimatedGridEnergyKwh)}
               />
 
               <DetailRow
-                label="Estimated charging losses"
+                label={greenChargeT("Estimated charging losses")}
                 value={
                   energy(
                     Math.max(
@@ -735,7 +738,7 @@ export function JourneySummary({
                     summary.preferredOperatorStopCount,
                     language,
                   )
-                : 'Unavailable'}
+                : greenChargeT("Unavailable")}
             </dd>
           </div>
         </dl>
@@ -787,10 +790,10 @@ export function JourneySummary({
                   <div className="min-w-0">
                     <p className="text-xs font-semibold uppercase">
                       {warning.severity === 'critical'
-                        ? 'Critical'
+                        ? greenChargeT("Critical")
                         : warning.severity === 'warning'
-                          ? 'Warning'
-                          : 'Information'}
+                          ? greenChargeT("Warning")
+                          : greenChargeT("Information")}
                     </p>
 
                     <p className="mt-1 wrap-break-word text-sm">

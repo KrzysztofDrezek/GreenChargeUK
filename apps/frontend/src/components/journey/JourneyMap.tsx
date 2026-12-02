@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import {
@@ -516,6 +517,8 @@ function ChargerPopup({
   stopNumber,
   onViewDetails,
 }: ChargerPopupProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
   const {
     settings,
     resolvedDistanceUnit,
@@ -536,7 +539,7 @@ function ChargerPopup({
 
       <div className="text-xs">
         {charger.operator ??
-          'Unknown operator'}
+          greenChargeT("Unknown operator")}
       </div>
 
       <div className="text-xs"><GreenChargeTranslatedText text={"Compatible charging power:"} fallback={"Compatible charging power:"} />{' '}
@@ -679,6 +682,8 @@ function JourneyMapContent({
   onSelectCharger,
   onViewChargerDetails,
 }: JourneyMapContentProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
   const {
     reducedMotion,
   } = useSettings();
@@ -965,7 +970,7 @@ function JourneyMapContent({
                     waypoint
                       .stopDurationMinutes ?? 0
                   }
-                  {' min'}
+                  {greenChargeT("min")}
                 </div>
               </Popup>
             </Marker>
@@ -1066,6 +1071,8 @@ export function JourneyMap({
   onSelectCharger,
   onViewChargerDetails,
 }: JourneyMapProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
   const headingId = useId();
 
   const dialogHeadingId = useId();
@@ -1163,7 +1170,7 @@ export function JourneyMap({
     <div className="min-w-0 space-y-3">
       <div
         role="group"
-        aria-label="Journey route view"
+        aria-label={greenChargeT("Journey route view")}
         className="flex flex-wrap gap-2"
       >
         {ROUTE_VIEW_OPTIONS.map(
@@ -1337,8 +1344,8 @@ export function JourneyMap({
           />
 
           {preferSeparateMap
-            ? 'Open map'
-            : 'Expand map'}
+            ? greenChargeT("Open map")
+            : greenChargeT("Expand map")}
         </button>
       </div>
 
@@ -1454,7 +1461,7 @@ export function JourneyMap({
 
                   language,
                 )
-              : 'Unavailable'}
+              : greenChargeT("Unavailable")}
           </p>
 
           <p className="mt-1 text-xs text-muted">
@@ -1467,7 +1474,7 @@ export function JourneyMap({
                     language,
                   )
                 } driving time`
-              : 'No verified charging route'}
+              : greenChargeT("No verified charging route")}
           </p>
         </div>
       </div>
@@ -1542,7 +1549,7 @@ export function JourneyMap({
 
                   <p className="mt-1 text-xs text-muted">
                     {stop.charger.operator ??
-                      'Unknown operator'}
+                      greenChargeT("Unknown operator")}
                   </p>
                 </div>
               </div>

@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import { useId } from 'react';
@@ -131,6 +132,8 @@ export function ReservationCalendar({
   onSelectStart,
   onRefresh,
 }: ReservationCalendarProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
   const headingId = useId();
   const dateInputId = useId();
 
@@ -232,7 +235,7 @@ export function ReservationCalendar({
           <button
             type="button"
             className="app-icon-button"
-            aria-label="Previous day"
+            aria-label={greenChargeT("Previous day")}
             disabled={disabled || date <= today}
             onClick={() => changeDate(-1)}
           >
@@ -258,7 +261,7 @@ export function ReservationCalendar({
           <button
             type="button"
             className="app-icon-button"
-            aria-label="Next day"
+            aria-label={greenChargeT("Next day")}
             disabled={disabled}
             onClick={() => changeDate(1)}
           >
@@ -401,7 +404,7 @@ export function ReservationCalendar({
       {calendar && (
         <div
           className="flex flex-wrap gap-x-4 gap-y-2"
-          aria-label="Calendar legend"
+          aria-label={greenChargeT("Calendar legend")}
         >
           {LEGEND_STATUSES.map((status) => (
             <span
@@ -435,7 +438,7 @@ export function ReservationCalendar({
 
           <div
             role="group"
-            aria-label="Reservation start times"
+            aria-label={greenChargeT("Reservation start times")}
             className={
               singleColumn
                 ? 'grid grid-cols-1 gap-2'

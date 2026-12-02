@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import {
@@ -348,6 +349,8 @@ export function JourneyBatteryChart({
   isStale = false,
   compact = false,
 }: JourneyBatteryChartProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
   const headingId = useId();
 
   const chartId = useId();
@@ -585,7 +588,7 @@ export function JourneyBatteryChart({
         {!preferTable && (
           <div
             role="group"
-            aria-label="Battery profile view"
+            aria-label={greenChargeT("Battery profile view")}
             className="flex flex-wrap gap-2"
           >
             <button
@@ -654,7 +657,7 @@ export function JourneyBatteryChart({
 
       <div className={gridClass}>
         <BatteryMetric
-          label="Starting battery"
+          label={greenChargeT("Starting battery")}
           value={
             percentage(
               plan.summary.startingSocPercentage,
@@ -668,7 +671,7 @@ export function JourneyBatteryChart({
         />
 
         <BatteryMetric
-          label="Minimum reserve"
+          label={greenChargeT("Minimum reserve")}
           value={percentage(reserve)}
           description={
             energy(
@@ -678,7 +681,7 @@ export function JourneyBatteryChart({
         />
 
         <BatteryMetric
-          label="Lowest battery level"
+          label={greenChargeT("Lowest battery level")}
           value={
             journeyFeasible
               ? percentage(
@@ -690,7 +693,7 @@ export function JourneyBatteryChart({
         />
 
         <BatteryMetric
-          label="Battery at destination"
+          label={greenChargeT("Battery at destination")}
           value={
             journeyFeasible
               ? percentage(
@@ -730,8 +733,8 @@ export function JourneyBatteryChart({
         <div className="min-w-0">
           <p className="font-semibold">
             {journeyFeasible
-              ? 'Minimum battery reserve maintained'
-              : 'Complete battery profile not verified'}
+              ? greenChargeT("Minimum battery reserve maintained")
+              : greenChargeT("Complete battery profile not verified")}
           </p>
 
           <p className="mt-1 text-sm">
@@ -1234,8 +1237,8 @@ export function JourneyBatteryChart({
               }
             >
               {selectedPoint.reserveMaintained
-                ? 'Battery reserve maintained'
-                : 'Battery below minimum reserve'}
+                ? greenChargeT("Battery reserve maintained")
+                : greenChargeT("Battery below minimum reserve")}
             </p>
           </div>
         )}
@@ -1343,8 +1346,8 @@ export function JourneyBatteryChart({
                   }
                 >
                   {point.reserveMaintained
-                    ? 'Reserve maintained'
-                    : 'Below minimum reserve'}
+                    ? greenChargeT("Reserve maintained")
+                    : greenChargeT("Below minimum reserve")}
                 </p>
               </article>
             ))}

@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import {
@@ -37,6 +38,8 @@ export function ChargingDurationSelector({
   disabled = false,
   compact = false,
 }: ChargingDurationSelectorProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
   return (
     <article
       className={
@@ -74,7 +77,7 @@ export function ChargingDurationSelector({
           <span className="font-semibold">
             {duration}
             {' '}
-            {duration === 1 ? 'hour' : 'hours'}
+            {duration === 1 ? greenChargeT("hour") : greenChargeT("hours")}
           </span>
         </div>
       </header>
@@ -107,7 +110,7 @@ export function ChargingDurationSelector({
               </span>
 
               <span className="charging-duration-unit">
-                {hours === 1 ? 'hour' : 'hours'}
+                {hours === 1 ? greenChargeT("hour") : greenChargeT("hours")}
               </span>
             </button>
           ))}
@@ -127,7 +130,7 @@ export function ChargingDurationSelector({
         ) : (
           <p className="text-muted text-sm"><GreenChargeTranslatedText text={"Selected duration:"} fallback={"Selected duration: "} />{duration}
             {' '}
-            {duration === 1 ? 'hour' : 'hours'}.
+            {duration === 1 ? greenChargeT("hour") : greenChargeT("hours")}.
           </p>
         )}
       </div>

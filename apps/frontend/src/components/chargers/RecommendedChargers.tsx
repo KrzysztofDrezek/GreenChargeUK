@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import {
@@ -179,6 +180,8 @@ export default function RecommendedChargers({
 
   maxResults,
 }: RecommendedChargersProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
   const {
     settings,
     resolvedDistanceUnit,
@@ -215,7 +218,7 @@ export default function RecommendedChargers({
   return (
     <section
       className="flex min-w-0 flex-col gap-4"
-      aria-label="Recommended chargers"
+      aria-label={greenChargeT("Recommended chargers")}
       aria-busy={isLoading}
     >
       {/* HEADER */}
@@ -446,7 +449,7 @@ export default function RecommendedChargers({
           {visibleChargers.length > 0 && (
             <ul
               className="flex min-w-0 flex-col gap-3"
-              aria-label="Recommended charging stations"
+              aria-label={greenChargeT("Recommended charging stations")}
             >
               {visibleChargers.map(
                 (charger) => {
@@ -520,8 +523,8 @@ export default function RecommendedChargers({
 
                         {preferred && (
                           <span
-                            title="Preferred operator"
-                            aria-label="Preferred operator"
+                            title={greenChargeT("Preferred operator")}
+                            aria-label={greenChargeT("Preferred operator")}
                             className="shrink-0 text-warning"
                           >
                             <Star
@@ -578,7 +581,7 @@ export default function RecommendedChargers({
                                   charger.travel.durationMinutes,
                                   language,
                                 )
-                              : 'Unavailable'}
+                              : greenChargeT("Unavailable")}
                           </p>
                         </div>
 
@@ -590,8 +593,8 @@ export default function RecommendedChargers({
                             />
 
                             {hasRoadRoute
-                              ? 'Road distance'
-                              : 'Straight-line distance'}
+                              ? greenChargeT("Road distance")
+                              : greenChargeT("Straight-line distance")}
                           </div>
 
                           <p className="mt-1 font-semibold">
@@ -610,7 +613,7 @@ export default function RecommendedChargers({
                                     resolvedDistanceUnit,
                                     language,
                                   )
-                                : 'Unavailable'}
+                                : greenChargeT("Unavailable")}
                           </p>
                         </div>
 
@@ -627,7 +630,7 @@ export default function RecommendedChargers({
                                   maximumPower,
                                   language,
                                 )
-                              : 'Unknown'}
+                              : greenChargeT("Unknown")}
                           </p>
                         </div>
                       </div>
@@ -664,7 +667,7 @@ export default function RecommendedChargers({
                           <span className="font-medium"><GreenChargeTranslatedText text={"Reported charging cost:"} fallback={"Reported charging cost:"} /></span>{' '}
 
                           {charger.usageCost ??
-                            'Not provided'}
+                            greenChargeT("Not provided")}
                         </p>
                       )}
 

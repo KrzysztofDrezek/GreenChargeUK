@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../i18n/TranslatedText';
 import {
   Suspense,
@@ -92,6 +93,8 @@ function isChargerInsideViewport(
 }
 // CHARGERS PAGE
 export default function ChargersPage() {
+  const greenChargeT = useGreenChargeTranslation();
+
   const {
     settings,
     reducedMotion,
@@ -479,7 +482,7 @@ export default function ChargersPage() {
             }
           />
 
-          {isFetching ? 'Updating...' : 'Refresh data'}
+          {isFetching ? greenChargeT("Updating...") : greenChargeT("Refresh data")}
         </button>
       </header>
 
@@ -488,7 +491,7 @@ export default function ChargersPage() {
         <button type="button" className="app-button" aria-expanded={nearbyOpen}
           aria-controls="nearby-chargers-panel" onClick={toggleNearby}>
           <MapIcon size={18} aria-hidden="true" />
-          {nearbyOpen ? 'Hide nearby charger search' : 'Find chargers near a location'}
+          {nearbyOpen ? greenChargeT("Hide nearby charger search") : greenChargeT("Find chargers near a location")}
         </button>
         <div id="nearby-chargers-panel" hidden={!nearbyOpen}>
           {nearbyOpen && <NearbyChargersPanel
@@ -526,7 +529,7 @@ export default function ChargersPage() {
               id="charger-search"
               type="search"
               className="app-input w-full"
-              placeholder="Search by name, city or postcode..."
+              placeholder={greenChargeT("Search by name, city or postcode...")}
               value={searchInput}
               onChange={(event) =>
                 setSearchDraft({
@@ -578,7 +581,7 @@ export default function ChargersPage() {
           <div
             className="flex flex-wrap gap-2"
             role="group"
-            aria-label="Charging station display"
+            aria-label={greenChargeT("Charging station display")}
           >
             <button
               type="button"
@@ -699,10 +702,10 @@ export default function ChargersPage() {
         <div>
           <p className="font-semibold">
             {listLoading
-              ? 'Loading charging stations...'
+              ? greenChargeT("Loading charging stations...")
               : localResultsAvailable || catalogue.data
                 ? `${formatNumber(total, language)} charging stations found`
-                : 'Charging station results unavailable'}
+                : greenChargeT("Charging station results unavailable")}
           </p>
 
           {localResultsAvailable && viewport && (
@@ -756,7 +759,7 @@ export default function ChargersPage() {
                   ? mapCatalogue.progress.percentage
                   : undefined
               }
-              aria-label="Map catalogue download progress"
+              aria-label={greenChargeT("Map catalogue download progress")}
             />
 
             <p className="text-muted text-sm">
@@ -768,7 +771,7 @@ export default function ChargersPage() {
                     mapCatalogue.progress.total,
                     language,
                   )} stations loaded`
-                : 'Retrieving station catalogue...'}
+                : greenChargeT("Retrieving station catalogue...")}
             </p>
           </div>
         )}
@@ -867,7 +870,7 @@ export default function ChargersPage() {
           {total > 0 && (
             <nav
               className="flex flex-wrap items-center justify-center gap-3"
-              aria-label="Charging station results pages"
+              aria-label={greenChargeT("Charging station results pages")}
             >
               <button
                 type="button"

@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import {
@@ -91,6 +92,8 @@ export default function LocationPickerDialog({
 
   disabled = false,
 }: LocationPickerDialogProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
   const dialogRef =
     useRef<HTMLDialogElement | null>(null);
 
@@ -212,8 +215,8 @@ export default function LocationPickerDialog({
             <button
               type="button"
               className="app-icon-button min-h-11 min-w-11 shrink-0"
-              aria-label="Close location picker"
-              title="Close location picker"
+              aria-label={greenChargeT("Close location picker")}
+              title={greenChargeT("Close location picker")}
               onClick={onClose}
             >
               <X
@@ -227,7 +230,7 @@ export default function LocationPickerDialog({
 
           <div className="flex min-w-0 flex-col gap-4 p-4 sm:p-5">
             <ErrorBoundary
-              sectionName="Location picker map"
+              sectionName={greenChargeT("Location picker map")}
             >
               <Suspense
                 fallback={<MapLoadingFallback />}

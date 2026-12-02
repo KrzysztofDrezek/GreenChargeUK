@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import {
@@ -23,6 +24,8 @@ import {
 // ============================================
 
 export function AppLayout() {
+  const greenChargeT = useGreenChargeTranslation();
+
   const [isMenuOpen, setIsMenuOpen] =
     useState(false);
 
@@ -165,7 +168,7 @@ export function AppLayout() {
         id="mobile-sidebar-dialog"
         ref={menuDialogRef}
         className="mobile-sidebar-dialog"
-        aria-label="Navigation menu"
+        aria-label={greenChargeT("Navigation menu")}
         onClose={closeMenu}
         onCancel={(event) => {
           event.preventDefault();

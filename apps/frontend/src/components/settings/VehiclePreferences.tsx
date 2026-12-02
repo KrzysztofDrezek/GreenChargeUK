@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import { useId, useState } from 'react';
@@ -136,6 +137,8 @@ function fromForm(
 }
 
 export function VehiclePreferences() {
+  const greenChargeT = useGreenChargeTranslation();
+
   const id = useId();
   const { settings } = useSettings();
 
@@ -280,10 +283,10 @@ export function VehiclePreferences() {
         <p className="text-sm font-semibold"><GreenChargeTranslatedText text={"Configuration status"} fallback={"Configuration status"} /></p>
         <p className="mt-2 text-sm text-muted">
           {dirty
-            ? 'Unsaved changes'
+            ? greenChargeT("Unsaved changes")
             : hasSaved
-              ? 'Custom vehicle preferences saved'
-              : 'Using demonstration default values'}
+              ? greenChargeT("Custom vehicle preferences saved")
+              : greenChargeT("Using demonstration default values")}
         </p>
       </div>
 
@@ -305,7 +308,7 @@ export function VehiclePreferences() {
             type="text"
             className="app-input w-full"
             maxLength={VEHICLE_LIMITS.maximumVehicleNameLength}
-            placeholder="My electric vehicle"
+            placeholder={greenChargeT("My electric vehicle")}
             value={form.vehicleName}
             onChange={(event) => {
               updateField('vehicleName', event.target.value);

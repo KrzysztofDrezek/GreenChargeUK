@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import {
@@ -195,6 +196,8 @@ function MapControls({
   onPositionChange,
   disabled,
 }: MapInteractionProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
   const map = useMap();
 
   function selectMapCentre(): void {
@@ -220,7 +223,7 @@ function MapControls({
         type="button"
         className="app-button min-h-11"
         disabled={disabled}
-        aria-label="Zoom in"
+        aria-label={greenChargeT("Zoom in")}
         onClick={() => {
           map.zoomIn();
         }}
@@ -235,7 +238,7 @@ function MapControls({
         type="button"
         className="app-button min-h-11"
         disabled={disabled}
-        aria-label="Zoom out"
+        aria-label={greenChargeT("Zoom out")}
         onClick={() => {
           map.zoomOut();
         }}
@@ -307,6 +310,8 @@ export default function LocationPickerMap({
   height = 'clamp(18rem, 50dvh, 36rem)',
   disabled = false,
 }: LocationPickerMapProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
   const configuration =
     COUNTRY_MAP_CONFIGURATION[countryCode];
 
@@ -358,7 +363,7 @@ export default function LocationPickerMap({
   return (
     <section
       className="flex min-w-0 flex-col gap-3"
-      aria-label="Location picker"
+      aria-label={greenChargeT("Location picker")}
     >
       <div className="flex min-w-0 items-start gap-3">
         <MapPin

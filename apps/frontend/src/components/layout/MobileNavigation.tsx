@@ -1,4 +1,3 @@
-import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import { NavLink } from 'react-router-dom';
 
@@ -10,14 +9,9 @@ import {
   Menu,
 } from 'lucide-react';
 
-import type {
-  LucideIcon,
-} from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 
-// ============================================
-// GREENCHARGE UK
-// Mobile Navigation
-// ============================================
+import { useAppTranslation } from '../../i18n/useAppTranslation';
 
 interface MobileNavigationProps {
   onMenuOpen: () => void;
@@ -31,10 +25,6 @@ interface MobileNavigationItem {
   icon: LucideIcon;
 }
 
-// ============================================
-// PRIMARY MOBILE NAVIGATION
-// ============================================
-
 const navigationItems:
   readonly MobileNavigationItem[] = [
     {
@@ -46,7 +36,7 @@ const navigationItems:
     {
       path: '/chargers',
       label: 'Chargers',
-      accessibleLabel: 'Find charging stations',
+      accessibleLabel: 'Find Chargers',
       icon: MapPin,
     },
     {
@@ -63,18 +53,16 @@ const navigationItems:
     },
   ];
 
-// ============================================
-// MOBILE NAVIGATION COMPONENT
-// ============================================
-
 export function MobileNavigation({
   onMenuOpen,
   isMenuOpen,
 }: MobileNavigationProps) {
+  const t = useAppTranslation();
+
   return (
     <nav
       className="mobile-navigation"
-      aria-label="Mobile navigation"
+      aria-label={t('Mobile navigation')}
     >
       <ul className="mobile-navigation-list">
         {navigationItems.map((item) => {
@@ -89,7 +77,7 @@ export function MobileNavigation({
                 to={item.path}
                 end={item.path === '/'}
                 className="mobile-nav-link"
-                aria-label={item.accessibleLabel}
+                aria-label={t(item.accessibleLabel)}
               >
                 <span
                   className="mobile-nav-icon"
@@ -102,7 +90,7 @@ export function MobileNavigation({
                 </span>
 
                 <span className="mobile-nav-label">
-                  {item.label}
+                  {t(item.label)}
                 </span>
               </NavLink>
             </li>
@@ -115,7 +103,7 @@ export function MobileNavigation({
           <button
             type="button"
             className="mobile-nav-link mobile-nav-more"
-            aria-label="Open more navigation options"
+            aria-label={t('Open more navigation options')}
             aria-controls="mobile-sidebar-dialog"
             aria-expanded={isMenuOpen}
             onClick={onMenuOpen}
@@ -130,7 +118,9 @@ export function MobileNavigation({
               />
             </span>
 
-            <span className="mobile-nav-label"><GreenChargeTranslatedText text={"More"} fallback={"More"} /></span>
+            <span className="mobile-nav-label">
+              {t('More')}
+            </span>
           </button>
         </li>
       </ul>

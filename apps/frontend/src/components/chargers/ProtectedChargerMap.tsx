@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import { lazy, Suspense } from 'react';
@@ -59,9 +60,11 @@ function MapLoading() {
 export default function ProtectedChargerMap(
   props: ChargerMapProps,
 ) {
+  const greenChargeT = useGreenChargeTranslation();
+
   return (
     <ErrorBoundary
-      sectionName="Interactive charging station map"
+      sectionName={greenChargeT("Interactive charging station map")}
     >
       <Suspense fallback={<MapLoading />}>
         <ChargerMap {...props} />

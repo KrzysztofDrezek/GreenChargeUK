@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 import { useId, useState } from 'react';
 
@@ -69,6 +70,8 @@ export function EmissionsCalculator({
   isLoading = false,
   isStale = false,
 }: EmissionsCalculatorProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
   const id = useId();
   const { settings } = useSettings();
   const language = settings.language;
@@ -239,8 +242,8 @@ export function EmissionsCalculator({
               {days.length === 0 && (
                 <option value="">
                   {isLoading
-                    ? 'Loading forecast…'
-                    : 'No forecast available'}
+                    ? greenChargeT("Loading forecast…")
+                    : greenChargeT("No forecast available")}
                 </option>
               )}
 
@@ -248,9 +251,9 @@ export function EmissionsCalculator({
                 <option key={day.date} value={day.date}>
                   {formatFullDate(day.date, language)}
                   {day.status === 'partial'
-                    ? ' — Partial forecast'
+                    ? greenChargeT("— Partial forecast")
                     : day.status === 'unavailable'
-                      ? ' — Unavailable'
+                      ? greenChargeT("— Unavailable")
                       : ''}
                 </option>
               ))}
@@ -458,8 +461,8 @@ export function EmissionsCalculator({
 
               <p className="text-sm font-medium">
                 {estimate.status === 'complete'
-                  ? 'Based on complete daily forecast data'
-                  : 'Based on partial daily forecast data'}
+                  ? greenChargeT("Based on complete daily forecast data")
+                  : greenChargeT("Based on partial daily forecast data")}
               </p>
             </>
           ) : (
@@ -468,10 +471,10 @@ export function EmissionsCalculator({
 
               <p className="text-sm">
                 {isLoading
-                  ? 'Waiting for electricity forecast data.'
+                  ? greenChargeT("Waiting for electricity forecast data.")
                   : !energy
-                    ? 'Enter valid charging parameters to calculate emissions.'
-                    : 'An emissions estimate is unavailable for the selected date.'}
+                    ? greenChargeT("Enter valid charging parameters to calculate emissions.")
+                    : greenChargeT("An emissions estimate is unavailable for the selected date.")}
               </p>
             </div>
           )}
@@ -505,7 +508,7 @@ export function EmissionsCalculator({
             className="overflow-x-auto rounded-xl border border-line"
             tabIndex={0}
             role="region"
-            aria-label="Emissions breakdown table"
+            aria-label={greenChargeT("Emissions breakdown table")}
           >
             <table className="w-full border-collapse text-sm">
               <thead className="bg-surface-secondary">
@@ -677,22 +680,22 @@ export function EmissionsCalculator({
 
                   <span className="text-xl font-bold tabular-nums">
                     {item.totalEmissionsKg === null
-                      ? 'Unavailable'
+                      ? greenChargeT("Unavailable")
                       : `${number(item.totalEmissionsKg)} kg CO₂`}
                   </span>
 
                   <span className="text-xs text-muted">
                     {item.carbonIntensityGramsPerKwh === null
-                      ? 'No intensity estimate'
+                      ? greenChargeT("No intensity estimate")
                       : `${number(item.carbonIntensityGramsPerKwh)} gCO₂/kWh`}
                   </span>
 
                   <span className="text-xs text-muted">
                     {item.status === 'complete'
-                      ? 'Complete forecast'
+                      ? greenChargeT("Complete forecast")
                       : item.status === 'partial'
-                        ? 'Partial forecast'
-                        : 'Forecast unavailable'}
+                        ? greenChargeT("Partial forecast")
+                        : greenChargeT("Forecast unavailable")}
                   </span>
 
                   {isLowest && (
@@ -720,8 +723,8 @@ export function EmissionsCalculator({
         >
           <Info size={18} aria-hidden="true" />
           {showFactors
-            ? 'Hide emission factors'
-            : 'View emission factors and methodology'}
+            ? greenChargeT("Hide emission factors")
+            : greenChargeT("View emission factors and methodology")}
         </button>
 
         <div

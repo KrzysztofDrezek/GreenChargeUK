@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import {
@@ -110,6 +111,8 @@ export default function ChargerRoutePanel({
 
   compact = false,
 }: ChargerRoutePanelProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
   const {
     settings,
     resolvedDistanceUnit,
@@ -147,7 +150,7 @@ export default function ChargerRoutePanel({
         'flex min-w-0 flex-col',
         compact ? 'gap-3' : 'gap-4',
       ].join(' ')}
-      aria-label="Charger route planner"
+      aria-label={greenChargeT("Charger route planner")}
       aria-busy={isLoading}
     >
       {/* HEADER */}
@@ -171,8 +174,8 @@ export default function ChargerRoutePanel({
           <button
             type="button"
             className="app-icon-button min-h-11 min-w-11 shrink-0"
-            aria-label="Clear route"
-            title="Clear route"
+            aria-label={greenChargeT("Clear route")}
+            title={greenChargeT("Clear route")}
             onClick={onClear}
           >
             <X
@@ -200,7 +203,7 @@ export default function ChargerRoutePanel({
             <p className="font-semibold wrap-break-word">
               {
                 origin?.displayName ??
-                'Not selected'
+                greenChargeT("Not selected")
               }
             </p>
           </div>
@@ -248,7 +251,7 @@ export default function ChargerRoutePanel({
                     chargingStartsAt,
                     language,
                   )
-                : 'No charging time selected'}
+                : greenChargeT("No charging time selected")}
             </p>
           </div>
         </div>
@@ -278,7 +281,7 @@ export default function ChargerRoutePanel({
                     value={minutes}
                   >
                     {minutes === 0
-                      ? 'No extra buffer'
+                      ? greenChargeT("No extra buffer")
                       : `${minutes} minutes`}
                   </option>
                 ),
@@ -313,10 +316,10 @@ export default function ChargerRoutePanel({
           )}
 
           {isLoading
-            ? 'Calculating route...'
+            ? greenChargeT("Calculating route...")
             : route
-              ? 'Recalculate route'
-              : 'Calculate route'}
+              ? greenChargeT("Recalculate route")
+              : greenChargeT("Calculate route")}
         </button>
       )}
 
@@ -399,8 +402,8 @@ export default function ChargerRoutePanel({
 
           <p className="text-sm">
             {origin
-              ? 'Calculate a route to see estimated driving time and road distance.'
-              : 'Choose a starting location before calculating a route.'}
+              ? greenChargeT("Calculate a route to see estimated driving time and road distance.")
+              : greenChargeT("Choose a starting location before calculating a route.")}
           </p>
         </div>
       )}

@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import { Link } from 'react-router-dom';
@@ -112,6 +113,8 @@ export function EnergySummaryCards({
   stationsLoading = false,
   stationsError = false,
 }: EnergySummaryCardsProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
   const { settings } = useSettings();
 
   const language = settings.language;
@@ -190,10 +193,10 @@ export function EnergySummaryCards({
   return (
     <div
       className="dashboard-grid"
-      aria-label="Energy and charging overview"
+      aria-label={greenChargeT("Energy and charging overview")}
     >
       <SummaryCard
-        title="Clean Energy Today"
+        title={greenChargeT("Clean Energy Today")}
         icon={Leaf}
         value={formatPercentage(
           today?.cleanEnergyPercentage,
@@ -219,7 +222,7 @@ export function EnergySummaryCards({
       </SummaryCard>
 
       <SummaryCard
-        title="Cleanest Day"
+        title={greenChargeT("Cleanest Day")}
         icon={CalendarDays}
         value={formatPercentage(
           cleanestDay?.cleanEnergyPercentage,
@@ -238,7 +241,7 @@ export function EnergySummaryCards({
       </SummaryCard>
 
       <SummaryCard
-        title="Best Charging Window"
+        title={greenChargeT("Best Charging Window")}
         icon={Zap}
         value={formatPercentage(
           recommendedWindow
@@ -264,7 +267,7 @@ export function EnergySummaryCards({
             <p className="text-muted text-sm mt-1">
               {formatNumber(duration, language)}
               {' '}
-              {duration === 1 ? 'hour' : 'hours'}
+              {duration === 1 ? greenChargeT("hour") : greenChargeT("hours")}
               {<GreenChargeTranslatedText text={"charging session"} fallback={" charging session"} />}
             </p>
           </>
@@ -280,7 +283,7 @@ export function EnergySummaryCards({
       </SummaryCard>
 
       <SummaryCard
-        title="UK Charging Stations"
+        title={greenChargeT("UK Charging Stations")}
         icon={MapPin}
         value={formatNumber(
           stationCount,
@@ -297,7 +300,7 @@ export function EnergySummaryCards({
       </SummaryCard>
 
       <SummaryCard
-        title="Estimated Carbon Intensity"
+        title={greenChargeT("Estimated Carbon Intensity")}
         icon={Cloud}
         value={
           carbonIntensity === null

@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import {
@@ -82,6 +83,8 @@ export default function ChargerList({
   isLoading = false,
   compact = false,
 }: ChargerListProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
   const {
     settings,
     resolvedDistanceUnit,
@@ -154,7 +157,7 @@ export default function ChargerList({
           ? 'grid grid-cols-1 gap-3'
           : 'grid grid-cols-1 xl:grid-cols-2 gap-4'
       }
-      aria-label="Charging stations"
+      aria-label={greenChargeT("Charging stations")}
       aria-busy={isLoading}
     >
       {chargers.map((charger) => {
@@ -224,7 +227,7 @@ export default function ChargerList({
 
                   <p className="text-muted mt-1 wrap-break-word">
                     {charger.operator ??
-                      'Unknown operator'}
+                      greenChargeT("Unknown operator")}
                   </p>
                 </div>
 
@@ -233,7 +236,7 @@ export default function ChargerList({
                     size={21}
                     className="text-brand shrink-0"
                     fill="currentColor"
-                    aria-label="Preferred operator"
+                    aria-label={greenChargeT("Preferred operator")}
                   />
                 )}
               </div>
@@ -242,7 +245,7 @@ export default function ChargerList({
 
               <p className="text-muted wrap-break-word">
                 {address ||
-                  'Address unavailable'}
+                  greenChargeT("Address unavailable")}
               </p>
 
               {/* ACCESS AND POWER */}
@@ -278,7 +281,7 @@ export default function ChargerList({
                   />
 
                   {maximumPower === null
-                    ? 'Power unknown'
+                    ? greenChargeT("Power unknown")
                     : formatPower(
                         maximumPower,
                         language,

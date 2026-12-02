@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import {
@@ -412,6 +413,8 @@ function OperatorSelector({
   disabled,
   validationError,
 }: OperatorSelectorProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
   const id = useId();
 
   const [search, setSearch] = useState('');
@@ -605,7 +608,7 @@ function OperatorSelector({
             style={{
               paddingInlineStart: '2.5rem',
             }}
-            placeholder="Search charging networks"
+            placeholder={greenChargeT("Search charging networks")}
             value={search}
             disabled={disabled}
             onChange={(event) => {
@@ -717,7 +720,7 @@ function OperatorSelector({
           }
         >
           {showAll
-            ? 'Show fewer operators'
+            ? greenChargeT("Show fewer operators")
             : `Show all ${filteredOperators.length} operators`}
         </button>
       )}
@@ -754,6 +757,8 @@ export function JourneyPreferences({
   disabled = false,
   compact = false,
 }: JourneyPreferencesProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
   const headingId = useId();
 
   const {
@@ -1044,8 +1049,8 @@ export function JourneyPreferences({
         />
 
         <PreferenceCheckbox
-          title="Use preferred operators only"
-          description="Exclude charging stations operated by other networks. This may make some journeys impossible."
+          title={greenChargeT("Use preferred operators only")}
+          description={greenChargeT("Exclude charging stations operated by other networks. This may make some journeys impossible.")}
           checked={preferredOperatorsOnly}
           disabled={
             disabled ||
@@ -1102,8 +1107,8 @@ export function JourneyPreferences({
 
         <div className={fieldGridClass}>
           <PreferenceCheckbox
-            title="Allow membership chargers"
-            description="Include stations that require a membership, subscription or charging network account."
+            title={greenChargeT("Allow membership chargers")}
+            description={greenChargeT("Include stations that require a membership, subscription or charging network account.")}
             checked={
               preferences.allowMembershipChargers ??
               false
@@ -1118,8 +1123,8 @@ export function JourneyPreferences({
           />
 
           <PreferenceCheckbox
-            title="Allow prior-arrangement chargers"
-            description="Include stations that may require advance permission or arrangements with the operator."
+            title={greenChargeT("Allow prior-arrangement chargers")}
+            description={greenChargeT("Include stations that may require advance permission or arrangements with the operator.")}
             checked={
               preferences.allowPriorArrangementChargers ??
               false
@@ -1134,8 +1139,8 @@ export function JourneyPreferences({
           />
 
           <PreferenceCheckbox
-            title="Allow restricted chargers"
-            description="Include restricted stations only if you have permission to use them."
+            title={greenChargeT("Allow restricted chargers")}
+            description={greenChargeT("Include restricted stations only if you have permission to use them.")}
             checked={
               preferences.allowRestrictedChargers ??
               false
@@ -1199,10 +1204,10 @@ export function JourneyPreferences({
 
           <span className="text-sm text-muted">
             {hasAdvancedErrors
-              ? 'Review required'
+              ? greenChargeT("Review required")
               : showAdvanced
-                ? 'Hide'
-                : 'Show'}
+                ? greenChargeT("Hide")
+                : greenChargeT("Show")}
           </span>
         </button>
 
@@ -1219,7 +1224,7 @@ export function JourneyPreferences({
 
               <div className={fieldGridClass}>
                 <NumericSelect
-                  label="Charger search corridor"
+                  label={greenChargeT("Charger search corridor")}
                   value={corridorRadius}
                   options={[
                     ...new Set([
@@ -1232,7 +1237,7 @@ export function JourneyPreferences({
                       first - second,
                   )}
                   formatOption={formatCorridor}
-                  description="Maximum geographic distance from the original route when searching for charging stations."
+                  description={greenChargeT("Maximum geographic distance from the original route when searching for charging stations.")}
                   error={
                     getError('corridorRadiusKm')
                   }
@@ -1245,7 +1250,7 @@ export function JourneyPreferences({
                 />
 
                 <NumericSelect
-                  label="Maximum detour time"
+                  label={greenChargeT("Maximum detour time")}
                   value={maximumDetour}
                   options={[
                     ...new Set([
@@ -1258,7 +1263,7 @@ export function JourneyPreferences({
                       first - second,
                   )}
                   formatOption={formatMinutes}
-                  description="Maximum permitted additional driving time for each charging stop when the detour can be verified."
+                  description={greenChargeT("Maximum permitted additional driving time for each charging stop when the detour can be verified.")}
                   error={
                     getError('maximumDetourMinutes')
                   }
@@ -1271,7 +1276,7 @@ export function JourneyPreferences({
                 />
 
                 <NumericSelect
-                  label="Minimum charging power"
+                  label={greenChargeT("Minimum charging power")}
                   value={minimumPower}
                   options={chargingPowerOptions}
                   formatOption={(power) =>
@@ -1279,7 +1284,7 @@ export function JourneyPreferences({
                       ? 'No minimum'
                       : `${numberFormatter.format(power)} kW`
                   }
-                  description="Minimum effective charging power required from a compatible station."
+                  description={greenChargeT("Minimum effective charging power required from a compatible station.")}
                   error={
                     getError(
                       'minimumChargingPowerKw',
@@ -1294,7 +1299,7 @@ export function JourneyPreferences({
                 />
 
                 <NumericSelect
-                  label="Maximum green energy waiting time"
+                  label={greenChargeT("Maximum green energy waiting time")}
                   value={maximumGreenWaiting}
                   options={[
                     ...new Set([
@@ -1311,7 +1316,7 @@ export function JourneyPreferences({
                       ? 'No waiting'
                       : formatMinutes(minutes)
                   }
-                  description="Maximum optional waiting time per stop for a cleaner charging period."
+                  description={greenChargeT("Maximum optional waiting time per stop for a cleaner charging period.")}
                   error={
                     getError(
                       'maximumGreenWaitingMinutes',
@@ -1372,7 +1377,7 @@ export function JourneyPreferences({
 
             <dd className="mt-1 text-sm font-semibold">
               {preferredOperators.length === 0
-                ? 'Any compatible operator'
+                ? greenChargeT("Any compatible operator")
                 : `${preferredOperators.length} selected`}
             </dd>
           </div>
@@ -1398,7 +1403,7 @@ export function JourneyPreferences({
 
             <dd className="mt-1 text-sm font-semibold">
               {minimumPower === 0
-                ? 'No minimum'
+                ? greenChargeT("No minimum")
                 : `${minimumPower} kW`}
             </dd>
           </div>

@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import { useState } from 'react';
@@ -78,6 +79,8 @@ export function Header({
   onAccessibilityOpen,
   isMenuOpen,
 }: HeaderProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
   const navigate = useNavigate();
 
   const {
@@ -158,7 +161,7 @@ export function Header({
         <button
           type="button"
           className="app-icon-button header-menu-button"
-          aria-label="Open navigation"
+          aria-label={greenChargeT("Open navigation")}
           aria-controls="mobile-sidebar-dialog"
           aria-expanded={isMenuOpen}
           onClick={onMenuOpen}
@@ -184,7 +187,7 @@ export function Header({
         <form
           role="search"
           className="header-search"
-          aria-label="Search charging stations"
+          aria-label={greenChargeT("Search charging stations")}
           onSubmit={handleSearch}
         >
           <label
@@ -196,7 +199,7 @@ export function Header({
             id="header-charger-search"
             type="search"
             className="header-search-input"
-            placeholder="Search chargers, locations..."
+            placeholder={greenChargeT("Search chargers, locations...")}
             value={search}
             maxLength={200}
             autoComplete="off"
@@ -208,7 +211,7 @@ export function Header({
           <button
             type="submit"
             className="header-search-button"
-            aria-label="Search"
+            aria-label={greenChargeT("Search")}
           >
             <Search
               size={21}
@@ -295,9 +298,9 @@ export function Header({
           <button
             type="button"
             className="app-icon-button header-accessibility-button"
-            aria-label="Open accessibility settings"
+            aria-label={greenChargeT("Open accessibility settings")}
             aria-haspopup="dialog"
-            title="Accessibility settings"
+            title={greenChargeT("Accessibility settings")}
             onClick={onAccessibilityOpen}
           >
             <Accessibility

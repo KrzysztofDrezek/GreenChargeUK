@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import { useId, useState } from 'react';
@@ -113,6 +114,8 @@ function ReservationCard({
   onKeepReservation,
   onViewStation,
 }: ReservationCardProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
   const confirmationId = useId();
 
   const { settings } = useSettings();
@@ -145,7 +148,7 @@ function ReservationCard({
           </h3>
 
           <p className="mt-1 text-sm text-muted">
-            {reservation.operator ?? 'Unknown operator'}
+            {reservation.operator ?? greenChargeT("Unknown operator")}
             {reservation.city
               ? ` · ${reservation.city}`
               : ''}
@@ -200,8 +203,8 @@ function ReservationCard({
             {reservation.durationHours}
             {' '}
             {reservation.durationHours === 1
-              ? 'hour'
-              : 'hours'}
+              ? greenChargeT("hour")
+              : greenChargeT("hours")}
           </dd>
         </div>
 
@@ -318,8 +321,8 @@ function ReservationCard({
               )}
 
               {isCancelling
-                ? 'Cancelling…'
-                : 'Confirm cancellation'}
+                ? greenChargeT("Cancelling…")
+                : greenChargeT("Confirm cancellation")}
             </button>
           </div>
         </section>
@@ -358,6 +361,8 @@ export function ReservationList({
   onViewStation,
   onDismissMessage,
 }: ReservationListProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
   const headingId = useId();
 
   const [pendingCancellationId, setPendingCancellationId] =
@@ -454,7 +459,7 @@ export function ReservationList({
       {ownerAvailable && (
         <div
           role="group"
-          aria-label="Filter reservations"
+          aria-label={greenChargeT("Filter reservations")}
           className="flex flex-wrap gap-2"
         >
           {FILTER_OPTIONS.map((option) => (
@@ -583,8 +588,8 @@ export function ReservationList({
 
             <p className="text-sm text-muted">
               {filter === 'all'
-                ? 'Your demo reservations will appear here.'
-                : 'No reservations match the selected filter.'}
+                ? greenChargeT("Your demo reservations will appear here.")
+                : greenChargeT("No reservations match the selected filter.")}
             </p>
 
             {filter !== 'all' && (
@@ -647,7 +652,7 @@ export function ReservationList({
         (totalPages > 1 || offset > 0) && (
           <nav
             className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4"
-            aria-label="Reservation pagination"
+            aria-label={greenChargeT("Reservation pagination")}
           >
             <button
               type="button"

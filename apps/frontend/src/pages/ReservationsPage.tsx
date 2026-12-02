@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../i18n/TranslatedText';
 
 import {
@@ -97,6 +98,8 @@ function StationPicker({
   onSelect,
   onClose,
 }: StationPickerProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   const { settings } = useSettings();
@@ -160,7 +163,7 @@ function StationPicker({
           <button
             type="button"
             className="app-icon-button"
-            aria-label="Close station picker"
+            aria-label={greenChargeT("Close station picker")}
             onClick={onClose}
           >
             <X size={22} aria-hidden="true" />
@@ -177,8 +180,8 @@ function StationPicker({
           <input
             type="search"
             className="app-input min-w-0 flex-1"
-            aria-label="Search charging stations"
-            placeholder="Name, city or operator"
+            aria-label={greenChargeT("Search charging stations")}
+            placeholder={greenChargeT("Name, city or operator")}
             value={draft}
             maxLength={200}
             onChange={(event) =>
@@ -279,7 +282,7 @@ function StationPicker({
                             </p>
 
                             <p className="mt-1 text-xs text-muted">
-                              {charger.operator ?? 'Unknown operator'}
+                              {charger.operator ?? greenChargeT("Unknown operator")}
                             </p>
 
                             <p className="mt-1 wrap-break-word text-xs text-muted">
@@ -305,7 +308,7 @@ function StationPicker({
                           <span className="rounded-lg border border-line bg-surface px-2 py-1">
                             {access
                               ? RESERVATION_ACCESS_LABELS[access.category]
-                              : 'Access unknown'}
+                              : greenChargeT("Access unknown")}
                           </span>
                         </div>
 
@@ -320,10 +323,10 @@ function StationPicker({
                           onClick={() => onSelect(charger)}
                         >
                           {unavailable
-                            ? 'Reservation unavailable'
+                            ? greenChargeT("Reservation unavailable")
                             : selected
-                              ? 'Use selected station'
-                              : 'Select station'}
+                              ? greenChargeT("Use selected station")
+                              : greenChargeT("Select station")}
                         </button>
                       </div>
                     </li>
@@ -334,7 +337,7 @@ function StationPicker({
               {total > SEARCH_PAGE_SIZE && (
                 <nav
                   className="flex flex-wrap items-center justify-between gap-2"
-                  aria-label="Station search pagination"
+                  aria-label={greenChargeT("Station search pagination")}
                 >
                   <button
                     type="button"
@@ -439,6 +442,8 @@ function buildListQuery(
 // ============================================
 
 export function ReservationsPage() {
+  const greenChargeT = useGreenChargeTranslation();
+
   const navigate = useNavigate();
   const [parameters] = useSearchParams();
 
@@ -720,7 +725,7 @@ export function ReservationsPage() {
 
       <nav
         className="app-card flex flex-wrap gap-3"
-        aria-label="Reservation sections"
+        aria-label={greenChargeT("Reservation sections")}
       >
         <button
           type="button"
@@ -753,8 +758,8 @@ export function ReservationsPage() {
         <button
           type="button"
           className="app-icon-button"
-          aria-label="Refresh reservation data"
-          title="Refresh reservation data"
+          aria-label={greenChargeT("Refresh reservation data")}
+          title={greenChargeT("Refresh reservation data")}
           disabled={reservations.isMutating}
           onClick={reservations.refreshAll}
         >

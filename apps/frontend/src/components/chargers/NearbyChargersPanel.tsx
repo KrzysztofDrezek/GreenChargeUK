@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import {
@@ -104,6 +105,8 @@ export default function NearbyChargersPanel({
 
   compact = false,
 }: NearbyChargersPanelProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
   const {
     settings,
     resolvedDistanceUnit,
@@ -413,7 +416,7 @@ export default function NearbyChargersPanel({
   return (
     <section
       className="flex min-w-0 flex-col gap-5"
-      aria-label="Nearby charging stations"
+      aria-label={greenChargeT("Nearby charging stations")}
     >
       {/* LOCATION AND SEARCH SETTINGS */}
 
@@ -434,7 +437,7 @@ export default function NearbyChargersPanel({
 
         <LocationSearch
           key={locationRevision}
-          label="Starting location"
+          label={greenChargeT("Starting location")}
           value={location}
           onChange={handleLocationChange}
           defaultCountry="GB"
@@ -547,7 +550,7 @@ export default function NearbyChargersPanel({
             <p className="text-sm text-muted">
               {preferredOperators.length > 0
                 ? `${preferredOperators.length} preferred operator(s) configured.`
-                : 'Configure preferred operators in Settings.'}
+                : greenChargeT("Configure preferred operators in Settings.")}
             </p>
           </div>
         </div>
@@ -582,8 +585,8 @@ export default function NearbyChargersPanel({
           <Search size={20} aria-hidden="true" />
 
           {recommended.isLoading
-            ? 'Finding charging stations...'
-            : 'Find recommended chargers'}
+            ? greenChargeT("Finding charging stations...")
+            : greenChargeT("Find recommended chargers")}
         </button>
 
         {!location && !isBusy && (
@@ -628,7 +631,7 @@ export default function NearbyChargersPanel({
         <section
           ref={routePanelRef}
           tabIndex={-1}
-          aria-label="Selected charging journey"
+          aria-label={greenChargeT("Selected charging journey")}
           className="app-card flex min-w-0 flex-col gap-4 scroll-mt-48"
         >
           <div className="flex items-center gap-2">
@@ -701,7 +704,7 @@ export default function NearbyChargersPanel({
         onSelect={handleMapLocation}
         value={location}
         countryCode="GB"
-        title="Choose your starting location"
+        title={greenChargeT("Choose your starting location")}
       />
     </section>
   );

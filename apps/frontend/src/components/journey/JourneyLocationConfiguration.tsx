@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import {
@@ -309,6 +310,8 @@ export function JourneyLocationConfiguration({
   disabled = false,
   compact = false,
 }: JourneyLocationConfigurationProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
   const headingId = useId();
 
   const [referenceTime] = useState(
@@ -580,7 +583,7 @@ const maximumDeparture =
         </div>
 
         <LocationSearch
-          label="Departure location"
+          label={greenChargeT("Departure location")}
           value={origin}
           onChange={onOriginChange}
           defaultCountry="GB"
@@ -653,7 +656,7 @@ const maximumDeparture =
                         aria-label={
                           `Move stop ${index + 1} up`
                         }
-                        title="Move stop up"
+                        title={greenChargeT("Move stop up")}
                         disabled={
                           disabled ||
                           index === 0
@@ -678,7 +681,7 @@ const maximumDeparture =
                         aria-label={
                           `Move stop ${index + 1} down`
                         }
-                        title="Move stop down"
+                        title={greenChargeT("Move stop down")}
                         disabled={
                           disabled ||
                           index === waypoints.length - 1
@@ -703,7 +706,7 @@ const maximumDeparture =
                         aria-label={
                           `Remove stop ${index + 1}`
                         }
-                        title="Remove stop"
+                        title={greenChargeT("Remove stop")}
                         disabled={disabled}
                         onClick={() =>
                           onRemoveWaypoint(
@@ -903,7 +906,7 @@ const maximumDeparture =
         </div>
 
         <LocationSearch
-          label="Destination location"
+          label={greenChargeT("Destination location")}
           value={destination}
           onChange={onDestinationChange}
           defaultCountry="GB"
@@ -1189,10 +1192,10 @@ const maximumDeparture =
         countryCode="GB"
         title={
           pickerTarget?.type === 'origin'
-            ? 'Select starting point'
+            ? greenChargeT("Select starting point")
             : pickerTarget?.type === 'destination'
-              ? 'Select destination'
-              : 'Select intermediate stop'
+              ? greenChargeT("Select destination")
+              : greenChargeT("Select intermediate stop")
         }
         disabled={disabled}
       />

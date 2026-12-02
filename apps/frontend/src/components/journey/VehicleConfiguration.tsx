@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import {
@@ -458,6 +459,8 @@ export function VehicleConfiguration({
   disabled = false,
   compact = false,
 }: VehicleConfigurationProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
   const headingId = useId();
 
   const {
@@ -659,7 +662,7 @@ export function VehicleConfiguration({
 
         <div className={fieldGridClass}>
           <NumericField
-            label="Battery capacity"
+            label={greenChargeT("Battery capacity")}
             value={vehicle.batteryCapacityKwh}
             minimum={
               JOURNEY_LIMITS.minimumBatteryCapacityKwh
@@ -669,7 +672,7 @@ export function VehicleConfiguration({
             }
             step={0.1}
             unit="kWh"
-            description="Usable battery capacity."
+            description={greenChargeT("Usable battery capacity.")}
             error={getError('batteryCapacityKwh')}
             disabled={disabled}
             onChange={(batteryCapacityKwh) =>
@@ -680,7 +683,7 @@ export function VehicleConfiguration({
           />
 
           <NumericField
-            label="Estimated full-charge range"
+            label={greenChargeT("Estimated full-charge range")}
             value={
               toDisplayDistance(
                 vehicle.estimatedRangeKm,
@@ -706,7 +709,7 @@ export function VehicleConfiguration({
             }
             step={0.1}
             unit={distanceUnit}
-            description="Use a realistic driving range rather than the advertised maximum."
+            description={greenChargeT("Use a realistic driving range rather than the advertised maximum.")}
             error={getError('estimatedRangeKm')}
             disabled={disabled}
             onChange={(range) =>
@@ -722,7 +725,7 @@ export function VehicleConfiguration({
           />
 
           <NumericField
-            label="Maximum charging power"
+            label={greenChargeT("Maximum charging power")}
             value={vehicle.maximumChargingPowerKw}
             minimum={
               JOURNEY_LIMITS.minimumVehicleChargingPowerKw
@@ -731,7 +734,7 @@ export function VehicleConfiguration({
               JOURNEY_LIMITS.maximumVehicleChargingPowerKw
             }
             unit="kW"
-            description="Maximum charging power supported by the vehicle."
+            description={greenChargeT("Maximum charging power supported by the vehicle.")}
             error={getError('maximumChargingPowerKw')}
             disabled={disabled}
             onChange={(maximumChargingPowerKw) =>
@@ -742,7 +745,7 @@ export function VehicleConfiguration({
           />
 
           <NumericField
-            label="Charging efficiency"
+            label={greenChargeT("Charging efficiency")}
             value={
               vehicle.chargingEfficiencyPercentage ??
               JOURNEY_DEFAULTS.chargingEfficiencyPercentage
@@ -754,7 +757,7 @@ export function VehicleConfiguration({
               JOURNEY_LIMITS.maximumChargingEfficiencyPercentage
             }
             unit="%"
-            description="Accounts for estimated energy losses during charging."
+            description={greenChargeT("Accounts for estimated energy losses during charging.")}
             error={
               getError(
                 'chargingEfficiencyPercentage',
@@ -790,7 +793,7 @@ export function VehicleConfiguration({
           }
         >
           <BatteryPercentageField
-            label="Starting battery"
+            label={greenChargeT("Starting battery")}
             value={vehicle.startingSocPercentage}
             minimum={
               JOURNEY_LIMITS.minimumStartingSocPercentage
@@ -798,7 +801,7 @@ export function VehicleConfiguration({
             maximum={
               JOURNEY_LIMITS.maximumStartingSocPercentage
             }
-            description="Battery level when you begin the journey."
+            description={greenChargeT("Battery level when you begin the journey.")}
             error={getError('startingSocPercentage')}
             disabled={disabled}
             onChange={(startingSocPercentage) =>
@@ -809,7 +812,7 @@ export function VehicleConfiguration({
           />
 
           <BatteryPercentageField
-            label="Minimum reserve"
+            label={greenChargeT("Minimum reserve")}
             value={vehicle.minimumSocPercentage}
             minimum={
               JOURNEY_LIMITS.minimumReservePercentage
@@ -817,7 +820,7 @@ export function VehicleConfiguration({
             maximum={
               JOURNEY_LIMITS.maximumReservePercentage
             }
-            description="Minimum battery level the planner should maintain."
+            description={greenChargeT("Minimum battery level the planner should maintain.")}
             error={getError('minimumSocPercentage')}
             disabled={disabled}
             onChange={(minimumSocPercentage) =>
@@ -828,7 +831,7 @@ export function VehicleConfiguration({
           />
 
           <BatteryPercentageField
-            label="Charging target"
+            label={greenChargeT("Charging target")}
             value={vehicle.targetSocPercentage}
             minimum={
               JOURNEY_LIMITS.minimumTargetSocPercentage
@@ -836,7 +839,7 @@ export function VehicleConfiguration({
             maximum={
               JOURNEY_LIMITS.maximumTargetSocPercentage
             }
-            description="Preferred battery level after each charging stop."
+            description={greenChargeT("Preferred battery level after each charging stop.")}
             error={getError('targetSocPercentage')}
             disabled={disabled}
             onChange={(targetSocPercentage) =>

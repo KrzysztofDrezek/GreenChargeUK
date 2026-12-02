@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import {
@@ -101,6 +102,8 @@ export default function ChargerDetails({
   onReserve,
   onRoute,
 }: ChargerDetailsProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
   const {
     settings,
     reducedMotion,
@@ -232,7 +235,7 @@ export default function ChargerDetails({
         <button
           type="button"
           className="app-icon-button shrink-0"
-          aria-label="Close charging station details"
+          aria-label={greenChargeT("Close charging station details")}
           onClick={onClose}
         >
           <X
@@ -315,7 +318,7 @@ export default function ChargerDetails({
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-muted">
                   {charger.operator ??
-                    'Unknown operator'}
+                    greenChargeT("Unknown operator")}
                 </span>
 
                 {preferredOperator && (
@@ -330,7 +333,7 @@ export default function ChargerDetails({
 
               <p className="wrap-break-word">
                 {address ||
-                  'Address unavailable'}
+                  greenChargeT("Address unavailable")}
               </p>
             </section>
 
@@ -350,7 +353,7 @@ export default function ChargerDetails({
 
                 <p className="text-xl font-bold mt-3">
                   {maximumPower === null
-                    ? 'Unknown'
+                    ? greenChargeT("Unknown")
                     : formatPower(
                         maximumPower,
                         language,
@@ -371,7 +374,7 @@ export default function ChargerDetails({
 
                 <p className="text-xl font-bold mt-3">
                   {charger.numberOfPoints === null
-                    ? 'Unknown'
+                    ? greenChargeT("Unknown")
                     : formatNumber(
                         charger.numberOfPoints,
                         language,
@@ -467,7 +470,7 @@ export default function ChargerDetails({
 
                           <strong className="text-brand">
                             {connector.powerKw === null
-                              ? 'Unknown'
+                              ? greenChargeT("Unknown")
                               : formatPower(
                                   connector.powerKw,
                                   language,
@@ -497,7 +500,7 @@ export default function ChargerDetails({
 
               <p className="mt-3 wrap-break-word">
                 {charger.usageCost ??
-                  'Pricing information unavailable.'}
+                  greenChargeT("Pricing information unavailable.")}
               </p>
 
               <p className="text-muted text-sm mt-2"><GreenChargeTranslatedText text={"Prices may have changed. Verify current tariffs with the charging operator."} fallback={"Prices may have changed. Verify current tariffs with the charging operator."} /></p>

@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import {
@@ -52,6 +53,8 @@ export default function ChargerMapDialog({
   autoFit,
   fitKey,
 }: ChargerMapDialogProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
   const { reducedMotion } = useSettings();
 
   const dialogRef =
@@ -124,7 +127,7 @@ export default function ChargerMapDialog({
         <button
           type="button"
           className="app-icon-button shrink-0"
-          aria-label="Close interactive map"
+          aria-label={greenChargeT("Close interactive map")}
           onClick={onClose}
         >
           <X

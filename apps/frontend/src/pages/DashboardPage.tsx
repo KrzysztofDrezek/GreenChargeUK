@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../i18n/TranslatedText';
 
 import { Link } from 'react-router-dom';
@@ -42,6 +43,8 @@ import '../styles/dashboard.css';
 // ============================================
 
 export default function DashboardPage() {
+  const greenChargeT = useGreenChargeTranslation();
+
   const {
     settings,
     reducedMotion,
@@ -112,7 +115,7 @@ export default function DashboardPage() {
           className="app-button"
           onClick={handleRefresh}
           disabled={isFetching}
-          aria-label="Refresh dashboard data"
+          aria-label={greenChargeT("Refresh dashboard data")}
         >
           <RefreshCw
             size={18}
@@ -125,8 +128,8 @@ export default function DashboardPage() {
           />
 
           {isFetching
-            ? 'Updating...'
-            : 'Refresh data'}
+            ? greenChargeT("Updating...")
+            : greenChargeT("Refresh data")}
         </button>
       </header>
 
@@ -229,10 +232,10 @@ export default function DashboardPage() {
         className="sr-only"
       >
         {isFetching
-          ? 'Loading dashboard data.'
+          ? greenChargeT("Loading dashboard data.")
           : hasError
-            ? 'Dashboard data loaded with errors.'
-            : 'Dashboard data updated.'}
+            ? greenChargeT("Dashboard data loaded with errors.")
+            : greenChargeT("Dashboard data updated.")}
       </div>
 
       {/* SUMMARY CARDS */}

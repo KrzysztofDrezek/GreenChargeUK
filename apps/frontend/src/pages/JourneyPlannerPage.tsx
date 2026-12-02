@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../i18n/TranslatedText';
 import { lazy, Suspense, useId, useRef, useState, } from 'react';
 import { AlertTriangle, BatteryCharging, CalendarCheck, CarFront, CheckCircle2, ChevronDown, ChevronUp, Clock, Info, Leaf, LoaderCircle, MapPin, Navigation, RotateCcw, Route, X, } from 'lucide-react';
@@ -45,7 +46,9 @@ const RESULT_SECTIONS: {
 function PlanningLoading({ onCancel, }: {
     onCancel: () => void;
 }) {
-    return (<section className="app-card space-y-5" aria-label="Journey calculation" aria-busy="true">
+  const greenChargeT = useGreenChargeTranslation();
+
+    return (<section className="app-card space-y-5" aria-label={greenChargeT("Journey calculation")} aria-busy="true">
       <div className="flex items-start gap-4">
         <div className="rounded-xl bg-primary/10 p-3 text-brand">
           <LoaderCircle size={28} className="animate-spin motion-reduce:animate-none" aria-hidden="true"/>
@@ -126,6 +129,8 @@ function JourneyMapFallback() {
     </div>);
 }
 export function JourneyPlannerPage() {
+  const greenChargeT = useGreenChargeTranslation();
+
     const headingId = useId();
     const navigate = useNavigate();
     const { settings, reducedMotion, } = useSettings();
@@ -302,7 +307,7 @@ export function JourneyPlannerPage() {
                 return (<JourneySummary plan={result} isStale={planner.isStale} executionTimeMs={planner.executionTimeMs} compact={singleColumn}/>);
             case 'map':
                 return (<div ref={mapRef} className="min-w-0 scroll-mt-24">
-            <ErrorBoundary sectionName="Journey map">
+            <ErrorBoundary sectionName={greenChargeT("Journey map")}>
               <Suspense fallback={<JourneyMapFallback />}>
                 <JourneyMap plan={result} isStale={planner.isStale} compact={singleColumn} selectedChargerId={selectedChargerId} onSelectCharger={setSelectedChargerId} onViewChargerDetails={handleChargerDetails}/>
               </Suspense>
@@ -363,8 +368,8 @@ export function JourneyPlannerPage() {
           <button type="button" className="app-button min-h-11" aria-expanded={configurationOpen} aria-controls="journey-configuration-content" onClick={() => setConfigurationOpen((previous) => !previous)}>
             {configurationOpen ? (<ChevronUp size={18} aria-hidden="true"/>) : (<ChevronDown size={18} aria-hidden="true"/>)}
             {configurationOpen
-            ? 'Hide configuration'
-            : 'Edit configuration'}
+            ? greenChargeT("Hide configuration")
+            : greenChargeT("Edit configuration")}
           </button>
         </div>
         {/* VALIDATION SUMMARY */}
@@ -413,10 +418,10 @@ export function JourneyPlannerPage() {
         }}>
               {planner.isLoading ? (<LoaderCircle size={20} className="animate-spin motion-reduce:animate-none" aria-hidden="true"/>) : (<Navigation size={20} aria-hidden="true"/>)}
               {planner.isLoading
-            ? 'Planning journey…'
+            ? greenChargeT("Planning journey…")
             : planner.hasResult
-                ? 'Recalculate journey'
-                : 'Plan my journey'}
+                ? greenChargeT("Recalculate journey")
+                : greenChargeT("Plan my journey")}
             </button>
             {planner.isLoading ? (<button type="button" className="app-button min-h-11 justify-center" onClick={planner.cancel}>
                 <X size={18} aria-hidden="true"/><GreenChargeTranslatedText text={"Cancel"} fallback={"Cancel"} /></button>) : (<button type="button" className="app-button min-h-11 justify-center" onClick={handleReset}>
@@ -474,7 +479,7 @@ export function JourneyPlannerPage() {
                 <button type="button" className="app-button min-h-11" disabled={planner.isLoading} onClick={handleClearResults}>
                   <X size={16} aria-hidden="true"/><GreenChargeTranslatedText text={"Clear result"} fallback={"Clear result"} /></button>
               </div>
-              <nav aria-label="Journey result sections" className="flex flex-wrap gap-2">
+              <nav aria-label={greenChargeT("Journey result sections")} className="flex flex-wrap gap-2">
                 {RESULT_SECTIONS.map((section) => (<button key={section.id} type="button" aria-pressed={activeSection ===
                     section.id} className={[
                     'app-button min-h-11',
@@ -486,7 +491,7 @@ export function JourneyPlannerPage() {
                     </button>))}
               </nav>
             </section>
-            <ErrorBoundary key={`${plan.calculatedAt}:${activeSection}`} sectionName="Journey results">
+            <ErrorBoundary key={`${plan.calculatedAt}:${activeSection}`} sectionName={greenChargeT("Journey results")}>
               {renderResultSection(plan)}
             </ErrorBoundary>
             {/* RESERVATION HANDOFF */}
@@ -502,7 +507,7 @@ export function JourneyPlannerPage() {
                     .charger.chargerName}
                       </p>
                     </div>
-                    <button type="button" className="app-icon-button" aria-label="Close reservation preview" onClick={() => setSelectedReservationStop(null)}>
+                    <button type="button" className="app-icon-button" aria-label={greenChargeT("Close reservation preview")} onClick={() => setSelectedReservationStop(null)}>
                       <X size={19} aria-hidden="true"/>
                     </button>
                   </div>

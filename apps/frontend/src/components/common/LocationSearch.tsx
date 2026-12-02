@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import { useId, useState } from 'react';
@@ -67,6 +68,8 @@ export default function LocationSearch({
   compact = false,
   className = '',
 }: LocationSearchProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
   const componentId = useId();
 
   const inputId = `${componentId}-input`;
@@ -397,7 +400,7 @@ export default function LocationSearch({
             placeholder={
               countryOption
                 ? `e.g. ${countryOption.postcodeExample}`
-                : 'Enter a location'
+                : greenChargeT("Enter a location")
             }
             maxLength={GEOCODING_LIMITS.maximumQueryLength}
             autoComplete="off"
@@ -432,8 +435,8 @@ export default function LocationSearch({
             <button
               type="button"
               className="app-icon-button min-h-11 min-w-11 shrink-0"
-              aria-label="Clear location"
-              title="Clear location"
+              aria-label={greenChargeT("Clear location")}
+              title={greenChargeT("Clear location")}
               onClick={handleClear}
             >
               <X size={18} aria-hidden="true" />
@@ -528,8 +531,8 @@ export default function LocationSearch({
 
           <span className="min-w-0 flex-1">
             {geolocation.isLoading
-              ? 'Finding your current location...'
-              : 'Searching for matching locations...'}
+              ? greenChargeT("Finding your current location...")
+              : greenChargeT("Searching for matching locations...")}
           </span>
 
           <button
@@ -602,7 +605,7 @@ export default function LocationSearch({
 
           <ul
             id={resultsId}
-            aria-label="Matching locations"
+            aria-label={greenChargeT("Matching locations")}
             className="flex min-w-0 flex-col gap-2"
           >
             {geocoding.results.map((location) => (

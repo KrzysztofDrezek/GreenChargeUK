@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../i18n/TranslatedText';
 import { useId } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -132,6 +133,8 @@ function getDailyStatus(status: DailyEnergyMix['status']) {
 }
 
 export function EnergyPage() {
+  const greenChargeT = useGreenChargeTranslation();
+
   const headingId = useId();
   const navigate = useNavigate();
 
@@ -207,7 +210,7 @@ export function EnergyPage() {
               className={busy ? 'animate-spin' : ''}
               aria-hidden="true"
             />
-            {busy ? 'Updating forecasts…' : 'Refresh forecasts'}
+            {busy ? greenChargeT("Updating forecasts…") : greenChargeT("Refresh forecasts")}
           </button>
 
           <button
@@ -247,7 +250,7 @@ export function EnergyPage() {
 
             <p className="text-sm">
               {mix.error?.message ??
-                'The energy forecast service is unavailable.'}
+                greenChargeT("The energy forecast service is unavailable.")}
             </p>
 
             {days.length > 0 && (
@@ -264,7 +267,7 @@ export function EnergyPage() {
       )}
 
       <section
-        aria-label="Energy forecast overview"
+        aria-label={greenChargeT("Energy forecast overview")}
         aria-busy={busy}
         className={
           singleColumn
@@ -294,7 +297,7 @@ export function EnergyPage() {
           <p className="wrap-break-word text-lg font-bold">
             {cleanestDay
               ? formatFullDate(cleanestDay.date, language)
-              : 'Unavailable'}
+              : greenChargeT("Unavailable")}
           </p>
 
           <p className="text-sm font-semibold text-brand">
@@ -356,7 +359,7 @@ export function EnergyPage() {
           <div
             className="flex flex-wrap gap-2"
             role="group"
-            aria-label="Energy presentation preference"
+            aria-label={greenChargeT("Energy presentation preference")}
           >
             <button
               type="button"

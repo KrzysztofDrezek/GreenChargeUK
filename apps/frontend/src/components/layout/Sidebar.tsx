@@ -1,4 +1,3 @@
-import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import { NavLink } from 'react-router-dom';
 
@@ -17,10 +16,7 @@ import {
 import type { LucideIcon } from 'lucide-react';
 
 import { useSettings } from '../../hooks/useSettings';
-
-// ============================================
-// NAVIGATION TYPES
-// ============================================
+import { useAppTranslation } from '../../i18n/useAppTranslation';
 
 interface NavigationItem {
   path: string;
@@ -32,10 +28,6 @@ interface SidebarProps {
   isOpen: boolean;
   onClose: () => void;
 }
-
-// ============================================
-// NAVIGATION ITEMS
-// ============================================
 
 const navigationItems: readonly NavigationItem[] = [
   {
@@ -70,14 +62,12 @@ const navigationItems: readonly NavigationItem[] = [
   },
 ];
 
-// ============================================
-// SIDEBAR COMPONENT
-// ============================================
-
 export function Sidebar({
   isOpen,
   onClose,
 }: SidebarProps) {
+  const t = useAppTranslation();
+
   const {
     resolvedTheme,
     settings,
@@ -90,7 +80,7 @@ export function Sidebar({
     <aside
       className="app-sidebar"
       data-open={isOpen}
-      aria-label="Application sidebar"
+      aria-label={t('Application sidebar')}
     >
       {/* BRAND */}
 
@@ -98,7 +88,7 @@ export function Sidebar({
         <NavLink
           to="/"
           className="brand-link"
-          aria-label="GreenChargeUK home"
+          aria-label={t('GreenChargeUK home')}
           onClick={onClose}
         >
           <span
@@ -116,7 +106,7 @@ export function Sidebar({
 
           <span className="brand-wordmark">
             GreenCharge
-            <span className="text-brand"><GreenChargeTranslatedText text={"UK"} fallback={"UK"} /></span>
+            <span className="text-brand">UK</span>
           </span>
         </NavLink>
 
@@ -124,7 +114,7 @@ export function Sidebar({
           <button
             type="button"
             className="app-icon-button sidebar-close"
-            aria-label="Close navigation"
+            aria-label={t('Close navigation')}
             onClick={onClose}
           >
             <X
@@ -136,14 +126,16 @@ export function Sidebar({
       </div>
 
       {!simplified && (
-        <p className="sidebar-tagline decorative-element"><GreenChargeTranslatedText text={"Charge smarter. Drive greener."} fallback={"Charge smarter. Drive greener."} /></p>
+        <p className="sidebar-tagline decorative-element">
+          {t('Charge smarter. Drive greener.')}
+        </p>
       )}
 
       {/* MAIN NAVIGATION */}
 
       <nav
         className="sidebar-navigation"
-        aria-label="Main navigation"
+        aria-label={t('Main navigation')}
       >
         <ul className="sidebar-navigation-list">
           {navigationItems.map((item) => {
@@ -164,7 +156,7 @@ export function Sidebar({
                     className="shrink-0"
                   />
 
-                  <span>{item.label}</span>
+                  <span>{t(item.label)}</span>
                 </NavLink>
               </li>
             );
@@ -192,7 +184,7 @@ export function Sidebar({
                 className="shrink-0"
               />
 
-              <span><GreenChargeTranslatedText text={"Settings"} fallback={"Settings"} /></span>
+              <span>{t('Settings')}</span>
             </NavLink>
           </li>
         </ul>
@@ -216,7 +208,11 @@ export function Sidebar({
             />
           </div>
 
-          <p className="sidebar-footer-title"><GreenChargeTranslatedText text={"Clean energy"} fallback={"Clean energy"} /><br /><GreenChargeTranslatedText text={"for a greener UK"} fallback={"for a greener UK"} /></p>
+          <p className="sidebar-footer-title">
+            {t('Clean energy')}
+            <br />
+            {t('for a greener UK')}
+          </p>
 
           <div className="sidebar-footer-line" />
         </div>

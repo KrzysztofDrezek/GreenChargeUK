@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import { useId } from 'react';
@@ -101,6 +102,8 @@ export function ReservationForm({
   onSubmit,
   onDismissMessage,
 }: ReservationFormProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
   const headingId = useId();
   const startId = useId();
   const accessId = useId();
@@ -302,8 +305,8 @@ export function ReservationForm({
               onClick={onChooseCharger}
             >
               {confirmedCharger
-                ? 'Change station'
-                : 'Choose station'}
+                ? greenChargeT("Change station")
+                : greenChargeT("Choose station")}
             </button>
           </div>
 
@@ -334,7 +337,7 @@ export function ReservationForm({
                 </p>
 
                 <p className="mt-1 text-sm text-muted">
-                  {confirmedCharger.operator ?? 'Unknown operator'}
+                  {confirmedCharger.operator ?? greenChargeT("Unknown operator")}
                 </p>
 
                 <p className="mt-1 wrap-break-word text-xs text-muted">
@@ -357,12 +360,12 @@ export function ReservationForm({
                 <span className="rounded-lg border border-line bg-surface px-3 py-2">
                   {access
                     ? RESERVATION_ACCESS_LABELS[access.category]
-                    : 'Access requirements unknown'}
+                    : greenChargeT("Access requirements unknown")}
                 </span>
               </div>
 
               <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Reported charging cost:"} fallback={"Reported charging cost:"} />{' '}
-                {confirmedCharger.usageCost || 'Not provided'}
+                {confirmedCharger.usageCost || greenChargeT("Not provided")}
               </p>
             </div>
           )}
@@ -676,8 +679,8 @@ export function ReservationForm({
           )}
 
           {isSubmitting
-            ? 'Creating reservation…'
-            : 'Create demo reservation'}
+            ? greenChargeT("Creating reservation…")
+            : greenChargeT("Create demo reservation")}
         </button>
 
         {!canSubmit && !isSubmitting && !success && (

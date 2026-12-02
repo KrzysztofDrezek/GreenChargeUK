@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import {
@@ -184,6 +185,8 @@ function TimelineEventCard({
   onSelectCharger,
   onShowMap,
 }: TimelineEventCardProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
   const id = useId();
 
   const {
@@ -569,8 +572,8 @@ function TimelineEventCard({
 
               <p>
                 {reserveMaintained
-                  ? 'Battery reserve maintained.'
-                  : 'Battery reserve not maintained.'}
+                  ? greenChargeT("Battery reserve maintained.")
+                  : greenChargeT("Battery reserve not maintained.")}
 
                 {<GreenChargeTranslatedText text={"Minimum reserve:"} fallback={" Minimum reserve: "} />}
 
@@ -804,6 +807,8 @@ export function JourneyTimeline({
   onSelectCharger,
   onShowMap,
 }: JourneyTimelineProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
   const headingId = useId();
 
   const {
@@ -979,8 +984,8 @@ export function JourneyTimeline({
           {events.length}
           {' '}
           {events.length === 1
-            ? 'event'
-            : 'events'}
+            ? greenChargeT("event")
+            : greenChargeT("events")}
         </span>
       </div>
 
@@ -1061,7 +1066,7 @@ export function JourneyTimeline({
                     plan.summary.estimatedArrivalAt,
                     language,
                   )
-                : 'Arrival not verified'}
+                : greenChargeT("Arrival not verified")}
           </p>
         </div>
       </div>
@@ -1080,7 +1085,7 @@ export function JourneyTimeline({
         <div className="space-y-3">
           <div
             role="group"
-            aria-label="Filter journey events"
+            aria-label={greenChargeT("Filter journey events")}
             className="flex flex-wrap gap-2"
           >
             {FILTER_OPTIONS.map(
@@ -1140,8 +1145,8 @@ export function JourneyTimeline({
                 )}
 
                 {allVisibleExpanded
-                  ? 'Collapse all'
-                  : 'Expand all'}
+                  ? greenChargeT("Collapse all")
+                  : greenChargeT("Expand all")}
               </button>
             )}
           </div>
@@ -1160,14 +1165,14 @@ export function JourneyTimeline({
 
           <p className="mt-3 font-semibold">
             {events.length === 0
-              ? 'Journey timeline unavailable'
-              : 'No matching events'}
+              ? greenChargeT("Journey timeline unavailable")
+              : greenChargeT("No matching events")}
           </p>
 
           <p className="mt-2 text-sm text-muted">
             {events.length === 0
-              ? 'No valid timeline events were returned.'
-              : 'Choose another filter to view journey events.'}
+              ? greenChargeT("No valid timeline events were returned.")
+              : greenChargeT("Choose another filter to view journey events.")}
           </p>
 
           {events.length > 0 && (

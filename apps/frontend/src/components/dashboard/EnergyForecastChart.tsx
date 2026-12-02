@@ -1,3 +1,4 @@
+import { useAppTranslation as useGreenChargeTranslation } from '../../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
 import {
@@ -42,6 +43,8 @@ interface EnergyForecastChartProps {
 export function EnergyForecastChart({
   mix,
 }: EnergyForecastChartProps) {
+  const greenChargeT = useGreenChargeTranslation();
+
   const {
     settings,
     updateEnergyPreferences,
@@ -144,7 +147,7 @@ export function EnergyForecastChart({
             <div
               className="flex flex-wrap gap-2"
               role="group"
-              aria-label="Energy forecast display"
+              aria-label={greenChargeT("Energy forecast display")}
             >
               <button
                 type="button"
@@ -394,8 +397,8 @@ export function EnergyForecastChart({
                     {day.status !== 'complete' && (
                       <span className="text-sm font-medium">
                         {day.status === 'partial'
-                          ? 'Partial forecast'
-                          : 'Unavailable'}
+                          ? greenChargeT("Partial forecast")
+                          : greenChargeT("Unavailable")}
                       </span>
                     )}
                   </div>
@@ -525,7 +528,7 @@ export function EnergyForecastChart({
                 {': '}
 
                 {day.status === 'unavailable'
-                  ? 'Forecast currently unavailable.'
+                  ? greenChargeT("Forecast currently unavailable.")
                   : (
                     <>
                       {formatPercentage(
