@@ -482,7 +482,7 @@ export function JourneySummary({
           }
           description={
             isFeasible
-              ? `Original route: ${distance(summary.originalDistanceKm)}`
+              ? greenChargeT("Original route: {{value0}}", { value0: String(distance(summary.originalDistanceKm)) })
               : greenChargeT("A feasible charging route was not verified.")
           }
         />
@@ -497,7 +497,7 @@ export function JourneySummary({
           }
           description={
             isFeasible
-              ? `Driving: ${duration(summary.drivingMinutes)}`
+              ? greenChargeT("Driving: {{value0}}", { value0: String(duration(summary.drivingMinutes)) })
               : greenChargeT("A complete journey time cannot be estimated.")
           }
         />
@@ -517,7 +517,7 @@ export function JourneySummary({
             !isFeasible
               ? greenChargeT("A complete charging plan is unavailable.")
               : hasChargingStops
-                ? `Charging time: ${duration(summary.chargingMinutes)}`
+                ? greenChargeT("Charging time: {{value0}}", { value0: String(duration(summary.chargingMinutes)) })
                 : greenChargeT("No charging stops required.")
           }
         />
@@ -536,7 +536,7 @@ export function JourneySummary({
               : 'warning'
           }
           description={
-            `Minimum reserve: ${percentage(vehicle.minimumSocPercentage)}`
+            greenChargeT("Minimum reserve: {{value0}}", { value0: String(percentage(vehicle.minimumSocPercentage)) })
           }
         />
 
@@ -579,7 +579,7 @@ export function JourneySummary({
           }
           description={
             isFeasible
-              ? `${formatNumber(reserveMargin, language, 2)} percentage points above reserve`
+              ? greenChargeT("{{value0}} percentage points above reserve", { value0: String(formatNumber(reserveMargin, language, 2)) })
               : greenChargeT("Battery reserve could not be verified for the complete journey.")
           }
         />

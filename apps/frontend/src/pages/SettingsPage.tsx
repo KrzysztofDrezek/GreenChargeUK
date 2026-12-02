@@ -1,3 +1,4 @@
+import { useAppTranslation as useDynamicAppTranslation } from '../i18n/useAppTranslation';
 import { useAppTranslation as useGreenChargeTranslation } from '../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../i18n/TranslatedText';
 
@@ -139,6 +140,8 @@ function SettingSelect<T extends string>({
   options,
   onChange,
 }: SettingSelectProps<T>) {
+  const dynamicAppT = useDynamicAppTranslation();
+
   const id = useId();
 
   return (
@@ -178,7 +181,7 @@ function SettingSelect<T extends string>({
             key={option.value}
             value={option.value}
           >
-            {option.label}
+            {dynamicAppT(option.label)}
           </option>
         ))}
       </select>
@@ -749,7 +752,7 @@ export function SettingsPage() {
                 <button
                   type="button"
                   className="app-button min-h-11"
-                  aria-label={`Remove ${operator}`}
+                  aria-label={greenChargeT("Remove {{value0}}", { value0: String(operator) })}
                   onClick={() => removeOperator(operator)}
                 ><GreenChargeTranslatedText text={"Remove"} fallback={"Remove"} /></button>
               </li>

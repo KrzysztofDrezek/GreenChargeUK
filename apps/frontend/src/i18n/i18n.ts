@@ -2,31 +2,17 @@
 import i18next from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
-import pl from '../locales/pl.json';
-import de from '../locales/de.json';
-import fr from '../locales/fr.json';
-import es from '../locales/es.json';
-
 import type {
   SupportedLanguage,
 } from '../types/settings.types';
 
 type TranslationDictionary = Record<string, string>;
+type DictionaryLanguage = Exclude<SupportedLanguage, 'en'>;
 
 export type TranslationParameters = Record<
   string,
   string | number
 >;
-
-const dictionaries: Record<
-  Exclude<SupportedLanguage, 'en'>,
-  TranslationDictionary
-> = {
-  pl,
-  de,
-  fr,
-  es,
-};
 
 const supportedLanguages: readonly SupportedLanguage[] = [
   'en',
@@ -35,6 +21,26 @@ const supportedLanguages: readonly SupportedLanguage[] = [
   'fr',
   'es',
 ];
+
+const dictionaryLoaders: Record<
+  DictionaryLanguage,
+  () => Promise<{ default: TranslationDictionary }>
+> = {
+  pl: () => import('../locales/pl.json'),
+  de: () => import('../locales/de.json'),
+  fr: () => import('../locales/fr.json'),
+  es: () => import('../locales/es.json'),
+};
+
+const loadedDictionaries = new Map<
+  DictionaryLanguage,
+  TranslationDictionary
+>();
+
+const pendingDictionaries = new Map<
+  DictionaryLanguage,
+  Promise<TranslationDictionary>
+>();
 
 const htmlEntities: Record<string, string> = {
   '&amp;': '&',
@@ -45,6 +51,8 @@ const htmlEntities: Record<string, string> = {
   '&#39;': "'",
   '&nbsp;': '\u00a0',
 };
+
+let languageRequestId = 0;
 
 export const i18n = i18next.createInstance();
 
@@ -89,18 +97,6 @@ export const i18nReady = i18n
       en: {
         translation: {},
       },
-      pl: {
-        translation: dictionaries.pl,
-      },
-      de: {
-        translation: dictionaries.de,
-      },
-      fr: {
-        translation: dictionaries.fr,
-      },
-      es: {
-        translation: dictionaries.es,
-      },
     },
     defaultNS: 'translation',
     ns: ['translation'],
@@ -125,12 +121,105 @@ export function getCurrentLanguage(): SupportedLanguage {
   return resolveLanguage(i18n.language);
 }
 
-export async function setApplicationLanguage(
+export function isDictionaryLoaded(
+  language: SupportedLanguage,
+): boolean {
+  return (
+    language === 'en' ||
+    loadedDictionaries.has(language)
+  );
+}
+
+export function getLoadedLanguages(): SupportedLanguage[] {
+  return [
+    'en',
+    ...loadedDictionaries.keys(),
+  ];
+}
+
+async function loadDictionary(
+  language: DictionaryLanguage,
+): Promise<TranslationDictionary> {
+  const existing = loadedDictionaries.get(language);
+
+  if (existing) {
+    return existing;
+  }
+
+  const pending = pendingDictionaries.get(language);
+
+  if (pending) {
+    return pending;
+  }
+
+  const request = dictionaryLoaders[language]()
+    .then(({ default: dictionary }) => {
+      loadedDictionaries.set(
+        language,
+        dictionary,
+      );
+
+      return dictionary;
+    })
+    .finally(() => {
+      pendingDictionaries.delete(language);
+    });
+
+  pendingDictionaries.set(language, request);
+
+  return request;
+}
+
+export async function preloadApplicationLanguage(
   language: SupportedLanguage,
 ): Promise<void> {
   await i18nReady;
 
+  if (language === 'en') {
+    return;
+  }
+
+  const dictionary = await loadDictionary(language);
+
+  if (
+    !i18n.hasResourceBundle(
+      language,
+      'translation',
+    )
+  ) {
+    i18n.addResourceBundle(
+      language,
+      'translation',
+      dictionary,
+      true,
+      true,
+    );
+  }
+}
+
+export async function setApplicationLanguage(
+  language: SupportedLanguage,
+): Promise<void> {
+  const requestId = ++languageRequestId;
   const resolved = resolveLanguage(language);
+
+  await i18nReady;
+
+  try {
+    await preloadApplicationLanguage(resolved);
+  } catch (error: unknown) {
+    if (requestId === languageRequestId) {
+      await i18n.changeLanguage('en');
+
+      throw error;
+    }
+
+    return;
+  }
+
+  if (requestId !== languageRequestId) {
+    return;
+  }
 
   if (getCurrentLanguage() !== resolved) {
     await i18n.changeLanguage(resolved);
@@ -165,9 +254,10 @@ function getDictionaryTranslation(
     return undefined;
   }
 
-  const dictionary = dictionaries[language];
+  const dictionary = loadedDictionaries.get(language);
 
   if (
+    !dictionary ||
     !Object.prototype.hasOwnProperty.call(
       dictionary,
       key,
@@ -241,7 +331,7 @@ export function getTranslationCoverage(
   percentage: number;
 } {
   const keys = new Set(
-    Object.values(dictionaries).flatMap(
+    [...loadedDictionaries.values()].flatMap(
       (dictionary) => Object.keys(dictionary),
     ),
   );
@@ -258,7 +348,7 @@ export function getTranslationCoverage(
     missing: total - translated,
     percentage:
       total === 0
-        ? 100
+        ? 0
         : (translated / total) * 100,
   };
 }

@@ -475,7 +475,7 @@ export function ReservationList({
               disabled={locked}
               onClick={() => changeFilter(option.value)}
             >
-              {option.label}
+              {greenChargeT(option.label)}
             </button>
           ))}
         </div>

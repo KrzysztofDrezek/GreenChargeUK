@@ -296,7 +296,7 @@ function ChargingStopCard({ stop, stopNumber, reservationStatus, matchedReservat
               {percentage(energyForecast.averageCleanEnergyPercentage)}
             </p>
             <p className="text-xs text-muted"><GreenChargeTranslatedText text={"Forecast share of clean electricity during the planned charging period."} fallback={"Forecast share of clean electricity during the planned charging period."} /></p>
-            <div role="img" aria-label={`Forecast clean energy: ${percentage(energyForecast.averageCleanEnergyPercentage)}`} className="h-3 overflow-hidden rounded-full bg-surface-secondary">
+            <div role="img" aria-label={greenChargeT("Forecast clean energy: {{value0}}", { value0: String(percentage(energyForecast.averageCleanEnergyPercentage)) })} className="h-3 overflow-hidden rounded-full bg-surface-secondary">
               <div className="h-full rounded-full bg-primary" style={{
                 width: `${Math.max(0, Math.min(100, energyForecast.averageCleanEnergyPercentage))}%`,
             }}/>

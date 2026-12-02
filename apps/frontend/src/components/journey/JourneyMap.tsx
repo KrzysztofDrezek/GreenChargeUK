@@ -922,7 +922,7 @@ function JourneyMapContent({
             )
           }
           title={
-            `Starting point: ${plan.origin.displayName}`
+            greenChargeT("Starting point: {{value0}}", { value0: String(plan.origin.displayName) })
           }
         >
           <Popup>
@@ -954,7 +954,7 @@ function JourneyMapContent({
                 )
               }
               title={
-                `Intermediate stop ${index + 1}: ${waypoint.displayName}`
+                greenChargeT("Intermediate stop {{value0}}: {{value1}}", { value0: String(index + 1), value1: String(waypoint.displayName) })
               }
             >
               <Popup>
@@ -1001,7 +1001,7 @@ function JourneyMapContent({
                 )
               }
               title={
-                `Charging stop ${index + 1}: ${stop.charger.chargerName}`
+                greenChargeT("Charging stop {{value0}}: {{value1}}", { value0: String(index + 1), value1: String(stop.charger.chargerName) })
               }
               zIndexOffset={500}
               eventHandlers={{
@@ -1043,7 +1043,7 @@ function JourneyMapContent({
             )
           }
           title={
-            `Destination: ${plan.destination.displayName}`
+            greenChargeT("Destination: {{value0}}", { value0: String(plan.destination.displayName) })
           }
         >
           <Popup>
@@ -1198,7 +1198,7 @@ export function JourneyMap({
                 setRouteView(option.value)
               }
             >
-              {option.label}
+              {greenChargeT(option.label)}
             </button>
           ),
         )}
@@ -1466,14 +1466,12 @@ export function JourneyMap({
 
           <p className="mt-1 text-xs text-muted">
             {plan.plannedRoute
-              ? `${
-                  formatTravelDuration(
+              ? greenChargeT("{{value0}} driving time", { value0: String(formatTravelDuration(
                     plan.plannedRoute
                       .durationMinutes,
 
                     language,
-                  )
-                } driving time`
+                  )) })
               : greenChargeT("No verified charging route")}
           </p>
         </div>

@@ -549,7 +549,7 @@ export default function NearbyChargersPanel({
 
             <p className="text-sm text-muted">
               {preferredOperators.length > 0
-                ? `${preferredOperators.length} preferred operator(s) configured.`
+                ? greenChargeT("{{value0}} preferred operator(s) configured.", { value0: String(preferredOperators.length) })
                 : greenChargeT("Configure preferred operators in Settings.")}
             </p>
           </div>

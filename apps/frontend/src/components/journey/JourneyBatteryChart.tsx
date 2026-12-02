@@ -981,7 +981,7 @@ export function JourneyBatteryChart({
                     strokeWidth="1.5"
                   >
                     <title>
-                      {point.label}
+                      {greenChargeT(point.label)}
                       {': '}
                       {
                         percentage(
@@ -1173,7 +1173,7 @@ export function JourneyBatteryChart({
                     )
                   }
                   {' — '}
-                  {point.label}
+                  {greenChargeT(point.label)}
                   {' — '}
                   {
                     percentage(
@@ -1277,7 +1277,7 @@ export function JourneyBatteryChart({
                     </p>
 
                     <h4 className="mt-1 wrap-break-word text-sm font-semibold">
-                      {point.label}
+                      {greenChargeT(point.label)}
                     </h4>
 
                     <p className="mt-1 text-xs text-muted">

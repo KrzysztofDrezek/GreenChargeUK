@@ -357,11 +357,11 @@ export function SmartChargingPage() {
 
                 <div
                   role="img"
-                  aria-label={`Clean energy: ${formatPercentage(
+                  aria-label={greenChargeT("Clean energy: {{value0}}", { value0: String(formatPercentage(
                     window.averageCleanEnergyPercentage,
                     language,
                     2,
-                  )}`}
+                  )) })}
                   className="h-3 overflow-hidden rounded-full bg-surface-secondary"
                 >
                   <div

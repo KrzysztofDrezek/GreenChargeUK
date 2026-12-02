@@ -704,7 +704,7 @@ export default function ChargersPage() {
             {listLoading
               ? greenChargeT("Loading charging stations...")
               : localResultsAvailable || catalogue.data
-                ? `${formatNumber(total, language)} charging stations found`
+                ? greenChargeT("{{value0}} charging stations found", { value0: String(formatNumber(total, language)) })
                 : greenChargeT("Charging station results unavailable")}
           </p>
 
@@ -764,13 +764,13 @@ export default function ChargersPage() {
 
             <p className="text-muted text-sm">
               {mapCatalogue.progress.total > 0
-                ? `${formatNumber(
+                ? greenChargeT("{{value0}} of {{value1}} stations loaded", { value0: String(formatNumber(
                     mapCatalogue.progress.loaded,
                     language,
-                  )} of ${formatNumber(
+                  )), value1: String(formatNumber(
                     mapCatalogue.progress.total,
                     language,
-                  )} stations loaded`
+                  )) })
                 : greenChargeT("Retrieving station catalogue...")}
             </p>
           </div>

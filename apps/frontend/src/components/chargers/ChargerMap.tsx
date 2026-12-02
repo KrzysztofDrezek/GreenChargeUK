@@ -683,10 +683,10 @@ export default function ChargerMap({
           >
             {isLoading
               ? greenChargeT("Loading charging stations...")
-              : `${formatNumber(
+              : greenChargeT("{{value0}} stations on map", { value0: String(formatNumber(
                   markers.length,
                   language,
-                )} stations on map`}
+                )) })}
           </span>
 
           {onExpand && (

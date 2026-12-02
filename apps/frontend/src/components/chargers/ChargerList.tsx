@@ -366,7 +366,7 @@ export default function ChargerList({
                     type="button"
                     className="app-button app-button-primary w-full justify-between"
                     aria-label={
-                      `View details for ${charger.name}`
+                      greenChargeT("View details for {{value0}}", { value0: String(charger.name) })
                     }
                     onClick={() =>
                       onSelectCharger(charger)

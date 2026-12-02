@@ -278,10 +278,10 @@ export function Header({
             type="button"
             className="app-icon-button header-theme-button"
             aria-label={
-              `Current theme: ${THEME_LABELS[settings.theme]}. Switch to ${THEME_LABELS[nextTheme]} theme.`
+              greenChargeT("Current theme: {{value0}}. Switch to {{value1}} theme.", { value0: String(THEME_LABELS[settings.theme]), value1: String(THEME_LABELS[nextTheme]) })
             }
             title={
-              `Theme: ${THEME_LABELS[settings.theme]}`
+              greenChargeT("Theme: {{value0}}", { value0: String(THEME_LABELS[settings.theme]) })
             }
             onClick={() =>
               setTheme(nextTheme)

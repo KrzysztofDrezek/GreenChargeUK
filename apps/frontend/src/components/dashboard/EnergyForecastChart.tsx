@@ -381,7 +381,7 @@ export function EnergyForecastChart({
                     </strong>
 
                     <span className="text-content text-base font-semibold">
-                      {day.label}
+                      {greenChargeT(day.label)}
                     </span>
 
                     <span className="text-muted text-sm tabular-nums">
@@ -467,7 +467,7 @@ export function EnergyForecastChart({
                 {chartData.map((day) => (
                   <tr key={day.date}>
                     <th scope="row">
-                      {day.label}
+                      {greenChargeT(day.label)}
                     </th>
 
                     <td className="font-semibold text-brand">
@@ -524,7 +524,7 @@ export function EnergyForecastChart({
                 key={day.date}
                 className="text-sm mt-1"
               >
-                {day.label}
+                {greenChargeT(day.label)}
                 {': '}
 
                 {day.status === 'unavailable'

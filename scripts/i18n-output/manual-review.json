@@ -1,0 +1,482 @@
+[
+  {
+    "file": "components/chargers/ChargerFilters.tsx",
+    "line": 430,
+    "column": 17,
+    "category": "jsx-expression",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`${values.operators.length} operators selected`"
+  },
+  {
+    "file": "components/chargers/ChargerFilters.tsx",
+    "line": 441,
+    "column": 21,
+    "category": "attribute:aria-label",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`Remove ${operator} filter`"
+  },
+  {
+    "file": "components/chargers/ChargerList.tsx",
+    "line": 381,
+    "column": 23,
+    "category": "attribute:aria-label",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`View details for ${charger.name}`"
+  },
+  {
+    "file": "components/chargers/ChargerMap.tsx",
+    "line": 686,
+    "column": 17,
+    "category": "jsx-expression",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`${formatNumber(\r\n                  markers.length,\r\n                  language,\r\n                )} stations on map`"
+  },
+  {
+    "file": "components/chargers/ChargerRoutePanel.tsx",
+    "line": 295,
+    "column": 25,
+    "category": "jsx-expression",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`${minutes} minutes`"
+  },
+  {
+    "file": "components/chargers/NearbyChargersPanel.tsx",
+    "line": 563,
+    "column": 19,
+    "category": "jsx-expression",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`${preferredOperators.length} preferred operator(s) configured.`"
+  },
+  {
+    "file": "components/common/LocationSearch.tsx",
+    "line": 403,
+    "column": 19,
+    "category": "attribute:placeholder",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`e.g. ${countryOption.postcodeExample}`"
+  },
+  {
+    "file": "components/dashboard/EmissionsCalculator.tsx",
+    "line": 763,
+    "column": 25,
+    "category": "jsx-expression",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`${number(item.totalEmissionsKg)} kg CO₂`"
+  },
+  {
+    "file": "components/dashboard/EmissionsCalculator.tsx",
+    "line": 769,
+    "column": 25,
+    "category": "jsx-expression",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`${number(item.carbonIntensityGramsPerKwh)} gCO₂/kWh`"
+  },
+  {
+    "file": "components/journey/JourneyBatteryChart.tsx",
+    "line": 126,
+    "column": 16,
+    "category": "property:label",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`${event.title} — start`"
+  },
+  {
+    "file": "components/journey/JourneyBatteryChart.tsx",
+    "line": 153,
+    "column": 16,
+    "category": "property:label",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`${event.title} — end`"
+  },
+  {
+    "file": "components/journey/JourneyBatteryChart.tsx",
+    "line": 756,
+    "column": 19,
+    "category": "jsx-expression",
+    "reason": "Concatenated text requires manual review.",
+    "code": "`The lowest estimated battery level is ` +\r\n                  `${percentage(plan.summary.minimumObservedSocPercentage)}. ` +\r\n                  `The configured minimum is ${percentage(reserve)}.`"
+  },
+  {
+    "file": "components/journey/JourneyBatteryChart.tsx",
+    "line": 761,
+    "column": 19,
+    "category": "jsx-expression",
+    "reason": "Concatenated text requires manual review.",
+    "code": "'A complete journey could not be verified. ' +\r\n                  'Any battery states shown below represent ' +\r\n                  'the available part of the simulation.'"
+  },
+  {
+    "file": "components/journey/JourneyChargingStops.tsx",
+    "line": 38,
+    "column": 35,
+    "category": "attribute:aria-label",
+    "reason": "Concatenated text requires manual review.",
+    "code": "`${label}: ${formattedPercentage}. ` +\r\n            `Minimum reserve: ${reserve} percent.`"
+  },
+  {
+    "file": "components/journey/JourneyChargingStops.tsx",
+    "line": 323,
+    "column": 41,
+    "category": "attribute:aria-label",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`Forecast clean energy: ${percentage(energyForecast.averageCleanEnergyPercentage)}`"
+  },
+  {
+    "file": "components/journey/JourneyLocationConfiguration.tsx",
+    "line": 651,
+    "column": 26,
+    "category": "jsx-expression",
+    "reason": "Concatenated text requires manual review.",
+    "code": "index + 1"
+  },
+  {
+    "file": "components/journey/JourneyLocationConfiguration.tsx",
+    "line": 655,
+    "column": 31,
+    "category": "jsx-expression",
+    "reason": "Concatenated text requires manual review.",
+    "code": "index + 1"
+  },
+  {
+    "file": "components/journey/JourneyLocationConfiguration.tsx",
+    "line": 664,
+    "column": 27,
+    "category": "attribute:aria-label",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`Move stop ${index + 1} up`"
+  },
+  {
+    "file": "components/journey/JourneyLocationConfiguration.tsx",
+    "line": 689,
+    "column": 27,
+    "category": "attribute:aria-label",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`Move stop ${index + 1} down`"
+  },
+  {
+    "file": "components/journey/JourneyLocationConfiguration.tsx",
+    "line": 714,
+    "column": 27,
+    "category": "attribute:aria-label",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`Remove stop ${index + 1}`"
+  },
+  {
+    "file": "components/journey/JourneyLocationConfiguration.tsx",
+    "line": 734,
+    "column": 23,
+    "category": "attribute:label",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`Intermediate location ${index + 1}`"
+  },
+  {
+    "file": "components/journey/JourneyMap.tsx",
+    "line": 943,
+    "column": 13,
+    "category": "attribute:title",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`Starting point: ${plan.origin.displayName}`"
+  },
+  {
+    "file": "components/journey/JourneyMap.tsx",
+    "line": 975,
+    "column": 17,
+    "category": "attribute:title",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`Intermediate stop ${index + 1}: ${waypoint.displayName}`"
+  },
+  {
+    "file": "components/journey/JourneyMap.tsx",
+    "line": 980,
+    "column": 38,
+    "category": "jsx-expression",
+    "reason": "Concatenated text requires manual review.",
+    "code": "index + 1"
+  },
+  {
+    "file": "components/journey/JourneyMap.tsx",
+    "line": 1025,
+    "column": 17,
+    "category": "attribute:title",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`Charging stop ${index + 1}: ${stop.charger.chargerName}`"
+  },
+  {
+    "file": "components/journey/JourneyMap.tsx",
+    "line": 1067,
+    "column": 13,
+    "category": "attribute:title",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`Destination: ${plan.destination.displayName}`"
+  },
+  {
+    "file": "components/journey/JourneyMap.tsx",
+    "line": 1536,
+    "column": 17,
+    "category": "jsx-expression",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`${\r\n                  formatTravelDuration(\r\n                    plan.plannedRoute\r\n                      .durationMinutes,\r\n\r\n                    language,\r\n                  )\r\n                } driving time`"
+  },
+  {
+    "file": "components/journey/JourneyMap.tsx",
+    "line": 1588,
+    "column": 38,
+    "category": "jsx-expression",
+    "reason": "Concatenated text requires manual review.",
+    "code": "index + 1"
+  },
+  {
+    "file": "components/journey/JourneyMap.tsx",
+    "line": 1616,
+    "column": 36,
+    "category": "jsx-expression",
+    "reason": "Concatenated text requires manual review.",
+    "code": "index + 1"
+  },
+  {
+    "file": "components/journey/JourneyPreferences.tsx",
+    "line": 566,
+    "column": 19,
+    "category": "attribute:aria-label",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`Remove preferred operator ${operator}`"
+  },
+  {
+    "file": "components/journey/JourneyPreferences.tsx",
+    "line": 749,
+    "column": 15,
+    "category": "jsx-expression",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`Show all ${filteredOperators.length} operators`"
+  },
+  {
+    "file": "components/journey/JourneyPreferences.tsx",
+    "line": 1462,
+    "column": 19,
+    "category": "jsx-expression",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`${preferredOperators.length} selected`"
+  },
+  {
+    "file": "components/journey/JourneyPreferences.tsx",
+    "line": 1494,
+    "column": 19,
+    "category": "jsx-expression",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`${minimumPower} kW`"
+  },
+  {
+    "file": "components/journey/JourneySummary.tsx",
+    "line": 458,
+    "column": 24,
+    "category": "jsx-expression",
+    "reason": "Concatenated text requires manual review.",
+    "code": "index + 1"
+  },
+  {
+    "file": "components/journey/JourneySummary.tsx",
+    "line": 499,
+    "column": 17,
+    "category": "attribute:description",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`Original route: ${distance(summary.originalDistanceKm)}`"
+  },
+  {
+    "file": "components/journey/JourneySummary.tsx",
+    "line": 514,
+    "column": 17,
+    "category": "attribute:description",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`Driving: ${duration(summary.drivingMinutes)}`"
+  },
+  {
+    "file": "components/journey/JourneySummary.tsx",
+    "line": 534,
+    "column": 19,
+    "category": "attribute:description",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`Charging time: ${duration(summary.chargingMinutes)}`"
+  },
+  {
+    "file": "components/journey/JourneySummary.tsx",
+    "line": 553,
+    "column": 13,
+    "category": "attribute:description",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`Minimum reserve: ${percentage(vehicle.minimumSocPercentage)}`"
+  },
+  {
+    "file": "components/journey/JourneySummary.tsx",
+    "line": 596,
+    "column": 17,
+    "category": "attribute:description",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`${formatNumber(reserveMargin, language, 2)} percentage points above reserve`"
+  },
+  {
+    "file": "components/journey/VehicleConfiguration.tsx",
+    "line": 257,
+    "column": 17,
+    "category": "jsx-expression",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`${value}%`"
+  },
+  {
+    "file": "components/journey/VehicleConfiguration.tsx",
+    "line": 271,
+    "column": 25,
+    "category": "attribute:aria-valuetext",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`${sliderValue}%`"
+  },
+  {
+    "file": "components/journey/VehicleConfiguration.tsx",
+    "line": 371,
+    "column": 11,
+    "category": "attribute:aria-label",
+    "reason": "Concatenated text requires manual review.",
+    "code": "`Starting charge ${starting} percent. ` +\r\n          `Minimum reserve ${reserve} percent. ` +\r\n          `Charging target ${target} percent.`"
+  },
+  {
+    "file": "components/layout/Header.tsx",
+    "line": 285,
+    "column": 15,
+    "category": "attribute:aria-label",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`Current theme: ${THEME_LABELS[settings.theme]}. Switch to ${THEME_LABELS[nextTheme]} theme.`"
+  },
+  {
+    "file": "components/layout/Header.tsx",
+    "line": 288,
+    "column": 15,
+    "category": "attribute:title",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`Theme: ${THEME_LABELS[settings.theme]}`"
+  },
+  {
+    "file": "components/reservations/ReservationCalendar.tsx",
+    "line": 520,
+    "column": 21,
+    "category": "attribute:aria-label",
+    "reason": "Concatenated text requires manual review.",
+    "code": "`${formatSlotTime(slot.startsAt, locale)}, ` +\r\n                    statusLabel"
+  },
+  {
+    "file": "components/reservations/ReservationList.tsx",
+    "line": 149,
+    "column": 17,
+    "category": "jsx-expression",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "` · ${reservation.city}`"
+  },
+  {
+    "file": "pages/ChargersPage.tsx",
+    "line": 731,
+    "column": 19,
+    "category": "jsx-expression",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`${formatNumber(total, language)} charging stations found`"
+  },
+  {
+    "file": "pages/ChargersPage.tsx",
+    "line": 803,
+    "column": 19,
+    "category": "jsx-expression",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`${formatNumber(\r\n                    mapCatalogue.progress.loaded,\r\n                    language,\r\n                  )} of ${formatNumber(\r\n                    mapCatalogue.progress.total,\r\n                    language,\r\n                  )} stations loaded`"
+  },
+  {
+    "file": "pages/ChargersPage.tsx",
+    "line": 935,
+    "column": 23,
+    "category": "jsx-expression",
+    "reason": "Concatenated text requires manual review.",
+    "code": "page + 1"
+  },
+  {
+    "file": "pages/ReservationsPage.tsx",
+    "line": 249,
+    "column": 26,
+    "category": "jsx-expression",
+    "reason": "Concatenated text requires manual review.",
+    "code": "offset + 1"
+  },
+  {
+    "file": "pages/ReservationsPage.tsx",
+    "line": 369,
+    "column": 27,
+    "category": "jsx-expression",
+    "reason": "Concatenated text requires manual review.",
+    "code": "Math.floor(offset / SEARCH_PAGE_SIZE) + 1"
+  },
+  {
+    "file": "pages/SettingsPage.tsx",
+    "line": 782,
+    "column": 31,
+    "category": "attribute:aria-label",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`Remove ${operator}`"
+  },
+  {
+    "file": "pages/SmartChargingPage.tsx",
+    "line": 393,
+    "column": 31,
+    "category": "attribute:aria-label",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`Clean energy: ${formatPercentage(\r\n                    window.averageCleanEnergyPercentage,\r\n                    language,\r\n                    2,\r\n                  )}`"
+  },
+  {
+    "file": "pages/SmartChargingPage.tsx",
+    "line": 661,
+    "column": 35,
+    "category": "jsx-expression",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "` — ${station.city}`"
+  },
+  {
+    "file": "services/api.client.ts",
+    "line": 334,
+    "column": 11,
+    "category": "api-error",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`The API returned HTTP ${response.status}.`"
+  },
+  {
+    "file": "services/api.client.ts",
+    "line": 444,
+    "column": 9,
+    "category": "api-error",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`The API returned HTTP ${response.status}.`"
+  },
+  {
+    "file": "services/journey.api.ts",
+    "line": 75,
+    "column": 9,
+    "category": "property:message",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`${label} must be between ${minimum} and ${maximum}.`"
+  },
+  {
+    "file": "services/journey.api.ts",
+    "line": 488,
+    "column": 9,
+    "category": "property:message",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`Journeys can be planned up to ${JOURNEY_LIMITS.maximumDepartureDaysAhead} days in advance.`"
+  },
+  {
+    "file": "services/journey.api.ts",
+    "line": 536,
+    "column": 9,
+    "category": "property:message",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`A maximum of ${JOURNEY_LIMITS.maximumWaypoints} intermediate stops is supported.`"
+  },
+  {
+    "file": "utils/vehicle.storage.ts",
+    "line": 151,
+    "column": 9,
+    "category": "validation-message",
+    "reason": "Dynamic template requires interpolation.",
+    "code": "`${field.label} must be between ${\r\n          field.limits.min\r\n        } and ${field.limits.max} ${field.unit}.`"
+  }
+]

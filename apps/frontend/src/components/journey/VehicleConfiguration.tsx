@@ -924,7 +924,7 @@ export function VehicleConfiguration({
                   />
 
                   <span className="min-w-0 wrap-break-word text-sm font-medium">
-                    {connector.label}
+                    {greenChargeT(connector.label)}
                   </span>
                 </label>
               );

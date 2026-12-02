@@ -296,7 +296,7 @@ export function ReservationCalendar({
                 disabled={disabled}
                 onClick={() => onDateChange(targetDate)}
               >
-                {option.label}
+                {greenChargeT(option.label)}
               </button>
             );
           })}

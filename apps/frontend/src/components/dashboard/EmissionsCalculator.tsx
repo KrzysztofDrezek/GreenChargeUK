@@ -681,13 +681,13 @@ export function EmissionsCalculator({
                   <span className="text-xl font-bold tabular-nums">
                     {item.totalEmissionsKg === null
                       ? greenChargeT("Unavailable")
-                      : `${number(item.totalEmissionsKg)} kg CO₂`}
+                      : greenChargeT("{{value0}} kg CO₂", { value0: String(number(item.totalEmissionsKg)) })}
                   </span>
 
                   <span className="text-xs text-muted">
                     {item.carbonIntensityGramsPerKwh === null
                       ? greenChargeT("No intensity estimate")
-                      : `${number(item.carbonIntensityGramsPerKwh)} gCO₂/kWh`}
+                      : greenChargeT("{{value0}} gCO₂/kWh", { value0: String(number(item.carbonIntensityGramsPerKwh)) })}
                   </span>
 
                   <span className="text-xs text-muted">

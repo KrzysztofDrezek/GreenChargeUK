@@ -342,14 +342,14 @@ export function VehiclePreferences() {
                   htmlFor={inputId}
                   className="text-sm font-semibold"
                 >
-                  {field.label} ({field.unit})
+                  {greenChargeT(field.label)} ({field.unit})
                 </label>
 
                 <p
                   id={`${inputId}-description`}
                   className="text-xs leading-relaxed text-muted"
                 >
-                  {field.description}
+                  {greenChargeT(field.description)}
                   {' '}<GreenChargeTranslatedText text={"Range:"} fallback={"Range: "} />{limits.min}–{limits.max}.
                 </p>
 

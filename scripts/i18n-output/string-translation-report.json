@@ -1,0 +1,768 @@
+{
+  "mode": "WRITE",
+  "scannedFiles": 44,
+  "affectedFiles": 41,
+  "attributeReplacements": 220,
+  "expressionReplacements": 179,
+  "labelReplacements": 0,
+  "reviewItems": [
+    {
+      "file": "components/journey/JourneyLocationConfiguration.tsx",
+      "line": 1085,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'In 15 minutes'"
+    },
+    {
+      "file": "components/journey/JourneyLocationConfiguration.tsx",
+      "line": 1090,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'In 30 minutes'"
+    },
+    {
+      "file": "components/journey/JourneyLocationConfiguration.tsx",
+      "line": 1095,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'In 1 hour'"
+    },
+    {
+      "file": "components/journey/JourneyLocationConfiguration.tsx",
+      "line": 1100,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'In 2 hours'"
+    },
+    {
+      "file": "components/journey/JourneyLocationConfiguration.tsx",
+      "line": 1105,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'In 24 hours'"
+    },
+    {
+      "file": "components/journey/JourneyMap.tsx",
+      "line": 110,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Planned route'"
+    },
+    {
+      "file": "components/journey/JourneyMap.tsx",
+      "line": 114,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Original route'"
+    },
+    {
+      "file": "components/journey/JourneyMap.tsx",
+      "line": 118,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Compare routes'"
+    },
+    {
+      "file": "components/journey/JourneyTimeline.tsx",
+      "line": 65,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Departure'"
+    },
+    {
+      "file": "components/journey/JourneyTimeline.tsx",
+      "line": 71,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Driving'"
+    },
+    {
+      "file": "components/journey/JourneyTimeline.tsx",
+      "line": 77,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Intermediate stop'"
+    },
+    {
+      "file": "components/journey/JourneyTimeline.tsx",
+      "line": 83,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Waiting'"
+    },
+    {
+      "file": "components/journey/JourneyTimeline.tsx",
+      "line": 89,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Charging'"
+    },
+    {
+      "file": "components/journey/JourneyTimeline.tsx",
+      "line": 95,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Arrival'"
+    },
+    {
+      "file": "components/journey/JourneyTimeline.tsx",
+      "line": 117,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'All events'"
+    },
+    {
+      "file": "components/journey/JourneyTimeline.tsx",
+      "line": 121,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Stops'"
+    },
+    {
+      "file": "components/journey/JourneyTimeline.tsx",
+      "line": 125,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Charging'"
+    },
+    {
+      "file": "components/journey/JourneyTimeline.tsx",
+      "line": 129,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Driving'"
+    },
+    {
+      "file": "components/journey/JourneyTimeline.tsx",
+      "line": 654,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Driving'"
+    },
+    {
+      "file": "components/journey/JourneyTimeline.tsx",
+      "line": 660,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Charging'"
+    },
+    {
+      "file": "components/journey/JourneyTimeline.tsx",
+      "line": 666,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Waiting'"
+    },
+    {
+      "file": "components/journey/JourneyTimeline.tsx",
+      "line": 672,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Intermediate stops'"
+    },
+    {
+      "file": "components/layout/MobileNavigation.tsx",
+      "line": 42,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Home'"
+    },
+    {
+      "file": "components/layout/MobileNavigation.tsx",
+      "line": 48,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Chargers'"
+    },
+    {
+      "file": "components/layout/MobileNavigation.tsx",
+      "line": 54,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Smart'"
+    },
+    {
+      "file": "components/layout/MobileNavigation.tsx",
+      "line": 60,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Bookings'"
+    },
+    {
+      "file": "components/layout/Sidebar.tsx",
+      "line": 43,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Dashboard'"
+    },
+    {
+      "file": "components/layout/Sidebar.tsx",
+      "line": 48,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Find Chargers'"
+    },
+    {
+      "file": "components/layout/Sidebar.tsx",
+      "line": 53,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Journey Planner'"
+    },
+    {
+      "file": "components/layout/Sidebar.tsx",
+      "line": 58,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Smart Charging'"
+    },
+    {
+      "file": "components/layout/Sidebar.tsx",
+      "line": 63,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Reservations'"
+    },
+    {
+      "file": "components/layout/Sidebar.tsx",
+      "line": 68,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Energy & Emissions'"
+    },
+    {
+      "file": "components/reservations/ReservationCalendar.tsx",
+      "line": 271,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Today'"
+    },
+    {
+      "file": "components/reservations/ReservationCalendar.tsx",
+      "line": 272,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Tomorrow'"
+    },
+    {
+      "file": "components/reservations/ReservationCalendar.tsx",
+      "line": 273,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'In 3 days'"
+    },
+    {
+      "file": "components/reservations/ReservationCalendar.tsx",
+      "line": 274,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'In 7 days'"
+    },
+    {
+      "file": "components/reservations/ReservationList.tsx",
+      "line": 75,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'All reservations'"
+    },
+    {
+      "file": "components/reservations/ReservationList.tsx",
+      "line": 76,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Upcoming'"
+    },
+    {
+      "file": "components/reservations/ReservationList.tsx",
+      "line": 77,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Confirmed & history'"
+    },
+    {
+      "file": "components/reservations/ReservationList.tsx",
+      "line": 78,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Cancelled'"
+    },
+    {
+      "file": "components/settings/VehiclePreferences.tsx",
+      "line": 50,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Battery capacity'"
+    },
+    {
+      "file": "components/settings/VehiclePreferences.tsx",
+      "line": 51,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "description: 'Usable battery capacity of your vehicle.'"
+    },
+    {
+      "file": "components/settings/VehiclePreferences.tsx",
+      "line": 57,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Average energy consumption'"
+    },
+    {
+      "file": "components/settings/VehiclePreferences.tsx",
+      "line": 58,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "description: 'Expected electricity consumption while driving.'"
+    },
+    {
+      "file": "components/settings/VehiclePreferences.tsx",
+      "line": 64,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Maximum charging power'"
+    },
+    {
+      "file": "components/settings/VehiclePreferences.tsx",
+      "line": 65,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "description: 'Maximum charging power supported by your vehicle.'"
+    },
+    {
+      "file": "components/settings/VehiclePreferences.tsx",
+      "line": 71,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Charging efficiency'"
+    },
+    {
+      "file": "components/settings/VehiclePreferences.tsx",
+      "line": 72,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "description: 'Percentage of supplied electricity stored in the battery.'"
+    },
+    {
+      "file": "components/settings/VehiclePreferences.tsx",
+      "line": 78,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Minimum arrival battery level'"
+    },
+    {
+      "file": "components/settings/VehiclePreferences.tsx",
+      "line": 79,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "description: 'Preferred battery reserve when reaching your destination.'"
+    },
+    {
+      "file": "components/settings/VehiclePreferences.tsx",
+      "line": 85,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Target charging level'"
+    },
+    {
+      "file": "components/settings/VehiclePreferences.tsx",
+      "line": 86,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "description: 'Preferred battery level after a charging stop.'"
+    },
+    {
+      "file": "pages/EnergyPage.tsx",
+      "line": 116,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Complete forecast'"
+    },
+    {
+      "file": "pages/EnergyPage.tsx",
+      "line": 122,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Partial forecast'"
+    },
+    {
+      "file": "pages/EnergyPage.tsx",
+      "line": 128,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Forecast unavailable'"
+    },
+    {
+      "file": "pages/JourneyPlannerPage.tsx",
+      "line": 26,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Summary'"
+    },
+    {
+      "file": "pages/JourneyPlannerPage.tsx",
+      "line": 30,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Route map'"
+    },
+    {
+      "file": "pages/JourneyPlannerPage.tsx",
+      "line": 34,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Charging stops'"
+    },
+    {
+      "file": "pages/JourneyPlannerPage.tsx",
+      "line": 38,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Battery profile'"
+    },
+    {
+      "file": "pages/JourneyPlannerPage.tsx",
+      "line": 42,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Timeline'"
+    },
+    {
+      "file": "pages/SettingsPage.tsx",
+      "line": 231,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Light mode'"
+    },
+    {
+      "file": "pages/SettingsPage.tsx",
+      "line": 232,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Dark mode'"
+    },
+    {
+      "file": "pages/SettingsPage.tsx",
+      "line": 233,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Follow system preference'"
+    },
+    {
+      "file": "pages/SettingsPage.tsx",
+      "line": 238,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Automatic — country default'"
+    },
+    {
+      "file": "pages/SettingsPage.tsx",
+      "line": 239,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Miles (mi)'"
+    },
+    {
+      "file": "pages/SettingsPage.tsx",
+      "line": 240,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Kilometres (km)'"
+    },
+    {
+      "file": "pages/SettingsPage.tsx",
+      "line": 245,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Standard colours'"
+    },
+    {
+      "file": "pages/SettingsPage.tsx",
+      "line": 246,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Protanopia'"
+    },
+    {
+      "file": "pages/SettingsPage.tsx",
+      "line": 247,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Deuteranopia'"
+    },
+    {
+      "file": "pages/SettingsPage.tsx",
+      "line": 248,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Tritanopia'"
+    },
+    {
+      "file": "pages/SettingsPage.tsx",
+      "line": 249,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Monochrome'"
+    },
+    {
+      "file": "pages/SettingsPage.tsx",
+      "line": 254,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Follow system preference'"
+    },
+    {
+      "file": "pages/SettingsPage.tsx",
+      "line": 255,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Reduced motion'"
+    },
+    {
+      "file": "pages/SettingsPage.tsx",
+      "line": 256,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Standard motion'"
+    },
+    {
+      "file": "pages/SettingsPage.tsx",
+      "line": 261,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Interactive map'"
+    },
+    {
+      "file": "pages/SettingsPage.tsx",
+      "line": 262,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Station list'"
+    },
+    {
+      "file": "pages/SettingsPage.tsx",
+      "line": 267,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Charts'"
+    },
+    {
+      "file": "pages/SettingsPage.tsx",
+      "line": 268,
+      "reason": "Configuration label requires translation at rendering.",
+      "code": "label: 'Accessible tables'"
+    }
+  ],
+  "additionalKeys": [],
+  "files": [
+    {
+      "file": "components/accessibility/AccessibilityPanel.tsx",
+      "attributes": 2,
+      "expressions": 0,
+      "labels": 0,
+      "components": 1
+    },
+    {
+      "file": "components/chargers/ChargerDetails.tsx",
+      "attributes": 1,
+      "expressions": 6,
+      "labels": 0,
+      "components": 1
+    },
+    {
+      "file": "components/chargers/ChargerFilters.tsx",
+      "attributes": 3,
+      "expressions": 3,
+      "labels": 0,
+      "components": 1
+    },
+    {
+      "file": "components/chargers/ChargerList.tsx",
+      "attributes": 2,
+      "expressions": 3,
+      "labels": 0,
+      "components": 1
+    },
+    {
+      "file": "components/chargers/ChargerMap.tsx",
+      "attributes": 5,
+      "expressions": 4,
+      "labels": 0,
+      "components": 2
+    },
+    {
+      "file": "components/chargers/ChargerMapDialog.tsx",
+      "attributes": 1,
+      "expressions": 0,
+      "labels": 0,
+      "components": 1
+    },
+    {
+      "file": "components/chargers/ChargerRoutePanel.tsx",
+      "attributes": 3,
+      "expressions": 8,
+      "labels": 0,
+      "components": 1
+    },
+    {
+      "file": "components/chargers/NearbyChargersPanel.tsx",
+      "attributes": 4,
+      "expressions": 3,
+      "labels": 0,
+      "components": 1
+    },
+    {
+      "file": "components/chargers/ProtectedChargerMap.tsx",
+      "attributes": 1,
+      "expressions": 0,
+      "labels": 0,
+      "components": 1
+    },
+    {
+      "file": "components/chargers/RecommendedChargers.tsx",
+      "attributes": 4,
+      "expressions": 6,
+      "labels": 0,
+      "components": 1
+    },
+    {
+      "file": "components/common/LocationPickerDialog.tsx",
+      "attributes": 3,
+      "expressions": 0,
+      "labels": 0,
+      "components": 1
+    },
+    {
+      "file": "components/common/LocationPickerMap.tsx",
+      "attributes": 3,
+      "expressions": 0,
+      "labels": 0,
+      "components": 2
+    },
+    {
+      "file": "components/common/LocationSearch.tsx",
+      "attributes": 4,
+      "expressions": 2,
+      "labels": 0,
+      "components": 1
+    },
+    {
+      "file": "components/dashboard/ChargingDurationSelector.tsx",
+      "attributes": 0,
+      "expressions": 6,
+      "labels": 0,
+      "components": 1
+    },
+    {
+      "file": "components/dashboard/EmissionsCalculator.tsx",
+      "attributes": 1,
+      "expressions": 16,
+      "labels": 0,
+      "components": 1
+    },
+    {
+      "file": "components/dashboard/EnergyForecastChart.tsx",
+      "attributes": 1,
+      "expressions": 3,
+      "labels": 0,
+      "components": 1
+    },
+    {
+      "file": "components/dashboard/EnergySummaryCards.tsx",
+      "attributes": 6,
+      "expressions": 2,
+      "labels": 0,
+      "components": 1
+    },
+    {
+      "file": "components/journey/JourneyBatteryChart.tsx",
+      "attributes": 5,
+      "expressions": 6,
+      "labels": 0,
+      "components": 1
+    },
+    {
+      "file": "components/journey/JourneyChargingStops.tsx",
+      "attributes": 22,
+      "expressions": 18,
+      "labels": 0,
+      "components": 2
+    },
+    {
+      "file": "components/journey/JourneyLocationConfiguration.tsx",
+      "attributes": 8,
+      "expressions": 0,
+      "labels": 0,
+      "components": 1
+    },
+    {
+      "file": "components/journey/JourneyMap.tsx",
+      "attributes": 1,
+      "expressions": 7,
+      "labels": 0,
+      "components": 3
+    },
+    {
+      "file": "components/journey/JourneyPreferences.tsx",
+      "attributes": 17,
+      "expressions": 6,
+      "labels": 0,
+      "components": 2
+    },
+    {
+      "file": "components/journey/JourneySummary.tsx",
+      "attributes": 25,
+      "expressions": 5,
+      "labels": 0,
+      "components": 1
+    },
+    {
+      "file": "components/journey/JourneyTimeline.tsx",
+      "attributes": 1,
+      "expressions": 11,
+      "labels": 0,
+      "components": 2
+    },
+    {
+      "file": "components/journey/SavedJourneys.tsx",
+      "attributes": 0,
+      "expressions": 4,
+      "labels": 0,
+      "components": 1
+    },
+    {
+      "file": "components/journey/VehicleConfiguration.tsx",
+      "attributes": 14,
+      "expressions": 0,
+      "labels": 0,
+      "components": 1
+    },
+    {
+      "file": "components/layout/AppLayout.tsx",
+      "attributes": 1,
+      "expressions": 0,
+      "labels": 0,
+      "components": 1
+    },
+    {
+      "file": "components/layout/Header.tsx",
+      "attributes": 6,
+      "expressions": 0,
+      "labels": 0,
+      "components": 1
+    },
+    {
+      "file": "components/layout/MobileNavigation.tsx",
+      "attributes": 2,
+      "expressions": 0,
+      "labels": 0,
+      "components": 1
+    },
+    {
+      "file": "components/layout/Sidebar.tsx",
+      "attributes": 4,
+      "expressions": 0,
+      "labels": 0,
+      "components": 1
+    },
+    {
+      "file": "components/reservations/ReservationCalendar.tsx",
+      "attributes": 4,
+      "expressions": 0,
+      "labels": 0,
+      "components": 1
+    },
+    {
+      "file": "components/reservations/ReservationForm.tsx",
+      "attributes": 0,
+      "expressions": 7,
+      "labels": 0,
+      "components": 1
+    },
+    {
+      "file": "components/reservations/ReservationList.tsx",
+      "attributes": 2,
+      "expressions": 7,
+      "labels": 0,
+      "components": 2
+    },
+    {
+      "file": "components/settings/VehiclePreferences.tsx",
+      "attributes": 1,
+      "expressions": 3,
+      "labels": 0,
+      "components": 1
+    },
+    {
+      "file": "pages/ChargersPage.tsx",
+      "attributes": 4,
+      "expressions": 7,
+      "labels": 0,
+      "components": 1
+    },
+    {
+      "file": "pages/DashboardPage.tsx",
+      "attributes": 1,
+      "expressions": 5,
+      "labels": 0,
+      "components": 1
+    },
+    {
+      "file": "pages/EnergyPage.tsx",
+      "attributes": 2,
+      "expressions": 4,
+      "labels": 0,
+      "components": 1
+    },
+    {
+      "file": "pages/JourneyPlannerPage.tsx",
+      "attributes": 5,
+      "expressions": 5,
+      "labels": 0,
+      "components": 2
+    },
+    {
+      "file": "pages/ReservationsPage.tsx",
+      "attributes": 7,
+      "expressions": 5,
+      "labels": 0,
+      "components": 2
+    },
+    {
+      "file": "pages/SettingsPage.tsx",
+      "attributes": 43,
+      "expressions": 9,
+      "labels": 0,
+      "components": 1
+    },
+    {
+      "file": "pages/SmartChargingPage.tsx",
+      "attributes": 1,
+      "expressions": 8,
+      "labels": 0,
+      "components": 1
+    }
+  ]
+}

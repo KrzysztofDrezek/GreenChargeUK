@@ -554,7 +554,7 @@ function OperatorSelector({
                 className="app-button min-h-11 max-w-full border-primary bg-primary/10"
                 disabled={disabled}
                 aria-label={
-                  `Remove preferred operator ${operator}`
+                  greenChargeT("Remove preferred operator {{value0}}", { value0: String(operator) })
                 }
                 onClick={() =>
                   toggleOperator(operator)
@@ -721,7 +721,7 @@ function OperatorSelector({
         >
           {showAll
             ? greenChargeT("Show fewer operators")
-            : `Show all ${filteredOperators.length} operators`}
+            : greenChargeT("Show all {{value0}} operators", { value0: String(filteredOperators.length) })}
         </button>
       )}
 
@@ -1378,7 +1378,7 @@ export function JourneyPreferences({
             <dd className="mt-1 text-sm font-semibold">
               {preferredOperators.length === 0
                 ? greenChargeT("Any compatible operator")
-                : `${preferredOperators.length} selected`}
+                : greenChargeT("{{value0}} selected", { value0: String(preferredOperators.length) })}
             </dd>
           </div>
 
@@ -1404,7 +1404,7 @@ export function JourneyPreferences({
             <dd className="mt-1 text-sm font-semibold">
               {minimumPower === 0
                 ? greenChargeT("No minimum")
-                : `${minimumPower} kW`}
+                : greenChargeT("{{value0}} kW", { value0: String(minimumPower) })}
             </dd>
           </div>
 

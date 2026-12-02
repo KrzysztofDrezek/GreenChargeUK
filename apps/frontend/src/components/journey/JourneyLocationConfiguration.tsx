@@ -654,7 +654,7 @@ const maximumDeparture =
                         type="button"
                         className="app-icon-button"
                         aria-label={
-                          `Move stop ${index + 1} up`
+                          greenChargeT("Move stop {{value0}} up", { value0: String(index + 1) })
                         }
                         title={greenChargeT("Move stop up")}
                         disabled={
@@ -679,7 +679,7 @@ const maximumDeparture =
                         type="button"
                         className="app-icon-button"
                         aria-label={
-                          `Move stop ${index + 1} down`
+                          greenChargeT("Move stop {{value0}} down", { value0: String(index + 1) })
                         }
                         title={greenChargeT("Move stop down")}
                         disabled={
@@ -704,7 +704,7 @@ const maximumDeparture =
                         type="button"
                         className="app-icon-button text-danger"
                         aria-label={
-                          `Remove stop ${index + 1}`
+                          greenChargeT("Remove stop {{value0}}", { value0: String(index + 1) })
                         }
                         title={greenChargeT("Remove stop")}
                         disabled={disabled}
@@ -724,7 +724,7 @@ const maximumDeparture =
 
                   <LocationSearch
                     label={
-                      `Intermediate location ${index + 1}`
+                      greenChargeT("Intermediate location {{value0}}", { value0: String(index + 1) })
                     }
                     value={waypoint.location}
                     onChange={(location: SelectedLocation | null) =>
@@ -1144,7 +1144,7 @@ const maximumDeparture =
                   onDepartureChange(selectedDeparture);
                 }}
               >
-                {option.label}
+                {greenChargeT(option.label)}
               </button>
             ))}
           </div>

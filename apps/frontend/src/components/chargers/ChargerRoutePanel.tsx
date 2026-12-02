@@ -282,7 +282,7 @@ export default function ChargerRoutePanel({
                   >
                     {minutes === 0
                       ? greenChargeT("No extra buffer")
-                      : `${minutes} minutes`}
+                      : greenChargeT("{{value0}} minutes", { value0: String(minutes) })}
                   </option>
                 ),
               )}

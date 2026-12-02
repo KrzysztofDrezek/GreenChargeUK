@@ -487,7 +487,7 @@ export function JourneyPlannerPage() {
                         ? 'border-primary bg-primary/10 text-brand'
                         : '',
                 ].join(' ')} onClick={() => handleSectionChange(section.id)}>
-                      {section.label}
+                      {greenChargeT(section.label)}
                     </button>))}
               </nav>
             </section>

@@ -1,0 +1,342 @@
+{
+  "mode": "WRITE",
+  "scannedFiles": 42,
+  "affectedFiles": 24,
+  "labelReplacements": 19,
+  "templateReplacements": 33,
+  "additionalKeys": [],
+  "reviewItems": [
+    {
+      "file": "components/chargers/ChargerDetails.tsx",
+      "line": 293,
+      "reason": "Optional display property",
+      "code": "result.error?.message"
+    },
+    {
+      "file": "components/chargers/ChargerDetails.tsx",
+      "line": 320,
+      "reason": "Fallback expression requires review",
+      "code": "charger.operator ??\r\n                    greenChargeT(\"Unknown operator\")"
+    },
+    {
+      "file": "components/chargers/ChargerDetails.tsx",
+      "line": 335,
+      "reason": "Fallback expression requires review",
+      "code": "address ||\r\n                  greenChargeT(\"Address unavailable\")"
+    },
+    {
+      "file": "components/chargers/ChargerDetails.tsx",
+      "line": 502,
+      "reason": "Fallback expression requires review",
+      "code": "charger.usageCost ??\r\n                  greenChargeT(\"Pricing information unavailable.\")"
+    },
+    {
+      "file": "components/chargers/ChargerList.tsx",
+      "line": 229,
+      "reason": "Fallback expression requires review",
+      "code": "charger.operator ??\r\n                      greenChargeT(\"Unknown operator\")"
+    },
+    {
+      "file": "components/chargers/ChargerList.tsx",
+      "line": 247,
+      "reason": "Fallback expression requires review",
+      "code": "address ||\r\n                  greenChargeT(\"Address unavailable\")"
+    },
+    {
+      "file": "components/chargers/ChargerMap.tsx",
+      "line": 830,
+      "reason": "Fallback expression requires review",
+      "code": "charger.operator ??\r\n                        greenChargeT(\"Unknown operator\")"
+    },
+    {
+      "file": "components/chargers/ChargerMap.tsx",
+      "line": 835,
+      "reason": "Fallback expression requires review",
+      "code": "[\r\n                        charger.address,\r\n                        charger.city,\r\n                        charger.postcode,\r\n                      ].filter(Boolean).join(', ') ||\r\n                        greenChargeT(\"Address unavailable\")"
+    },
+    {
+      "file": "components/chargers/ChargerRoutePanel.tsx",
+      "line": 205,
+      "reason": "Fallback expression requires review",
+      "code": "origin?.displayName ??\r\n                greenChargeT(\"Not selected\")"
+    },
+    {
+      "file": "components/chargers/RecommendedChargers.tsx",
+      "line": 669,
+      "reason": "Fallback expression requires review",
+      "code": "charger.usageCost ??\r\n                            greenChargeT(\"Not provided\")"
+    },
+    {
+      "file": "components/journey/JourneyBatteryChart.tsx",
+      "line": 743,
+      "reason": "Concatenated display text",
+      "code": "`The lowest estimated battery level is ` +\r\n                  `${percentage(plan.summary.minimumObservedSocPercentage)}. ` +\r\n                  `The configured minimum is ${percentage(reserve)}.`"
+    },
+    {
+      "file": "components/journey/JourneyBatteryChart.tsx",
+      "line": 748,
+      "reason": "Concatenated display text",
+      "code": "'A complete journey could not be verified. ' +\r\n                  'Any battery states shown below represent ' +\r\n                  'the available part of the simulation.'"
+    },
+    {
+      "file": "components/journey/JourneyChargingStops.tsx",
+      "line": 40,
+      "reason": "Concatenated display text",
+      "code": "`${label}: ${formattedPercentage}. ` +\r\n            `Minimum reserve: ${reserve} percent.`"
+    },
+    {
+      "file": "components/journey/JourneyChargingStops.tsx",
+      "line": 221,
+      "reason": "Fallback expression requires review",
+      "code": "charger.operator ?? greenChargeT(\"Unknown operator\")"
+    },
+    {
+      "file": "components/journey/JourneyMap.tsx",
+      "line": 541,
+      "reason": "Fallback expression requires review",
+      "code": "charger.operator ??\r\n          greenChargeT(\"Unknown operator\")"
+    },
+    {
+      "file": "components/journey/JourneyMap.tsx",
+      "line": 970,
+      "reason": "Fallback expression requires review",
+      "code": "waypoint\r\n                      .stopDurationMinutes ?? 0"
+    },
+    {
+      "file": "components/journey/JourneyMap.tsx",
+      "line": 1551,
+      "reason": "Fallback expression requires review",
+      "code": "stop.charger.operator ??\r\n                      greenChargeT(\"Unknown operator\")"
+    },
+    {
+      "file": "components/journey/SavedJourneys.tsx",
+      "line": 244,
+      "reason": "Fallback expression requires review",
+      "code": "journey.form.origin?.displayName ??\r\n                              greenChargeT(\"Unknown origin\")"
+    },
+    {
+      "file": "components/journey/SavedJourneys.tsx",
+      "line": 261,
+      "reason": "Fallback expression requires review",
+      "code": "journey.form.destination?.displayName ??\r\n                              greenChargeT(\"Unknown destination\")"
+    },
+    {
+      "file": "components/journey/VehicleConfiguration.tsx",
+      "line": 371,
+      "reason": "Concatenated display text",
+      "code": "`Starting charge ${starting} percent. ` +\r\n          `Minimum reserve ${reserve} percent. ` +\r\n          `Charging target ${target} percent.`"
+    },
+    {
+      "file": "components/reservations/ReservationCalendar.tsx",
+      "line": 496,
+      "reason": "Concatenated display text",
+      "code": "`${formatSlotTime(slot.startsAt, locale)}, ` +\r\n                    statusLabel"
+    },
+    {
+      "file": "components/reservations/ReservationForm.tsx",
+      "line": 340,
+      "reason": "Fallback expression requires review",
+      "code": "confirmedCharger.operator ?? greenChargeT(\"Unknown operator\")"
+    },
+    {
+      "file": "components/reservations/ReservationForm.tsx",
+      "line": 368,
+      "reason": "Fallback expression requires review",
+      "code": "confirmedCharger.usageCost || greenChargeT(\"Not provided\")"
+    },
+    {
+      "file": "components/reservations/ReservationList.tsx",
+      "line": 151,
+      "reason": "Fallback expression requires review",
+      "code": "reservation.operator ?? greenChargeT(\"Unknown operator\")"
+    },
+    {
+      "file": "pages/ChargersPage.tsx",
+      "line": 681,
+      "reason": "Optional display property",
+      "code": "error?.message"
+    },
+    {
+      "file": "pages/EnergyPage.tsx",
+      "line": 252,
+      "reason": "Fallback expression requires review",
+      "code": "mix.error?.message ??\r\n                greenChargeT(\"The energy forecast service is unavailable.\")"
+    },
+    {
+      "file": "pages/EnergyPage.tsx",
+      "line": 527,
+      "reason": "Fallback expression requires review",
+      "code": "FUEL_LABELS[source.fuel] ??\r\n                                source.fuel"
+    },
+    {
+      "file": "pages/ReservationsPage.tsx",
+      "line": 285,
+      "reason": "Fallback expression requires review",
+      "code": "charger.operator ?? greenChargeT(\"Unknown operator\")"
+    },
+    {
+      "file": "pages/SettingsPage.tsx",
+      "line": 503,
+      "reason": "Fallback expression requires review",
+      "code": "country?.name ?? greenChargeT(\"United Kingdom\")"
+    },
+    {
+      "file": "pages/SmartChargingPage.tsx",
+      "line": 332,
+      "reason": "Fallback expression requires review",
+      "code": "bestWindow.error?.message ??\r\n                    greenChargeT(\"The energy forecast service is unavailable.\")"
+    },
+    {
+      "file": "pages/SmartChargingPage.tsx",
+      "line": 612,
+      "reason": "Fallback expression requires review",
+      "code": "[\r\n                    selectedCharger.address,\r\n                    selectedCharger.city,\r\n                    selectedCharger.postcode,\r\n                  ].filter(Boolean).join(', ') ||\r\n                    greenChargeT(\"Address unavailable\")"
+    }
+  ],
+  "files": [
+    {
+      "file": "components/chargers/ChargerFilters.tsx",
+      "labels": 0,
+      "templates": 2,
+      "newHooks": 0
+    },
+    {
+      "file": "components/chargers/ChargerList.tsx",
+      "labels": 0,
+      "templates": 1,
+      "newHooks": 0
+    },
+    {
+      "file": "components/chargers/ChargerMap.tsx",
+      "labels": 0,
+      "templates": 1,
+      "newHooks": 0
+    },
+    {
+      "file": "components/chargers/ChargerRoutePanel.tsx",
+      "labels": 0,
+      "templates": 1,
+      "newHooks": 0
+    },
+    {
+      "file": "components/chargers/NearbyChargersPanel.tsx",
+      "labels": 0,
+      "templates": 1,
+      "newHooks": 0
+    },
+    {
+      "file": "components/dashboard/EmissionsCalculator.tsx",
+      "labels": 0,
+      "templates": 2,
+      "newHooks": 0
+    },
+    {
+      "file": "components/dashboard/EnergyForecastChart.tsx",
+      "labels": 3,
+      "templates": 0,
+      "newHooks": 0
+    },
+    {
+      "file": "components/journey/JourneyBatteryChart.tsx",
+      "labels": 3,
+      "templates": 0,
+      "newHooks": 0
+    },
+    {
+      "file": "components/journey/JourneyChargingStops.tsx",
+      "labels": 0,
+      "templates": 1,
+      "newHooks": 0
+    },
+    {
+      "file": "components/journey/JourneyLocationConfiguration.tsx",
+      "labels": 1,
+      "templates": 4,
+      "newHooks": 0
+    },
+    {
+      "file": "components/journey/JourneyMap.tsx",
+      "labels": 1,
+      "templates": 5,
+      "newHooks": 0
+    },
+    {
+      "file": "components/journey/JourneyPreferences.tsx",
+      "labels": 0,
+      "templates": 4,
+      "newHooks": 0
+    },
+    {
+      "file": "components/journey/JourneySummary.tsx",
+      "labels": 0,
+      "templates": 5,
+      "newHooks": 0
+    },
+    {
+      "file": "components/journey/JourneyTimeline.tsx",
+      "labels": 3,
+      "templates": 0,
+      "newHooks": 1
+    },
+    {
+      "file": "components/journey/VehicleConfiguration.tsx",
+      "labels": 1,
+      "templates": 0,
+      "newHooks": 0
+    },
+    {
+      "file": "components/layout/Header.tsx",
+      "labels": 0,
+      "templates": 2,
+      "newHooks": 0
+    },
+    {
+      "file": "components/reservations/ReservationCalendar.tsx",
+      "labels": 1,
+      "templates": 0,
+      "newHooks": 0
+    },
+    {
+      "file": "components/reservations/ReservationList.tsx",
+      "labels": 1,
+      "templates": 0,
+      "newHooks": 0
+    },
+    {
+      "file": "components/settings/VehiclePreferences.tsx",
+      "labels": 2,
+      "templates": 0,
+      "newHooks": 0
+    },
+    {
+      "file": "pages/ChargersPage.tsx",
+      "labels": 0,
+      "templates": 2,
+      "newHooks": 0
+    },
+    {
+      "file": "pages/EnergyPage.tsx",
+      "labels": 1,
+      "templates": 0,
+      "newHooks": 0
+    },
+    {
+      "file": "pages/JourneyPlannerPage.tsx",
+      "labels": 1,
+      "templates": 0,
+      "newHooks": 0
+    },
+    {
+      "file": "pages/SettingsPage.tsx",
+      "labels": 1,
+      "templates": 1,
+      "newHooks": 1
+    },
+    {
+      "file": "pages/SmartChargingPage.tsx",
+      "labels": 0,
+      "templates": 1,
+      "newHooks": 0
+    }
+  ]
+}

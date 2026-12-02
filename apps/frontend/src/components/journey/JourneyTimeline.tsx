@@ -1,3 +1,4 @@
+import { useAppTranslation as useDynamicAppTranslation } from '../../i18n/useAppTranslation';
 import { useAppTranslation as useGreenChargeTranslation } from '../../i18n/useAppTranslation';
 import { TranslatedText as GreenChargeTranslatedText } from '../../i18n/TranslatedText';
 
@@ -278,7 +279,7 @@ function TimelineEventCard({
 
         <span className="min-w-0 flex-1">
           <span className="block text-xs font-semibold text-muted">
-            {config.label}
+            {greenChargeT(config.label)}
           </span>
 
           <span className="mt-1 block wrap-break-word font-semibold">
@@ -645,6 +646,8 @@ function JourneyTimeBreakdown({
 }: {
   plan: JourneyPlanResponse;
 }) {
+  const dynamicAppT = useDynamicAppTranslation();
+
   const {
     settings,
   } = useSettings();
@@ -760,7 +763,7 @@ function JourneyTimeBreakdown({
                 aria-hidden="true"
               />
 
-              {segment.label}
+              {dynamicAppT(segment.label)}
             </dt>
 
             <dd className="flex flex-wrap items-center gap-3 text-sm">
@@ -1109,7 +1112,7 @@ export function JourneyTimeline({
                     )
                   }
                 >
-                  {option.label}
+                  {greenChargeT(option.label)}
                 </button>
               ),
             )}

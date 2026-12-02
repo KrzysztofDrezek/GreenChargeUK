@@ -410,7 +410,7 @@ export default function ChargerFilters({
           >
             {values.operators.length === 0
               ? greenChargeT("All operators included")
-              : `${values.operators.length} operators selected`}
+              : greenChargeT("{{value0}} operators selected", { value0: String(values.operators.length) })}
           </p>
 
           {values.operators.length > 0 && (
@@ -421,7 +421,7 @@ export default function ChargerFilters({
                   type="button"
                   className="app-button"
                   aria-label={
-                    `Remove ${operator} filter`
+                    greenChargeT("Remove {{value0}} filter", { value0: String(operator) })
                   }
                   onClick={() =>
                     toggleOperator(operator)

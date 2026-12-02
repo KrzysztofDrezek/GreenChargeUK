@@ -453,7 +453,7 @@ export function EnergyPage() {
                   </h3>
 
                   <p className={`text-xs font-medium ${dailyStatus.className}`}>
-                    {dailyStatus.label}
+                    {greenChargeT(dailyStatus.label)}
                   </p>
 
                   {day.date === cleanestDay?.date && (
